@@ -229,7 +229,7 @@ dialog.life-hub{border:1px solid #52717d;border-radius:22px;color:var(--ink);bac
   <section class="passees" id="passees" hidden><h3>Tes vies passées</h3><ol id="passeesL"></ol></section>
 </main>
 
-<script src="assets/personnages/manifest.js"></script>
+<script src="assets/personnages/manifest.js"></script><script src="assets/personnages/ajustements.js"></script>
 <script>
 {
 const CLE='une-seule-vie-v1';
@@ -2853,7 +2853,92 @@ const sprite=(key,filt=null,transform='')=>{
  return `<g${transform?' transform="'+transform+'"':''}><svg x="${x}" y="${y}" width="${r-x}" height="${b-y}" viewBox="${px} ${py} ${w} ${h}" preserveAspectRatio="none" style="overflow:hidden"><defs><clipPath id="${clip}" clipPathUnits="userSpaceOnUse"><rect x="${px}" y="${py}" width="${w}" height="${h}"/></clipPath></defs><g clip-path="url(#${clip})"><image href="assets/personnages/${file}" width="${aw}" height="${ah}" preserveAspectRatio="none"${filt?' filter="url(#'+filt+')"':''}/></g></svg></g>`;
 };
 const around=(sx,sy,ybase=0,ytarget=0)=>`translate(512 ${ytarget}) scale(${sx} ${sy}) translate(-512 ${-ybase})`;
-function illustrated(L,back=false){
+/* Each body has measured anatomy (skull, chin, shoulders, waist, crotch and ankles).
+   Each garment is fit in bands, separately for both legs below the crotch. */
+const atlasFit=window.USV_FIT||{body:{},piece:{}};
+function fitProfile(p,y,start=0){const z=Math.max(0,Math.min(p.length-1,(y-start)/12)),i=Math.floor(z),j=Math.min(i+1,p.length-1),f=z-i;return p[i].map((x,k)=>x+(p[j][k]-x)*f)}
+function fitLength(x){return x[1]-x[0]}
+function fitRange(l,r,center=512){return r-l>=8?[l,r]:[center-10,center+10]}
+function fitEase(a,n){return [a[0]-n,a[1]+n]}
+function fitTransform(sx,sy,from,to){return 'translate(512 '+to+') scale('+sx+' '+sy+') translate(-512 '+(-from)+')'}
+function fitFace(key,base,age,sex){
+ const b=atlasFit.body[base];if(!b)return '';
+ const child=age==='A0'||age==='A1'||age==='A2',baby=age==='A0',h=b[1]-b[0],ref=key.startsWith('A2-')?[447,577,537,651]:key.startsWith('A3-')?[456,568,269,365]:key.startsWith('A5-')?[454,570,236,334]:[455,570,158,258];
+ const targetWidth=b[6]*(baby?.66:child?.70:.79),y0=b[0]+h*(baby?.38:child?.35:.35),y1=b[0]+h*(baby?.81:child?.84:.88);
+ return fitTransform(targetWidth/(ref[1]-ref[0]),(y1-y0)/(ref[3]-ref[2]),ref[2],y0)
+}
+function fitHair(key,base,age){const b=atlasFit.body[base];if(!b)return '';const ref=key.startsWith('A2-')?[468,190,205]:key.startsWith('A3-')?[207,161,190]:key.startsWith('A5-')?[180,157,181]:[96,142,170];return fitTransform(b[6]/ref[1],(b[1]-b[0])/ref[2],ref[0],b[0])}
+function fittingBands(key,base){
+ const body=atlasFit.body[base],p=atlasFit.piece[key];if(!body||!p)return null;
+ const [t,chin,shoulder,waist,crotch,ankle,head,bodyRows]=body,[y0,y1,srcCrotch,pRows]=p;
+ const [kind,size,sex]=key.split('-'),bottom=kind[0]==='P',skirt=kind==='P4',short=kind==='P3',shortSleeve=['H1','H8'].includes(kind),vest=kind==='H7';
+ const sampleBody=y=>fitProfile(bodyRows,y),samplePiece=y=>fitProfile(pRows,y,y0);
+ const refName=(sex==='femme'?'B3':'B1')+(size==='M'?'-M3':size==='L'?'-M5':'');
+ const ref=atlasFit.body[refName]||body;
+ const sym=a=>2*Math.max(8,512-a[0],a[1]-512);
+ const clampScale=x=>Math.max(.35,Math.min(1.8,x));
+ const tshirt=atlasFit.piece['H1-'+size+'-'+sex]||p,jean=atlasFit.piece['P1-'+size+'-'+sex],refWaist=(jean?.[0]||688)+18;
+ let mapY;
+ if(bottom){
+  const wy=waist-24,end=skirt?Math.min(ankle,crotch+(ankle-crotch)*.45):short?crotch+(ankle-crotch)*.35:ankle+7;
+  const mid=Math.min(y1-5,Math.max(y0+5,srcCrotch)),cm=Math.min(end-8,crotch+5);
+  mapY=skirt?y=>wy+(y-y0)*(end-wy)/(y1-y0):y=>y<=mid?wy+(y-y0)*(cm-wy)/(mid-y0):cm+(y-mid)*(end-cm)/(y1-mid)
+ }else{
+  const scale=Math.max(.35,Math.min(1.45,(waist-shoulder+9)/(refWaist-tshirt[0])));mapY=y=>waist+(y-refWaist)*scale
+ }
+ const step=32,N=Math.max(9,Math.ceil((y1-y0)/step)),ys=Array.from({length:N+1},(_,i)=>y0+(y1-y0)*i/N);
+ if(bottom&&!skirt&&srcCrotch>y0&&srcCrotch<y1)ys.push(srcCrotch);ys.sort((a,b)=>a-b);
+ const torsoSource=samplePiece(y0+(y1-y0)*.62),torsoW=Math.max(80,fitLength(torsoSource.slice(0,2)));
+ function mapping(y,side){
+  const cy=mapY(y),mid=Math.min(y1-14,Math.max(y0+14,y)),sr=samplePiece(mid),br=sampleBody(cy);
+  if(!bottom){
+   const frac=(mid-y0)/(y1-y0);
+   // Stable anatomical anchors rather than noisy individual silhouette rows.
+   const ratio=(f,which)=>{const a=sampleBody(shoulder+(waist-shoulder)*f),r=fitProfile(ref[7],ref[2]+(ref[3]-ref[2])*f);return sym(a.slice(which,which+2))/Math.max(75,sym(r.slice(which,which+2)))};
+   const outer=(ratio(.20,0)+ratio(.32,0))/2*1.035,torso=(ratio(.60,2)+ratio(.79,2)+ratio(.90,2))/3*1.055;
+   const sourceHem=samplePiece(y0+(y1-y0)*.83),actualHem=sampleBody(shoulder+(waist-shoulder)*.86);
+   const waistScale=Math.max(torso,(sym(actualHem.slice(2,4))+10)/Math.max(80,sym(sourceHem.slice(0,2))));
+   const weight=vest?0:shortSleeve?Math.max(0,Math.min(1,(.62-frac)/.38)):kind==='H6'?Math.max(0,Math.min(1,(.88-frac)/.35)):.78;
+   const scale=clampScale((vest?waistScale:shortSleeve?waistScale:torso)*(1-weight)+outer*weight);
+   return [scale,512*(1-scale)]
+  }
+  if(!side||skirt){
+   const target=cy<crotch?br.slice(2,4):[br[4],br[7]],ww=sym(target)+(skirt?20:20),srcW=Math.max(70,sym(sr.slice(0,2))),scale=clampScale(ww/srcW);return [scale,512*(1-scale)]
+  }
+  // At the split the two sides start on exactly the same transform as the waistband.
+  const blend=Math.max(0,Math.min(1,(y-srcCrotch)/45)),idx=side===1?2:4,bi=side===1?4:6;
+  let source=sr.slice(idx,idx+2),target=br.slice(bi,bi+2);
+  if(fitLength(target)<24){const b2=sampleBody(Math.min(ankle,cy+35));target=b2.slice(bi,bi+2)}
+  if(fitLength(target)<24)target=side===1?[375,500]:[524,649];
+  const sx=clampScale((fitLength(target)+14)/Math.max(30,fitLength(source))),tx=(target[0]+target[1])/2-sx*(source[0]+source[1])/2;
+  const start=mapping(srcCrotch,0);return [start[0]*(1-blend)+sx*blend,start[1]*(1-blend)+tx*blend]
+ }
+ function smooth(y,side){
+  if(bottom&&!skirt&&Math.abs(y-srcCrotch)<.01)return mapping(y,0);
+  const pts=[-20,0,20].map(o=>mapping(Math.max(side?srcCrotch:y0,Math.min(y1,y+o)),side));
+  return [(pts[0][0]+2*pts[1][0]+pts[2][0])/4,(pts[0][1]+2*pts[1][1]+pts[2][1])/4]
+ }
+ const mesh=[];
+ for(let i=0;i<ys.length-1;i++){const a=ys[i],z=ys[i+1];if(z-a<.25)continue;const sides=bottom&&!skirt&&a>=srcCrotch-.01?[1,2]:[0];
+  for(const side of sides){let [sa,ta]=smooth(a,side),[sz,tz]=smooth(z,side);const l=side===2?512:0,r=side===1?512:1024,ya=mapY(a),yz=mapY(z);
+   mesh.push([a,z,sa,ta,sz,tz,ya,yz,l,r])}
+ }
+ return mesh
+}
+function fittedSprite(key,base,filt,fallback='',maxY=Infinity){
+ const bs=fittingBands(key,base)?.filter(b=>b[6]<maxY);if(!bs)return sprite(key,filt,fallback);if(!bs.length)return '';
+ const id='uvfit'+(++filterSeq),strips=[];
+ for(const [a,z,sa,ta,sz,tz,ya,yz,l,r] of bs){
+  const sx=(sa+sz)/2,sy=(yz-ya)/(z-a),pivot=l===512?586:r===512?438:512;
+  const shear=((sz-sa)*pivot+tz-ta)/(z-a),trans=(ta+tz)/2-shear*(a+z)/2,ty=ya-sy*a;
+  const x=(x,y)=>sx*x+shear*y+trans;
+  const left=Math.min(x(l,a),x(l,z)),right=Math.max(x(r,a),x(r,z)),clip='uvband'+(++filterSeq);
+  // Overlap adjacent horizontal bands by two source pixels: avoids antialias hairlines.
+  strips.push('<clipPath id="'+clip+'" clipPathUnits="userSpaceOnUse"><rect x="'+(left-.8)+'" y="'+(ya-1.6)+'" width="'+(right-left+1.6)+'" height="'+(yz-ya+3.2)+'"/></clipPath><g clip-path="url(#'+clip+')"><use href="#'+id+'" transform="matrix('+sx+' 0 '+shear+' '+sy+' '+trans+' '+ty+')"/></g>')
+ }
+ return '<defs><g id="'+id+'">'+sprite(key,filt)+'</g></defs>'+strips.join('')
+}
+function illustrated(L,back=false,portrait=false){
  const a=assetAge(L.age),f=L.genre==='f',sex=f?'femme':'homme',m=morphCode(L.corp??1),side=back?'dos':'face',minor=ageSex(a,f);
  let base=a==='B'?(back?(f?'B4':'B2'):(f?'B3':'B1')+(m===2?'':'-M'+m)):`${a}-${minor}-${m===1?'mince':m>=5?'enveloppee':'moyenne'}-${side}`;
  if(!back&&a==='B'&&f&&L.enceinte)base='F1';
@@ -2865,6 +2950,7 @@ function illustrated(L,back=false){
  let hk=H[2],headScale=bi.head/142,headT=around(headScale,headScale,96,bi.top);
  if(a==='B'){headScale=1;headT=''}
  if(['A2','A3','A5'].includes(a)&&sprites[a+'-'+hk+'-dos']){hk=a+'-'+hk;headT=''}
+ if(atlasFit.body[base])headT=fitHair(hk,base,a);
  let o='';
  if(!back&&a!=='A0')o+=sprite(hk+'-arriere',hair?.[0],headT);
  o+=sprite(base)+sprite(base+'-peau',skin?.[0]);
@@ -2878,21 +2964,22 @@ function illustrated(L,back=false){
   const [shoulder,waist,ankle]=markers[a]||[290,710,1380];
   const syTop=(waist-shoulder)/420,syBottom=(ankle-waist)/675;
   const tTop=around(sx,syTop,290,shoulder),tBottom=around(sx,syBottom,710,waist);
-  // The published kit has front trousers only. Their silhouettes remain compatible from behind.
-  if(bottom!=='P3'&&bottom!=='P4'){
-   const cid='uvp'+(++filterSeq),lx=512-bi.width*.34;
-   o+=`<defs><clipPath id="${cid}"><rect x="${lx}" y="${waist+(ankle-waist)*.28}" width="${bi.width*.68}" height="${(ankle-waist)*.72}"/></clipPath></defs><g clip-path="url(#${cid})">${sprite(base,pantsCol?.[0])}</g>`;
-  }
-  o+=sprite(`${bottom}-${size}-${sex}`,pantsCol?.[0],tBottom);
+  // The calibrated renderer aligns the waistband, crotch, both legs, neckline and hem.
+  const actualSize=back?'S':size;
+  if(!portrait)o+=fittedSprite(`${bottom}-${actualSize}-${sex}`,base,pantsCol?.[0],tBottom);
+  const maxY=portrait?bi.top+Math.max(235,bi.head*1.9):Infinity;
   let upper=back?`${['H1','H3','H5','H8'].includes(top)?top:'H1'}-S-${sex}-dos`:`${top}-${size}-${sex}`;
-  o+=sprite(upper,topCol?.[0],tTop);
+  if(top==='H7'&&!back)o+=fittedSprite(`H1-${size}-${sex}`,base,topCol?.[0],tTop,maxY);
+  o+=fittedSprite(upper,base,topCol?.[0],tTop,maxY);
  }
  if(!back){
   const exp=L.moral>60?'content':L.moral<30?'triste':'neutre';
   const v=(f?4:1)+(exp==='content'?0:exp==='neutre'?1:2);
-  let faceKey='V'+v,ft=a==='B'?'':around(bi.head/142,bi.head/142,96,bi.top);const accessoryT=ft;
-  const aged=`${a}-V${v}-${minor}-${exp}`;
-  if(sprites[aged]){faceKey=aged;ft=''}
+  let faceKey='V'+v,ft=a==='B'?'':around(bi.head/142,bi.head/142,96,bi.top);
+  const aged=`${a}-V${v}-${minor}-${exp}`,childFace=`A2-V${v}-${f?'fille':'garcon'}-${exp}`;
+  if(sprites[aged]){faceKey=aged;ft=''}else if(['A0','A1'].includes(a)&&sprites[childFace])faceKey=childFace;
+  const accessoryT=atlasFit.body[base]?fitFace('V2',base,a,sex):ft;
+  if(atlasFit.body[base])ft=fitFace(faceKey,base,a,sex);
   o+=sprite(faceKey,null,ft);
   if(L.genre==='m'&&L.age>=19){const b=beardNames.find(t=>t[0]===beardCode(L.barbe));if(b?.[2])o+=sprite(b[2],hair?.[0],accessoryT)}
   if(a!=='A0'){o+=sprite(sprites[hk+'-avant']?hk+'-avant':hk,hair?.[0],headT);if(ty==='casquette')o+=sprite('H9-S-'+sex,topCol?.[0],headT)}
@@ -2904,7 +2991,7 @@ function illustrated(L,back=false){
 const originalFull=corpsSVG,originalPortrait=avatarSVG,originalBack=dosSVG;
 const spriteFull=(art)=>`<g transform="translate(-23.333 0) scale(.1627604)">${art.markup}</g>`;
 corpsSVG=function(L){const art=illustrated(L);return art?`<svg viewBox="0 0 120 250" class="av" aria-hidden="true">${spriteFull(art)}</svg>`:originalFull(L)};
-avatarSVG=function(L){const art=illustrated(L);if(!art)return originalPortrait(L);const h=Math.max(235,art.bi.head*1.9),y=Math.max(0,art.bi.top-h*.30);return `<svg viewBox="${512-h/2} ${y} ${h} ${h}" class="av" aria-hidden="true">${art.markup}</svg>`};
+avatarSVG=function(L){const art=illustrated(L,false,true);if(!art)return originalPortrait(L);const h=Math.max(235,art.bi.head*1.9),y=Math.max(0,art.bi.top-h*.30);return `<svg viewBox="${512-h/2} ${y} ${h} ${h}" class="av" aria-hidden="true">${art.markup}</svg>`};
 dosSVG=function(L,rim){const art=illustrated(L,true);return art?spriteFull(art):originalBack(L,rim)};
 persoMini=function(L,x,y,h){const art=illustrated(L);if(!art)return `<g transform="translate(${x-60*h/250} ${y-h}) scale(${h/250})">${originalFull(L).replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'')}</g>`;const sc=h/(1478-art.bi.top+30);return `<g transform="translate(${x-512*sc} ${y-1478*sc}) scale(${sc})">${art.markup}</g>`};
 
