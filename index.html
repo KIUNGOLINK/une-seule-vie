@@ -2925,19 +2925,147 @@ function fittingBands(key,base){
  }
  return mesh
 }
-function fittedSprite(key,base,filt,fallback='',maxY=Infinity){
- const bs=fittingBands(key,base)?.filter(b=>b[6]<maxY);if(!bs)return sprite(key,filt,fallback);if(!bs.length)return '';
- const id='uvfit'+(++filterSeq),strips=[];
- for(const [a,z,sa,ta,sz,tz,ya,yz,l,r] of bs){
-  const sx=(sa+sz)/2,sy=(yz-ya)/(z-a),pivot=l===512?586:r===512?438:512;
-  const shear=((sz-sa)*pivot+tz-ta)/(z-a),trans=(ta+tz)/2-shear*(a+z)/2,ty=ya-sy*a;
-  const x=(x,y)=>sx*x+shear*y+trans;
-  const left=Math.min(x(l,a),x(l,z)),right=Math.max(x(r,a),x(r,z)),clip='uvband'+(++filterSeq);
-  // Overlap adjacent horizontal bands by two source pixels: avoids antialias hairlines.
-  strips.push('<clipPath id="'+clip+'" clipPathUnits="userSpaceOnUse"><rect x="'+(left-.8)+'" y="'+(ya-1.6)+'" width="'+(right-left+1.6)+'" height="'+(yz-ya+3.2)+'"/></clipPath><g clip-path="url(#'+clip+')"><use href="#'+id+'" transform="matrix('+sx+' 0 '+shear+' '+sy+' '+trans+' '+ty+')"/></g>')
- }
- return '<defs><g id="'+id+'">'+sprite(key,filt)+'</g></defs>'+strips.join('')
+/* Smooth garment compositing. Fit in source coordinates, rasterise at atlas resolution,
+   and reuse the result independently of colour. No visible SVG strip boundaries. */
+const fitRasterCache=new Map(),fitAtlasCache=new Map(),fitPending=new Set(),fitRasterFailed=new Set();
+const FIT_RES=.75;
+function fitCanvas(w,h){if(typeof document==='undefined'||!document.createElement)return null;const c=document.createElement('canvas');c.width=w;c.height=h;return c}
+function fitAtlas(file){
+ if(fitAtlasCache.has(file))return fitAtlasCache.get(file);
+ const task=new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=reject;img.src='assets/personnages/'+file});
+ fitAtlasCache.set(file,task);return task
 }
+function fitSourceCanvas(key,atlas){
+ const [file,px,py,w,h,x,y,r,b]=sprites[key],canvas=fitCanvas(1024*FIT_RES,1536*FIT_RES),ctx=canvas.getContext('2d',{willReadFrequently:true});
+ ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+ ctx.drawImage(atlas,px,py,w,h,x*FIT_RES,y*FIT_RES,(r-x)*FIT_RES,(b-y)*FIT_RES);return canvas
+}
+function fitRowRuns(data,w,row){
+ let out=[],l=-1;for(let x=0;x<w;x++){let on=data[(row*w+x)*4+3]>88;if(on&&l<0)l=x;else if(!on&&l>=0){if(x-l>=3)out.push([l,x]);l=-1}}
+ if(l>=0&&w-l>=3)out.push([l,w]);return out
+}
+function fitPantAnatomy(base,bodyCanvas){
+ const body=atlasFit.body[base],q=FIT_RES,w=bodyCanvas.width,h=bodyCanvas.height,cx=512*q,[t,chin,sh,waist,crotch,ankle]=body;
+ const pixels=bodyCanvas.getContext('2d',{willReadFrequently:true}).getImageData(0,0,w,h),data=pixels.data,limits=[];
+ // Find the central torso and thigh silhouette, excluding detached arms/hands.
+ for(let yy=0;yy<h;yy++){
+  const y=yy/q,rs=fitRowRuns(data,w,yy),outer=rs.length?[rs[0][0],rs[rs.length-1][1]]:[cx,cx];
+  let central=rs.find(z=>z[0]<=cx&&z[1]>=cx);
+  let left=rs.filter(z=>z[1]<=cx+2).at(-1),right=rs.find(z=>z[0]>=cx-2);
+  if(!central&&left&&right)central=[left[0],right[1]];
+  // A leg can cross the centre by one pixel. In that case include its opposite leg,
+  // rather than mistaking a single thigh for the entire pelvis.
+  const half=bodies[base].width*q*.18;
+  if(central&&central[0]>cx-half&&left&&left[1]>cx-half)central=[Math.min(left[0],central[0]),central[1]];
+  if(central&&central[1]<cx+half&&right&&right[0]<cx+half)central=[central[0],Math.max(right[1],central[1])];
+  let leftKnown=central&&central[0]>outer[0]+4,rightKnown=central&&central[1]<outer[1]-4;
+  if(y>=crotch+30){leftKnown=rightKnown=true}
+  if(!central){const pr=fitProfile(body[7],y);central=[pr[2]*q,pr[3]*q]}
+  limits.push({l:central[0],r:central[1],leftKnown,rightKnown,outer});
+ }
+ // When a wrist touches the hip, interpolate the nearest clearly separated cross-sections.
+ const aa=Math.max(0,Math.round((waist-42)*q)),bb=Math.min(h-1,Math.round((crotch+45)*q));
+ for(let yy=aa;yy<=bb;yy++){
+  const rec=limits[yy];
+  for(const [side,known] of [['l','leftKnown'],['r','rightKnown']]){
+   if(rec[known])continue;let prev=yy-1,next=yy+1;
+   while(prev>=aa&&!limits[prev][known]&&yy-prev<70*q)prev--;
+   while(next<=bb&&!limits[next][known]&&next-yy<70*q)next++;
+   const p=prev>=aa&&limits[prev][known]?limits[prev]:null,n=next<=bb&&limits[next][known]?limits[next]:null;
+   if(p&&n)rec[side]=p[side]+(n[side]-p[side])*(yy-prev)/(next-prev);
+   else if(p||n)rec[side]=(p||n)[side];
+   else{const prof=fitProfile(body[7],yy/q);rec[side]=(side==='l'?prof[2]:prof[3])*q}
+   rec[side]=side==='l'?Math.max(rec.outer[0],Math.min(cx-10,rec[side])):Math.min(rec.outer[1],Math.max(cx+10,rec[side]))
+  }
+ }
+ return {limits,pixels}
+}
+function fitRasterise(key,base,garmentAtlas,bodyAtlas){
+ const bands=fittingBands(key,base);if(!bands?.length)return null;
+ const q=FIT_RES,src=fitSourceCanvas(key,garmentAtlas),out=fitCanvas(src.width,src.height),ctx=out.getContext('2d',{willReadFrequently:true});
+ const body=atlasFit.body[base],pants=key.startsWith('P'),skirt=key.startsWith('P4'),long=key.startsWith('P1')||key.startsWith('P2'),kind=key.split('-')[0];
+ const w=out.width,h=out.height,first=Math.max(0,Math.floor(Math.min(...bands.map(b=>b[6]))*q)),last=Math.min(h,Math.ceil(Math.max(...bands.map(b=>b[7]))*q));
+ const source=src.getContext('2d',{willReadFrequently:true}).getImageData(0,0,w,h).data;
+ const raw=ctx.createImageData(w,h),data=raw.data,rect=sprites[key],srcLeft=rect[5]*q-2,srcRight=rect[7]*q+2;
+ // Inverse bilinear sampling in a single typed array: smooth edges, no per-row Canvas rescale.
+ const groups=[bands.filter(b=>b[8]===0&&b[9]===1024),bands.filter(b=>b[9]===512),bands.filter(b=>b[8]===512)].filter(g=>g.length);
+ for(const rows of groups){
+  let j=0;const top=Math.max(0,Math.round(rows[0][6]*q)),end=Math.min(h,Math.round(rows[rows.length-1][7]*q));
+  for(let yy=top;yy<end;yy++){
+   const cy=(yy+.5)/q;while(j<rows.length-1&&cy>=rows[j][7])j++;
+   const [a,z,sa,ta,sz,tz,ya,yz,l,r]=rows[j],t=Math.max(0,Math.min(1,(cy-ya)/(yz-ya))),sx=sa+(sz-sa)*t,tx=ta+(tz-ta)*t;
+   const sourceY=Math.max(0,Math.min(h-1.001,(a+(z-a)*t)*q-.5)),iy=Math.floor(sourceY),fy=sourceY-iy;
+   const low=Math.max(l*q,srcLeft),high=Math.min(r*q,srcRight),dx0=Math.max(0,Math.floor(low*sx+tx*q)),dx1=Math.min(w,Math.ceil(high*sx+tx*q));
+   for(let xx=dx0;xx<dx1;xx++){
+    const sourceX=(xx+.5-tx*q)/sx-.5;if(sourceX<low||sourceX>=high||sourceX<0||sourceX>=w-1)continue;
+    const ix=Math.floor(sourceX),fx=sourceX-ix,i0=(iy*w+ix)*4,i1=i0+4,i2=i0+w*4,i3=i2+4;
+    const a0=(1-fx)*(1-fy)*source[i0+3],a1=fx*(1-fy)*source[i1+3],a2=(1-fx)*fy*source[i2+3],a3=fx*fy*source[i3+3],alpha=a0+a1+a2+a3;
+    if(alpha<1)continue;const i=(yy*w+xx)*4;if(alpha<data[i+3])continue;
+    for(let c=0;c<3;c++)data[i+c]=(a0*source[i0+c]+a1*source[i1+c]+a2*source[i2+c]+a3*source[i3+c])/alpha;
+    data[i+3]=alpha
+   }
+  }
+ }
+ if(pants&&bodyAtlas){
+  const bc=fitSourceCanvas(base,bodyAtlas),{limits,pixels}=fitPantAnatomy(base,bc),bp=pixels.data;
+  const start=Math.max(first,Math.round((body[3]-32)*q)),hipEnd=Math.min(last,Math.round((body[4]+55)*q)),hemEnd=Math.min(last-3,Math.round((body[5]+2)*q));
+  // Restore exposed hand/arm gaps while preserving the original cloth outline.
+  for(let yy=start;yy<hemEnd;yy++){
+   const limit=limits[yy],edge=Math.min(6,Math.max(2,(hipEnd-yy)/12))*q;
+   // The hips are almost symmetric. Mirroring the wider half prevents a clipped
+   // thigh if the body bitmap briefly touches the centre on just one side.
+   const half=Math.max(512*q-limit.l,limit.r-512*q),
+   left=Math.max(0,Math.floor(Math.min(limit.l,512*q-half)-edge)),right=Math.min(w,Math.ceil(Math.max(limit.r,512*q+half)+edge));
+   for(let x=left;x<right;x++){
+    const i=(yy*w+x)*4;
+    if(!skirt&&bp[i+3]>100&&data[i+3]<120&&yy>start+6*q){
+     // Neutral fabric base beneath the cut, visible only where a combination
+     // otherwise exposes a patch of the body or its original underwear.
+     const shade=Math.round((bp[i]+bp[i+1]+bp[i+2])/3*.88),old=data[i+3]/255,back=bp[i+3]/255*(1-old),total=old+back;
+     if(total>0){for(let z=0;z<3;z++)data[i+z]=(data[i+z]*old+shade*back)/total;data[i+3]=total*255}
+    }
+   }
+   if(yy<hipEnd){for(let x=0;x<left;x++)data[(yy*w+x)*4+3]=0;for(let x=right;x<w;x++)data[(yy*w+x)*4+3]=0}
+  }
+ }else if(bodyAtlas&&['H2','H3','H4','H5','H6'].includes(kind)){
+  // The sleeve must cover the real arm even where the garment's original armhole was narrower.
+  const bp=fitSourceCanvas(base,bodyAtlas).getContext('2d',{willReadFrequently:true}).getImageData(0,0,w,h).data;
+  const from=Math.max(first,Math.floor((body[2]+32)*q)),to=Math.min(last-5,Math.round((body[3]+(body[3]-body[2])*.13)*q)),maxGap=Math.round(13*q);
+  for(let yy=from;yy<to;yy++)for(let xx=0;xx<w;xx++){const i=(yy*w+xx)*4;if(bp[i+3]<120||data[i+3]>35||Math.abs(xx-512*q)<body[6]*.7*q)continue;
+   if(Math.max(bp[i],bp[i+1],bp[i+2])-Math.min(bp[i],bp[i+1],bp[i+2])<19)continue;
+   let near=false;for(let d=1;d<=maxGap;d++){if(xx>=d&&data[i-d*4+3]>170||xx+d<w&&data[i+d*4+3]>170){near=true;break}}
+   if(near){const shade=Math.min(245,(bp[i]+bp[i+1]+bp[i+2])/3*1.05);data[i]=shade;data[i+1]=shade;data[i+2]=shade;data[i+3]=bp[i+3]}
+  }
+ }
+ ctx.putImageData(raw,0,0);
+ return {url:out.toDataURL('image/png'),x:0,y:0,w:1024,h:1536}
+}
+function fitRasterMarkup(result,filt){
+ return '<image href="'+result.url+'" x="'+result.x+'" y="'+result.y+'" width="'+result.w+'" height="'+result.h+'" preserveAspectRatio="none"'+(filt?' filter="url(#'+filt+')"':'')+'/>'
+}
+function requestFitRaster(key,base,id){
+ if(fitPending.has(id)||fitRasterFailed.has(id)||typeof Image==='undefined'||!document.createElement)return;
+ fitPending.add(id);
+ const atlas=sprites[key]?.[0],bodyAtlas=sprites[base]?.[0];
+ if(!atlas){fitPending.delete(id);return}
+ Promise.all([fitAtlas(atlas),bodyAtlas&&(key.startsWith('P')||/^H[23456]-/.test(key))?fitAtlas(bodyAtlas):Promise.resolve(null)]).then(([garment,body])=>{
+  const result=fitRasterise(key,base,garment,body);if(!result)throw new Error('Empty garment');
+  fitRasterCache.set(id,result);if(fitRasterCache.size>64)fitRasterCache.delete(fitRasterCache.keys().next().value);
+  // Only swap the individual layer. Never re-render the form or change the player's state.
+  document.querySelectorAll('[data-fit-raster]').forEach(node=>{if(node.getAttribute('data-fit-raster')===id)node.innerHTML=fitRasterMarkup(result,node.getAttribute('data-fit-filter'))})
+ }).catch(()=>fitRasterFailed.add(id)).finally(()=>fitPending.delete(id))
+}
+function fittedSprite(key,base,filt,fallback='',maxY=Infinity){
+ const id=base+'|'+key,result=fitRasterCache.get(id);
+ if(result)return fitRasterMarkup(result,filt);
+ if(!atlasFit.body[base]||!atlasFit.piece[key]||typeof Image==='undefined'||!document.createElement)return sprite(key,filt,fallback);
+ requestFitRaster(key,base,id);
+ // Natural affine temporary layer while the atlas is loading.
+ const bs=fittingBands(key,base),first=bs?.[0],last=bs?.[bs.length-1];
+ const temp=first&&last?fitTransform(first[2],(last[7]-first[6])/(last[1]-first[0]),first[0],first[6]):fallback;
+ return '<g data-fit-raster="'+id+'" data-fit-filter="'+(filt||'')+'">'+sprite(key,filt,temp)+'</g>'
+}
+
 function illustrated(L,back=false,portrait=false){
  const a=assetAge(L.age),f=L.genre==='f',sex=f?'femme':'homme',m=morphCode(L.corp??1),side=back?'dos':'face',minor=ageSex(a,f);
  let base=a==='B'?(back?(f?'B4':'B2'):(f?'B3':'B1')+(m===2?'':'-M'+m)):`${a}-${minor}-${m===1?'mince':m>=5?'enveloppee':'moyenne'}-${side}`;
