@@ -205,6 +205,16 @@ body:not(.creation-mode):not(.game-home) #ecran>.card:not(.studio):not(.wardrobe
 @media(max-width:600px){.band{padding-block:8px}.top{gap:8px}.avbox{width:44px;height:44px}.who span{font-size:10px;display:block;max-height:30px;overflow:hidden}.hud-journal{font-size:0;padding:8px}.hud-journal::after{content:'≡';font-size:23px;line-height:1}.jauges{gap:6px 12px}.jauges .j{flex:1 1 82px;font-size:10px;max-width:none}.j.money b{font-size:12px}.studio,.wardrobe-layout{grid-template-columns:1fr}.studio .apercu{position:relative;min-height:0;padding:8px 0 10px;border-right:none;border-bottom:1px solid #526f77}.studio .apercu .avbig{height:clamp(250px,42vh,350px)}.studio .studio-form{padding:15px}.studio .studio-tabs{padding:5px 0 10px}.studio-tabs button{font-size:12px;padding:7px 10px}.studio-stage{position:relative;top:0;height:clamp(260px,42vh,350px)}.action-tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.action-tab{min-height:60px;font-size:11px}.action-choice{grid-template-columns:repeat(2,minmax(0,1fr))}.action-choice .btn{font-size:13px;min-height:66px;padding:10px}.world-controls{padding:8px;flex-wrap:wrap}.world-badge{font-size:11px}.play-layout{gap:12px}.action-panel{padding:12px}.world-headline small{display:none}.wardrobe-card{padding:14px}.wardrobe-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.studio .champ{margin-bottom:12px}.studio .sw{height:36px;width:36px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
+</style><style>
+/* Carnet de vie et portefeuille : une consultation séparée de l'action annuelle. */
+.hud-nav{display:flex;gap:8px;flex:none}.hud-nav .hud-journal{display:flex;align-items:center;gap:7px;font-size:12px}.hud-nav svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.hud-nav button:disabled{opacity:.35;cursor:not-allowed}
+.hub-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:11px 0}.hub-shortcut{border:1px solid #3d5964;border-radius:13px;padding:12px;display:flex;gap:10px;align-items:center;text-align:left;background:#1d343e;color:var(--ink);cursor:pointer;overflow:hidden}.hub-shortcut:hover{background:#294752;border-color:#78958f}.hub-shortcut svg{width:25px;height:25px;flex:none;fill:none;stroke:#e9bb75;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.hub-shortcut div{min-width:0;flex:1}.hub-shortcut b{display:block;font-size:13px}.hub-shortcut small{display:block;font-size:11px;color:#a9c0c1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hub-shortcut>span{color:#a9c0c1;font-size:17px}
+dialog.life-hub{border:1px solid #52717d;border-radius:22px;color:var(--ink);background:#132731;width:min(1000px,calc(100vw - 30px));max-width:none;max-height:min(90dvh,860px);padding:0;box-shadow:0 22px 90px #0009;overflow:auto;}dialog.life-hub::backdrop{background:#09141bbd;backdrop-filter:blur(4px)}
+.hub-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 24px 14px;border-bottom:1px solid #39515a;background:#1b323d;position:sticky;top:0;z-index:3}.hub-heading h2{font-size:clamp(22px,3vw,30px);margin:0;letter-spacing:-.03em;line-height:1.1}.hub-heading p{margin:5px 0 0;color:#a9bfc2;font-size:12px}.hub-close{width:40px;height:40px;border-radius:12px;background:#29424d;color:#f0eee6;border:1px solid #607680;font-size:22px;cursor:pointer;flex:none}.hub-close:hover{background:#3c5660}
+.hub-body{padding:18px 24px 24px}.hub-tabs{display:flex;gap:7px;overflow-x:auto;padding-bottom:10px;margin-bottom:13px;scrollbar-width:thin}.hub-tabs button{flex:0 0 auto;padding:10px 14px;border-radius:10px;border:1px solid #43606b;background:#253d48;color:#dce8e6;cursor:pointer;font-size:13px;font-weight:750;white-space:nowrap}.hub-tabs button[aria-pressed=true]{background:#ccebd8;color:#1e3b43;border-color:#ccebd8}
+.hub-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 15px}.hub-kpi{background:#213a45;border:1px solid #3d5964;border-radius:15px;padding:14px}.hub-kpi small{display:block;font-size:12px;color:#b4c6c8;margin-bottom:5px}.hub-kpi b{display:block;font-size:clamp(17px,2.7vw,25px);color:#f2d39e;font-weight:850;overflow-wrap:anywhere;line-height:1.15}.hub-kpi b.negative{color:#ffa798}.hub-kpi b.positive{color:#a4e8c0}.hub-card{border:1px solid #3c5863;border-radius:15px;padding:15px;background:#1c323d;margin:12px 0}.hub-card h3,.hub-label{font-size:15px;font-weight:800;margin:0 0 10px;color:#e4e4d8}.hub-card small{color:var(--mute)}.hub-chart{display:block;width:100%;height:auto}.hub-chart text{font-size:10px;fill:#afc1c5;font-family:Archivo,system-ui,sans-serif}.hub-filter{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:13px 0}.hub-filter label{font-size:12px;color:#adbec3}.hub-filter select{background:#253e49;color:#e7eae4;min-height:39px;border:1px solid #4b6771;padding:7px 12px;border-radius:9px;font:inherit;font-size:13px;max-width:100%}.hub-timeline{margin:0;padding:0;list-style:none}.hub-timeline>li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;position:relative;padding-bottom:11px}.hub-timeline>li:before{content:'';position:absolute;top:28px;bottom:-8px;left:35px;width:2px;background:#3f5964}.hub-timeline>li:last-child:before{display:none}.hub-age{color:#e8c78e;background:#253e49;border:1px solid #53707b;border-radius:10px;font-size:13px;font-weight:800;padding:7px 5px;text-align:center;align-self:start;position:relative;z-index:1}.hub-events{display:grid;gap:6px}.hub-event{padding:10px 12px;border-radius:12px;border:1px solid #395660;background:#1e3540;font-size:14px;line-height:1.4;overflow-wrap:anywhere}.hub-empty{padding:14px 0;color:#aebfc3;font-size:14px;margin:0}.hub-group{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.hub-category{position:relative;text-align:left;border:1px solid #415f6b;border-radius:13px;min-height:98px;padding:14px;background:#213a45;color:#e8ede7;cursor:pointer}.hub-category:hover{background:#2f4a55}.hub-category h4{margin:0 0 5px;font-size:14px;display:flex;align-items:center;gap:7px}.hub-category h4 svg{width:20px;height:20px;fill:none;stroke:#e9c589;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.hub-category b{display:block;font-size:21px;color:#efdbb6;overflow-wrap:anywhere}.hub-category small{color:#aebfc3;display:block;font-size:11px;margin-top:2px}.hub-category .arrow{position:absolute;right:12px;top:12px;color:#aebfc3}.hub-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;padding:10px 0;border-bottom:1px solid #344f59;font-size:14px;align-items:center}.hub-row:last-child{border-bottom:0}.hub-row b{font-size:14px;white-space:nowrap;text-align:right}.hub-row small{display:block;font-size:12px;color:var(--mute)}.hub-row .negative{color:#ffa798}.hub-row .positive{color:#a4e8c0}.hub-asset{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;background:#1b323c;border:1px solid #385661;border-radius:13px;padding:11px;margin-bottom:8px}.hub-asset .vign{width:58px;height:54px}.hub-asset .vign.auto{width:85px}.hub-asset-name{font-size:14px;font-weight:750;overflow-wrap:anywhere}.hub-asset-name small{display:block;color:var(--mute);font-size:12px;font-weight:500}.hub-asset-value{text-align:right;font-size:15px;font-weight:800;color:#e9d5ae;overflow-wrap:anywhere}.hub-glyph{width:44px;height:44px;display:grid;place-items:center;background:#2a4651;border-radius:11px;color:#e9bb75}.hub-glyph svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.hub-manage{margin:4px 0 12px;display:flex;gap:7px;flex-wrap:wrap}.hub-manage button{min-height:42px;font-size:13px;padding:8px 14px}.hub-note{font-size:12px;color:#a6b9bd;margin:10px 0 0}.hub-search{width:min(260px,100%);color:#e9eee8;border:1px solid #54717b;background:#162e39;border-radius:10px;padding:9px 12px;font:inherit;font-size:13px}.hub-person{display:flex;gap:10px;align-items:center;padding:9px;border-bottom:1px solid #3b555e}.hub-person .hub-glyph{flex:none}.hub-person b{display:block;font-size:14px}.hub-person small{display:block;font-size:12px;color:var(--mute)}
+@media(max-width:600px){.top{flex-wrap:wrap}.who{flex:1}.hud-nav{flex:1 0 100%;justify-content:flex-end;gap:7px}.hud-nav .hud-journal{flex:1;justify-content:center;font-size:11px;padding:7px 9px;min-height:34px}.hud-nav .hud-journal:after{display:none}.hud-nav svg{width:16px;height:16px}.hub-shortcut{padding:9px;gap:6px}.hub-shortcut svg{width:20px;height:20px}.hub-shortcut b{font-size:12px}.hub-shortcut small{font-size:10px}dialog.life-hub{width:calc(100vw - 16px);max-height:94dvh;border-radius:17px}.hub-heading{padding:14px}.hub-body{padding:12px}.hub-kpis{grid-template-columns:1fr 1fr;gap:7px}.hub-kpi{padding:10px}.hub-kpi:first-child{grid-column:1/-1}.hub-kpi b{font-size:20px}.hub-category{padding:10px;min-height:90px}.hub-category b{font-size:17px}.hub-category h4{font-size:12px}.hub-category h4 svg{width:17px;height:17px}.hub-asset{padding:8px;gap:7px;grid-template-columns:auto minmax(0,1fr)}.hub-asset-value{grid-column:2;font-size:14px;text-align:left}.hub-asset .vign{width:45px;height:45px}.hub-asset .vign.auto{width:66px}.hub-timeline>li{grid-template-columns:60px minmax(0,1fr);gap:8px}.hub-timeline>li:before{left:28px}.hub-event{font-size:13px}.hub-age{font-size:12px}.hub-tabs button{padding:9px 11px;font-size:12px}}
+
 </style></head><body><header class="band"><div class="wrap">
   <div class="top"><div class="avbox" id="av"></div><div class="who"><b id="nom">Une seule vie</b><span id="sous"></span></div><div class="age" id="age"></div></div>
   <div class="fig" id="fig"></div>
@@ -2982,17 +2992,122 @@ rendrePerso=function(E){
  E.querySelectorAll('[data-po]').forEach(b=>b.onclick=()=>{const i=+b.dataset.po,B=S.biens[i];if(S.porte[B.sl]===i)delete S.porte[B.sl];else{S.porte[B.sl]=i;if(B.sl==='haut'&&S.look.outfit)S.look.outfit.top='auto'}UI.res='';finChoix()});
  E.querySelectorAll('[data-ve]').forEach(b=>b.onclick=()=>{const B=vendreBien(+b.dataset.ve);UI.res=`<div class="msg">Revendu : ${esc(B.n)}, ${eur(B.v)}.</div>`;finChoix()});
 };
-/* Les statistiques restent dans le HUD, l’historique s’ouvre à la demande. */
 const originalRenderUI=rendre;
 rendre=function(){
  const creating=!S||S.phase==='creation',home=!creating&&S.phase==='libre'&&UI.vue==='menu'&&!UI.ent;
  document.body.classList.toggle('creation-mode',creating);document.body.classList.toggle('game-home',home);
  originalRenderUI();
- const top=document.querySelector('.top');let button=top.querySelector('.hud-journal');
- if(!button){button=document.createElement('button');button.type='button';button.className='hud-journal';button.textContent='Mon journal';button.onclick=()=>{journalOpen=!journalOpen;rendre();if(journalOpen)$('jbox').scrollIntoView({behavior:'smooth',block:'nearest'})};top.append(button)}
- button.hidden=creating;button.setAttribute('aria-expanded',String(journalOpen));
- $('fig').hidden=creating||!journalOpen;$('jbox').hidden=creating||!journalOpen;
- if(!creating&&journalOpen)courbe();
+};
+/* Carnet et portefeuille. Les calculs du moteur restent la référence. */
+Object.assign(iconsUI,{book:'M3 4h7l2 2 2-2h7v16h-7l-2 2-2-2H3z M12 6v16 M6 8h3 M6 12h3 M15 8h3 M15 12h3',car:'M3 16v-5l3-5h12l3 5v5 M3 12h18 M5 16v3 M19 16v3 M6 14h2 M16 14h2',chart:'M3 20V4 M3 20h18 M6 16l5-5 4 3 6-9 M17 5h4v4',debt:'M3 6h18v14H3z M3 10h18 M7 15h4 M15 15h2'});
+let hubMode='journal',hubPage='jalons',hubLifePeriod='all',hubLifeOrder='desc';
+const hubSum=(a,k='v')=>(a||[]).reduce((n,x)=>n+(Number(x[k])||0),0);
+const hubCash=()=>Number(S.argent)||0;
+function hubValues(){
+ const cash=hubCash(),bank=(S.livret||0)+(S.bourse||0)+(S.crypto||0),immo=hubSum(S.immo)+valChantiers(),autos=hubSum(S.autos),objets=hubSum(S.biens),affaires=valBoite()+valActifs()+(S.groupe?.val||0),credits=hubSum(S.prets,'c')+hubSum(S.immo,'c'),dettes=credits+Math.max(0,-cash);
+ return {cash,bank,immo,autos,objets,affaires,credits,dettes,net:patrimoine(),gross:patrimoine()+dettes};
+}
+const hubMoney=n=>eur(n||0);
+const hubKpi=(l,v,cl='')=>`<div class="hub-kpi"><small>${l}</small><b class="${cl}">${v}</b></div>`;
+const hubGlyph=k=>`<span class="hub-glyph">${iconUI(k)}</span>`;
+const hubTabs=(arr,sel)=>`<div class="hub-tabs" role="group" aria-label="Sections">${arr.map(([k,l])=>`<button type="button" data-hub-page="${k}" aria-pressed="${k===sel}">${l}</button>`).join('')}</div>`;
+const hubEmpty=txt=>`<p class="hub-empty">${txt}</p>`;
+const hubRow=(n,v,sub='',cl='')=>`<div class="hub-row"><span>${esc(n)}${sub?'<small>'+esc(sub)+'</small>':''}</span><b class="${cl}">${v}</b></div>`;
+const hubAsset=(n,v,sub,icon)=>`<div class="hub-asset">${icon}<div class="hub-asset-name">${esc(n)}${sub?'<small>'+esc(sub)+'</small>':''}</div><div class="hub-asset-value">${hubMoney(v)}</div></div>`;
+function hubAction(view,label){
+ if(S.phase!=='libre'||UI.ent)return '';
+ const i=ACT.findIndex(a=>a.vue===view&&(!a.si||a.si())&&(S.job!=='prison'||a.pr));
+ return i<0?'':`<button class="btn" data-hub-action="${i}">${label} →</button>`;
+}
+function hubChart(){
+ const C=(S.courbe||[]).filter(x=>Number.isFinite(x.a)&&Number.isFinite(x.f));if(!C.length)return hubEmpty('La courbe apparaîtra au fil de tes années.');
+ const W=560,H=118,X=a=>30+510*a/Math.max(1,S.age,C[C.length-1].a),Y=f=>10+84*(1-f/100);
+ const pts=C.map(p=>[X(p.a),Y(p.f)]);const path=pts.map(([x,y],i)=>(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)).join(' ');
+ const end=pts[pts.length-1];const fill=path+' L'+end[0]+' 94 L'+pts[0][0]+' 94 Z';
+ return `<svg class="hub-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Trajectoire de vie"><defs><linearGradient id="life-hub-grad" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#8ce8c0" stop-opacity=".35"/><stop offset="1" stop-color="#8ce8c0" stop-opacity="0"/></linearGradient></defs>${[0,50,100].map(n=>`<line x1="30" y1="${Y(n)}" x2="540" y2="${Y(n)}" stroke="#45606a" stroke-dasharray="4 5"/><text x="3" y="${Y(n)+4}">${n}</text>`).join('')}<path d="${fill}" fill="url(#life-hub-grad)"/><path d="${path}" fill="none" stroke="#8ce8c0" stroke-width="2.5" stroke-linejoin="round"/><circle cx="${end[0]}" cy="${end[1]}" r="4" fill="#e9bb75"/><text x="30" y="111">Naissance</text><text x="540" y="111" text-anchor="end">${S.age} ans</text></svg>`;
+}
+function hubTimeline(){
+ const J=(S.jalons||[]).filter(x=>x&&Number.isFinite(Number(x.age))&&x.t),groups=new Map();
+ const periods=[['all','Toute la vie'],['0','0–12 ans'],['13','13–17 ans'],['18','18–29 ans'],['30','30–49 ans'],['50','50–69 ans'],['70','70 ans et plus']];
+ const bounds={0:[0,12],13:[13,17],18:[18,29],30:[30,49],50:[50,69],70:[70,Infinity]};
+ const f=hubLifePeriod==='all'?J:J.filter(j=>+j.age>=bounds[hubLifePeriod][0]&&+j.age<=bounds[hubLifePeriod][1]);
+ for(const j of f){const a=+j.age;if(!groups.has(a))groups.set(a,[]);groups.get(a).push(j.t)}
+ const ages=[...groups.keys()].sort((a,b)=>hubLifeOrder==='desc'?b-a:a-b);
+ return `<div class="hub-filter"><label for="hub-period">Période</label><select id="hub-period">${periods.map(([k,l])=>`<option value="${k}" ${hubLifePeriod===k?'selected':''}>${l}</option>`).join('')}</select><label for="hub-order">Ordre</label><select id="hub-order"><option value="desc" ${hubLifeOrder==='desc'?'selected':''}>Plus récents</option><option value="asc" ${hubLifeOrder==='asc'?'selected':''}>Plus anciens</option></select></div><div class="hub-label">${f.length} moment${f.length!==1?'s':''} marquant${f.length!==1?'s':''}</div>${ages.length?`<ol class="hub-timeline">${ages.map(a=>`<li><span class="hub-age">${a===0?'Naissance':a+' ans'}</span><div class="hub-events">${groups.get(a).map(t=>`<div class="hub-event">${esc(t)}</div>`).join('')}</div></li>`).join('')}</ol>`:hubEmpty('Aucun jalon enregistré dans cette période.')}`;
+}
+function hubFamily(){
+ const kids=S.kids||[],items=(n,desc)=>`<div class="hub-person">${hubGlyph('social')}<div><b>${esc(n)}</b><small>${esc(desc)}</small></div></div>`;
+ let o='<div class="hub-card"><h3>Couple</h3>'+ (S.part?items(S.part.nom,S.flags.marie?'Mariage':S.flags.couple?'En couple':'Relation'):hubEmpty('Pas de partenaire actuellement.'))+'</div>';
+ o+='<div class="hub-card"><h3>Enfants et petits-enfants</h3>'+ (kids.length?kids.map(k=>items(k.p,(k.g==='f'?'Fille':'Fils')+' · '+Math.max(0,ageK(k))+' ans'+(Number.isFinite(k.rel)?' · Relation '+k.rel+'/100':''))+(k.ptits||[]).map(g=>'<div style="padding-left:24px">'+items(g.p,(g.g==='f'?'Petite-fille':'Petit-fils')+' · '+Math.max(0,S.age-g.an)+' ans')+'</div>').join('')).join(''):hubEmpty('Tu n’as pas encore d’enfant.'))+'</div>';
+ if(S.ami&&!S.flags.amiPerdu)o+='<div class="hub-card"><h3>Amis</h3>'+items(S.ami,'Ami proche')+'</div>';
+ if(S.pet)o+='<div class="hub-card"><h3>Animal de compagnie</h3>'+items(S.pet.n,S.pet.t)+'</div>';
+ return o;
+}
+function hubJournal(){
+ const J=S.jalons||[],last=J.length?J[J.length-1]:null,score=S.courbe?.[S.courbe.length-1]?.f;
+ return hubTabs([['jalons','Jalons de vie'],['famille','Entourage'],...(ARCH.length?[['archives','Vies passées']]:[])],hubPage)+
+ (hubPage==='archives'?'<div class="hub-card"><h3>Vies passées</h3>'+ARCH.map(a=>'<div class="hub-event">'+esc(a)+'</div>').join('')+'</div>':hubPage==='famille'?'<div class="hub-kpis">'+hubKpi('Enfants',String((S.kids||[]).length))+hubKpi('Petits-enfants',String(nbPetits()))+hubKpi('Statut',S.flags.marie?'Mariage':S.flags.couple?'En couple':S.part?'Relation':'Seul(e)')+'</div>'+hubFamily():
+ `<div class="hub-kpis">${hubKpi('Âge actuel',S.age+' ans')}${hubKpi('Jalons enregistrés',J.length)}${hubKpi('Enfants / petits-enfants',(S.kids||[]).length+' / '+nbPetits())}</div><div class="hub-card"><h3>Trajectoire de vie ${Number.isFinite(score)?' · '+score+'/100':''}</h3>${hubChart()}<p class="hub-note">Indice de vie du jeu : statut, patrimoine, moral et santé.</p></div>${hubTimeline()}`);
+}
+const hubPortfolioTabs=[['overview','Vue générale'],['placements','Comptes & placements'],['immo','Immobilier'],['autos','Garage'],['objets','Objets'],['affaires','Entreprises'],['dettes','Dettes']];
+function hubPortfolio(){
+ const V=hubValues(),N=S.biens||[],A=S.autos||[],I=S.immo||[],P=S.prets||[],B=S.actifs||[],Ch=S.chantiers||[];
+ const categories=[
+ ['placements','Comptes & placements',Math.max(0,V.cash)+V.bank,'wallet','Solde, livret, bourse, crypto'],
+ ['immo','Immobilier',V.immo,'home',I.length+' bien'+(I.length!==1?'s':'')+(Ch.length?' · '+Ch.length+' chantier(s)':'')],
+ ['autos','Garage',V.autos,'car',A.length+' véhicule'+(A.length!==1?'s':'')],
+ ['objets','Objets et équipement',V.objets,'style',N.length+' objet'+(N.length!==1?'s':'')],
+ ['affaires','Entreprises et participations',V.affaires,'work',B.length+' affaire'+(B.length!==1?'s':'')+(valBoite()?' · entreprise active':'')],
+ ['dettes','Dettes',V.dettes,'debt',P.length+' prêt'+(P.length!==1?'s':'')+' · crédits immobiliers']
+ ];
+ const head=`<div class="hub-kpis">${hubKpi('Patrimoine net',hubMoney(V.net),V.net<0?'negative':'')}${hubKpi('Total des actifs',hubMoney(V.gross))}${hubKpi('Dettes restantes',hubMoney(V.dettes),V.dettes?'negative':'')}</div>`;
+ let o='';
+ if(hubPage==='overview'){
+  o=head+`<div class="hub-group">${categories.map(([k,l,v,ic,d])=>`<button type="button" class="hub-category" data-hub-page="${k}"><span class="arrow">›</span><h4>${iconUI(ic)}${l}</h4><b>${hubMoney(v)}</b><small>${d}</small></button>`).join('')}</div>`;
+  const bud=budget();if(bud.length){const incoming=bud.filter(x=>x[1]>0).reduce((a,x)=>a+x[1],0),out=-bud.filter(x=>x[1]<0).reduce((a,x)=>a+x[1],0),balance=revenu();o+=`<div class="hub-card"><h3>Budget mensuel</h3>${hubRow('Revenus',hubMoney(incoming),'','positive')}${hubRow('Dépenses',hubMoney(out),'','negative')}${hubRow('Reste chaque mois',hubMoney(balance),'',balance<0?'negative':'positive')}<details><summary style="cursor:pointer;color:#aecac8;font-size:13px;padding-top:10px">Voir le détail</summary>${bud.map(([l,v])=>hubRow(l,hubMoney(v),'',v<0?'negative':'positive')).join('')}</details></div>`}
+ }else if(hubPage==='placements'){
+  o=`<div class="hub-card"><h3>Argent disponible et placements</h3>${hubRow('Compte courant',hubMoney(V.cash),'',V.cash<0?'negative':'')}${hubRow('Livret d’épargne',hubMoney(S.livret))}${hubRow('Bourse',hubMoney(S.bourse))}${hubRow('Cryptomonnaies',hubMoney(S.crypto))}</div><div class="hub-manage">${hubAction('livret','Gérer le livret')}${hubAction('bourse','Gérer la bourse')}${hubAction('crypto','Gérer la crypto')}${hubAction('banque','Banque')}</div>`;
+ }else if(hubPage==='immo'){
+  o=`<div class="hub-manage">${hubAction('immo','Gérer mes biens')}${hubAction('logement','Mon logement')}</div>`+ (I.length||Ch.length?I.map(b=>hubAsset(b.n,b.v,[b.hab?'Résidence principale':'Loyer '+hubMoney(b.l)+'/mois',b.c?'Crédit restant '+hubMoney(b.c):'Sans crédit'].join(' · '),hubGlyph('home'))).join('')+Ch.map(c=>hubAsset(c.n||c.p||'Chantier immobilier',c.paye,'Investissement engagé · fin prévue à '+(c.fin||'?')+' ans',hubGlyph('home'))).join(''):hubEmpty('Tu ne possèdes pas encore de bien immobilier.'));
+ }else if(hubPage==='autos'){
+  o=`<div class="hub-manage">${hubAction('autos','Ouvrir le garage')}</div>`+(A.length?A.map(a=>hubAsset(a.n,a.v,hubMoney(a.k)+' de frais / mois',`<span class="vign auto">${autoIcone(a.n,a.v)}</span>`)).join(''):hubEmpty('Ton garage est vide.'));
+ }else if(hubPage==='objets'){
+  const P=porte(),groups=[...Object.entries(SLOTS),['none','Matériel et prestige']];
+  o=`<div class="hub-manage">${hubAction('perso','Ouvrir le dressing')}${hubAction('boutique','Voir la boutique')}</div>`+(N.length?groups.map(([sl,l])=>{const rows=N.filter(b=>sl==='none'?!b.sl||!SLOTS[b.sl]:b.sl===sl);return rows.length?`<div class="hub-label">${l} · ${rows.length}</div>`+rows.map(b=>hubAsset(b.n,b.v,[b.sl&&P[b.sl]===b?'Porté':'En inventaire',b.cout?hubMoney(b.cout)+' / mois':''].filter(Boolean).join(' · '),`<span class="vign">${objetSVG({n:b.n,sl:b.sl,v:b.col,ty:b.ty,c:b.sl==='montre'?'montres':''},44)}</span>`)).join(''):''}).join(''):hubEmpty('Tu ne possèdes pas encore d’objet.'));
+ }else if(hubPage==='affaires'){
+  o=`<div class="hub-manage">${hubAction('rachats','Gérer les affaires')}${hubAction('monde','Filiales')}${hubAction('business','Créer une entreprise')}</div>`;
+  const entries=[...(valBoite()?[hubAsset(S.car?.club||'Ton entreprise',valBoite(),'Valeur estimée de tes parts',hubGlyph('work'))]:[]),...(S.groupe?[hubAsset('Groupe de luxe',S.groupe.val,S.groupe.n+' maisons',hubGlyph('work'))]:[]),...B.map(b=>hubAsset(b.n,b.v,b.lib||'Affaire détenue',hubGlyph('work')))];
+  o+=entries.length?entries.join(''):hubEmpty('Tu ne détiens pas encore d’entreprise ou de participation.');
+ }else if(hubPage==='dettes'){
+  o=`<div class="hub-manage">${hubAction('banque','Ouvrir la banque')}${hubAction('immo','Crédits immobiliers')}</div><div class="hub-card"><h3>Total à rembourser</h3>${hubRow('Crédits personnels',hubMoney(hubSum(P,'c')))}${hubRow('Crédits immobiliers',hubMoney(hubSum(I,'c')))}${hubRow('Découvert bancaire',hubMoney(Math.max(0,-V.cash)))}${hubRow('Total',hubMoney(V.dettes),'','negative')}</div>`+P.map(p=>hubAsset(p.n,p.c,hubMoney(p.m)+' / mois',hubGlyph('debt'))).join('')+I.filter(b=>b.c>0).map(b=>hubAsset(b.n,b.c,hubMoney(b.m)+' / mois',hubGlyph('home'))).join('');
+ }
+ return hubTabs(hubPortfolioTabs,hubPage)+o+(hubPage==='overview'?'<p class="hub-note">Valeurs estimées par le jeu, mises à jour avec ta partie.</p>':'');
+}
+function hubPopulate(d){
+ d.innerHTML=`<div class="hub-heading"><div><h2>${hubMode==='journal'?'Ma vie':'Mon patrimoine'}</h2><p>${nomComplet()} · ${S.age} ans</p></div><button type="button" class="hub-close" aria-label="Fermer" autofocus>×</button></div><div class="hub-body">${hubMode==='journal'?hubJournal():hubPortfolio()}</div>`;
+ d.querySelector('.hub-close').onclick=()=>d.close();
+ d.querySelectorAll('[data-hub-page]').forEach(b=>b.onclick=()=>{hubPage=b.dataset.hubPage;hubPopulate(d);d.scrollTop=0});
+ const per=d.querySelector('#hub-period'),order=d.querySelector('#hub-order');
+ if(per)per.onchange=()=>{hubLifePeriod=per.value;hubPopulate(d)};
+ if(order)order.onchange=()=>{hubLifeOrder=order.value;hubPopulate(d)};
+ d.querySelectorAll('[data-hub-action]').forEach(b=>b.onclick=()=>{const i=+b.dataset.hubAction,a=ACT[i];if(S.phase!=='libre'||UI.ent||!a||a.si&&!a.si()||S.job==='prison'&&!a.pr)return;d.close();UI.res='';faireAction(i);window.scrollTo({top:0,behavior:'smooth'})});
+}
+function openLifeHub(mode){
+ if(!S||S.phase==='creation'||(S.phase==='scene'&&!S.res&&scene(S.scene)?.chrono))return;
+ hubMode=mode;hubPage=mode==='journal'?'jalons':'overview';
+ let d=$('life-hub');if(!d){d=document.createElement('dialog');d.id='life-hub';d.className='life-hub';d.setAttribute('aria-label','Carnet de vie et patrimoine');document.body.append(d);d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}})}
+ hubPopulate(d);if(!d.open)d.showModal();
+}
+const hubOriginalRender=rendre;
+rendre=function(){
+ hubOriginalRender();
+ const creating=!S||S.phase==='creation',top=document.querySelector('.top');let nav=top.querySelector('.hud-nav');
+ if(!nav){top.querySelector('.hud-journal')?.remove();nav=document.createElement('div');nav.className='hud-nav';nav.innerHTML=`<button type="button" class="hud-journal" data-life-hub="journal">${iconUI('book')}<span>Ma vie</span></button><button type="button" class="hud-journal" data-life-hub="patrimoine">${iconUI('wallet')}<span>Patrimoine</span></button>`;top.append(nav);nav.querySelectorAll('button').forEach(b=>b.onclick=()=>openLifeHub(b.dataset.lifeHub))}
+ nav.hidden=creating;const limited=!creating&&S.phase==='scene'&&!S.res&&scene(S.scene)?.chrono;
+ nav.querySelectorAll('button').forEach(b=>{b.hidden=false;b.disabled=!!limited});
+ $('fig').hidden=true;$('jbox').hidden=true;$('passees').hidden=true;
+ const target=document.querySelector('.world-caption');
+ if(target&&!creating){const J=S.jalons||[],last=J[J.length-1];const quick=document.createElement('div');quick.className='hub-shortcuts';quick.innerHTML=`<button class="hub-shortcut" data-life-hub="journal">${iconUI('book')}<div><b>Ma vie</b><small>${esc(last?last.t:J.length+' jalons')}</small></div><span>›</span></button><button class="hub-shortcut" data-life-hub="patrimoine">${iconUI('wallet')}<div><b>Patrimoine</b><small>${hubMoney(patrimoine())} net</small></div><span>›</span></button>`;target.prepend(quick);quick.querySelectorAll('button').forEach(b=>b.onclick=()=>openLifeHub(b.dataset.lifeHub))}
 };
 
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
