@@ -1,0 +1,16 @@
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1300,height:1000}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.route('**/fonts.googleapis.com/**',r=>r.abort());
+await p.goto('file://'+process.cwd()+'/dbg.html');
+await p.fill('#pr','Yanis');await p.fill('#nf','Koumba');await p.click('[data-v="m"]');await p.click('button[type=submit]');
+await p.evaluate(()=>{const X=window.__X;const S=window.__G();S.age=26;S.moral=80;
+ const base=X.looks();const styles=['court','boucles','afro','long','tresses','chignon','rase','degrade','locks','carre','queue','waves'];
+ const tenues=[['#2b2f36','capuche'],['#1e2430','costume'],['#1f2a44','doudoune'],['#c8102e','maillot'],['#3a7d44','chemise'],['#b07a3c','costume']];
+ let h='<div style="width:1260px;margin-left:-240px;background:#fff">';
+ h+='<div style="display:grid;grid-template-columns:repeat(12,1fr)">'+styles.map((st,i)=>`<div style="height:210px">${X.corpsSVG({...base,style:st,genre:i%2?'f':'m',barbe:i%3==0,peau:i%6,couleur:i%5,tenue:tenues[i%6],montre:['or','acier','noir'][i%3],chaussures:['#f5f5f5','#c8102e','#111111'][i%3],boucles:1,lunettes:i==4})}</div>`).join('')+'</div>';
+ h+='<div style="display:grid;grid-template-columns:repeat(12,1fr)">'+styles.map((st,i)=>`<div style="height:100px">${X.avatarSVG({...base,style:st,genre:i%2?'m':'f',barbe:i%4==1,peau:(i+3)%6,couleur:(i+2)%5,tenue:tenues[(i+1)%6],moral:i%3?80:20})}</div>`).join('')+'</div>';
+ h+='<div style="display:flex;flex-wrap:wrap;gap:4px">'+X.AUTOS.map(A=>`<div style="text-align:center;font:10px sans-serif">${X.autoIcone(A[0],A[1]).replace('width="92" height="44"','width="200" height="96"')}<br>${A[0].slice(0,22)}</div>`).join('')+'</div>';
+ h+='<div style="display:flex;flex-wrap:wrap;gap:6px">'+X.ITEMS.map(I=>X.objetSVG(I,80)).join('')+'</div></div>';
+ document.querySelector('main').innerHTML=h});
+await p.waitForTimeout(500);await p.screenshot({path:'gfx.png',fullPage:true});
+console.log(errs);await b.close()})();

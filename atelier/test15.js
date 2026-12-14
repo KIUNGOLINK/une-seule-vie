@@ -1,0 +1,10 @@
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1300,height:1000}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.route('**/fonts.googleapis.com/**',r=>r.abort());
+await p.goto('file://'+process.cwd()+'/dbg.html');
+await p.fill('#pr','Yanis');await p.fill('#nf','Koumba');await p.click('[data-v="m"]');await p.click('[data-k="depart"][data-v="2"]');await p.click('button[type=submit]');
+const ville=await p.$eval('#sous',e=>e.textContent);console.log('depart:',ville);
+await p.evaluate(()=>{const S=window.__G();S.age=24;const L0=S.look||{};S.job='car';S.car={id:'foot',r:4,depuis:22,parts:1,club:'Real Madrid'};S.flags.couple=1;S.part={nom:'Inès',g:'f'};
+ document.querySelector('main').innerHTML='<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;width:1200px;margin-left:-220px">'+['boite','police','prison','morgue','stade','scene','mariage','accident','luxe','adieu'].map(t=>window.__cine(t,'Tout va très vite. Trop vite. Personne ne s\'attendait à ça.')).join('')+'</div>'});
+await p.waitForTimeout(7500);await p.screenshot({path:'cines.png',fullPage:true});
+console.log(errs);await b.close()})();

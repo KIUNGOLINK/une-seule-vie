@@ -1,0 +1,15 @@
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1300,height:900}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.route('**/fonts.googleapis.com/**',r=>r.abort());
+await p.goto('file://'+process.cwd()+'/dbg.html');
+await p.fill('#pr','Mehdi');await p.fill('#nf','Koumba');await p.click('[data-v="m"]');await p.click('button[type=submit]');
+await p.evaluate(()=>{const S=window.__G();
+ const base={moral:70,sante:80,yeux:0,barbe:false,corp:1,chaussures:'#f5f5f5'};
+ const V=[['m',3,'court',0,['#2e86de','tshirt'],30],['f',1,'long',3,['#c0392b','tshirt'],28],['m',5,'afro',0,['#20252b','costume'],40],['f',4,'tresses',0,['#2b2f36','capuche'],22],['m',2,'degrade',1,['#1f2a44','doudoune'],35],['f',0,'chignon',2,['#5aa9e6','blouse'],45],['m',4,'rase',0,['#0b8a52','maillot'],24],['f',2,'boucles',4,['#2c3e66','chemise'],33],['m',1,'court',1,['#ff9f1c','gilet'],50],['f',5,'afro',0,['#8e5bd9','tshirt'],8],['m',3,'boucles',0,['#d62828','casquette'],14],['m',2,'court',2,['#20252b','costume'],70]];
+ const Ls=V.map(([g,pe,st,co,te,age],i)=>({...base,genre:g,peau:pe,style:st,couleur:co,tenue:te,age,corp:i%3,montre:i==2?'or':i==4?'acier':null,bijou:i==3?'chaine':null,sac:i==5?'#c8792f':null}));
+ let h='<div id="g" style="width:1280px;background:#e9e2d4;display:flex;flex-wrap:wrap">'+Ls.map(L=>`<div style="width:210px;height:440px">${window.__CS(L)}</div>`).join('')+'</div>';
+ h+=''+'<div style="display:none">'+[0,2,3,6].map(i=>`<svg viewBox="0 0 640 300" width="320" style="background:#334">${'<g transform="translate(235 112) scale(.92)">'+window.__D(Ls[i])+'</g>'}</svg>`).join('')+'</div>';
+ S.look={...S.look,style:'degrade',peau:4};S.age=30;window.__NIV='t2';h+=`<div style="width:640px;display:inline-block">${window.__MS()}</div>`;window.__AMB='ville';h+=`<div style="width:640px;display:inline-block">${window.__Q()}</div>`;
+ h+=`<div style="width:640px">${window.__C('stade','x')}</div>`;
+ document.body.innerHTML=h});
+await p.waitForTimeout(1200);await p.screenshot({path:'pers2.png',fullPage:true});console.log(errs);await b.close()})();

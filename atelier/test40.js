@@ -1,0 +1,12 @@
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1300,height:900}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.route('**/fonts.googleapis.com/**',r=>r.abort());
+await p.goto('file://'+process.cwd()+'/dbg.html');
+await p.fill('#pr','Mehdi');await p.fill('#nf','Koumba');await p.click('[data-v="m"]');await p.click('button[type=submit]');
+await p.evaluate(()=>{const S=window.__G();S.age=30;
+ const W=window.__I().filter(i=>i.c==='materiel'||i.c==='prestige');
+ S.biens=W.slice(0,8).map(I=>({n:I.n,v:I.p}));
+ let h='<div id="g" style="width:1260px;background:#f4efe6;padding:10px;display:flex;flex-wrap:wrap;gap:8px">'+W.map(I=>`<div style="width:120px;text-align:center;font:11px sans-serif">${window.__O(I,110)}<br>${I.n}</div>`).join('')+'</div>';
+ window.__NIV='t3';h+=`<div style="width:640px;display:inline-block">${window.__MS()}</div>`;window.__NIV='studio';h+=`<div style="width:640px;display:inline-block">${window.__MS()}</div>`;
+ document.body.innerHTML=h});
+await p.waitForTimeout(1200);await p.screenshot({path:'ico4.png',fullPage:true});console.log(errs);await b.close()})();

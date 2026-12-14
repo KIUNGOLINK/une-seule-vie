@@ -1,0 +1,20 @@
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:900,height:1000}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.route('**/fonts.googleapis.com/**',r=>r.abort());
+await p.goto('file://'+process.cwd()+'/dbg.html');
+await p.fill('#pr','Maxime');await p.fill('#nf','Koumba');await p.click('[data-v="m"]');await p.click('button[type=submit]');
+const step=async(stopAge)=>{for(let i=0;i<900;i++){const s=await p.$('#suite');if(s){const age=await p.$eval('#age',e=>parseInt(e.textContent));if(age>=stopAge)return;await s.click();continue}
+ const go=await p.$('#go,#ok');if(go){await go.click();continue}const c=await p.$$('.choix button');if(c.length)await c[0].click()}};
+await step(25);
+await p.evaluate(()=>{const S=window.__G();S.argent=6000000;S.flags.couple=1;S.part=S.part||{nom:'Aimée',g:'f',tox:false};S.kids=[{p:'Noah',g:'m',an:S.age-22,rel:80,inv:3}];});
+const clickAct=async(t)=>{for(const x of await p.$$('[data-a]')){if((await x.innerText()).startsWith(t)){await x.click();return true}}return false};
+await clickAct('Immobilier');{const a=await p.$$('[data-b]');await a[6].click()}await p.click('#ret');
+await clickAct('Voitures');{const a=await p.$$('[data-au]');await a[16].click()}await p.click('#ret');
+await clickAct('Boutique');{const a=await p.$$('[data-it]');await a[7].click()}await p.click('#ret');
+await p.evaluate(()=>{const S=window.__G();S.st.sante=0});await p.click('#suite');
+await p.screenshot({path:'succ.png',fullPage:true});
+const hk=await p.$('[data-hk]');if(hk)await hk.click();
+await step(99);
+await p.screenshot({path:'heritier.png'});
+const j=await p.$eval('#journal',e=>e.innerText);console.log(j.slice(0,500));
+console.log(errs);await b.close()})();

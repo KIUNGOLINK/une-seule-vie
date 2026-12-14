@@ -1,0 +1,10 @@
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1100,height:900}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.route('**/fonts.googleapis.com/**',r=>r.abort());
+await p.goto('file://'+process.cwd()+'/dbg.html');
+await p.fill('#pr','Mehdi');await p.fill('#nf','Koumba');await p.click('[data-v="m"]');await p.click('button[type=submit]');
+await p.evaluate(()=>{const S=window.__G();S.part={nom:'Inès',g:'f',amour:60};S.argent=1e7;S.energie=5;
+ const W=window.__I().filter(i=>i.c==='bijoux'||i.sl==='sac'||/Paul/.test(i.n));
+ let h='<div id="g" style="width:1050px;background:#f4efe6;padding:10px;display:flex;flex-wrap:wrap;gap:8px">'+W.map(I=>`<div style="width:120px;text-align:center;font:11px sans-serif">${window.__O(I,110)}<br>${I.n}</div>`).join('')+'</div><div id="cad" style="width:560px"></div>';
+ document.body.innerHTML=h;window.__RC(document.getElementById('cad'))});
+await p.waitForTimeout(1200);await p.screenshot({path:'ico3.png',fullPage:true});console.log(errs);await b.close()})();

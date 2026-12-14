@@ -1,0 +1,10 @@
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1300,height:900}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.route('**/fonts.googleapis.com/**',r=>r.abort());
+await p.goto('file://'+process.cwd()+'/dbg.html');
+await p.fill('#pr','Mehdi');await p.fill('#nf','Koumba');await p.click('[data-v="m"]');await p.click('button[type=submit]');
+await p.evaluate(()=>{const S=window.__G();S.age=40;S.part={nom:'Inès',g:'f',amour:60};S.argent=1e8;S.energie=5;S.biens=[{n:'Œuvre de Basquiat (enchères)',v:15e6},{n:'TV OLED 77 pouces',v:3000}];
+ const A=window.__A();let h='<div style="display:flex;gap:10px;align-items:flex-start"><div><div style="background:#fff;padding:6px;border-radius:8px">'+window.__AI(A[24][0],A[24][1]).replace('width="92" height="44"','width="200" height="96"')+'</div><div style="width:110px">'+window.__O(window.__I().find(i=>/Basquiat/.test(i.n)),110)+'</div></div><div id="cad" style="width:520px"></div>';
+ window.__NIV='palace';h+=`<div style="width:560px">${window.__MS()}</div></div>`;
+ document.body.innerHTML=h;window.__RC(document.getElementById('cad'))});
+await p.waitForTimeout(1200);await p.screenshot({path:'ico6.png',fullPage:true});console.log(errs);await b.close()})();
