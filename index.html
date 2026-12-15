@@ -3594,7 +3594,7 @@ function lifeYearBalance(){
  if(S.age===17&&!b.jeuneAcquis){b.jeuneAcquis=true;skillGain('strategie',Math.round(b.habitudes.etudes/8));skillGain('emotion',Math.round(b.habitudes.social/8));skillGain('gestion',Math.round(b.habitudes.travail/8));jal('Les habitudes de jeunesse influencent ta vie adulte')}
  if(S.age>=16){b.stress=cl(b.stress+(over?13:heavy?5:work?1:-5)-rest*7-(family?3:0));if(b.stress>=65){S.st.sante=cl(S.st.sante-2);S.st.moral=cl(S.st.moral-5)}if(neglect){S.st.famille=cl(S.st.famille-5);for(const k of S.kids||[])k.rel=cl((k.rel??65)-5)}if(heavy&&!b.friends)S.st.amis=cl(S.st.amis-3);
  if(S.part){const p=S.part;let change=care>0?0:-(heavy?11:4);if(over&&!care)change-=3;if(b.gifts&&!care)change+=2;if(family&&!care)change+=2;p.amour=cl(coupleScore()+change);
- if(p.amour<=12&&care===0){const n=p.nom;D=[];finCouple(false);m({moral:-12,famille:-10});jal('Séparation avec '+n+' : la relation s’est éteinte')}
+ if(p.amour<=12&&care===0&&!coupleHasPending()){const n=p.nom;D=[];finCouple(false);m({moral:-12,famille:-10});jal('Séparation avec '+n+' : la relation s’est éteinte')}
  else if(p.amour<40&&care===0&&!(b.lastWarning===S.age-1)){b.lastWarning=S.age;jal(p.nom+' se sent délaissé(e)')}
  }}
  b.history.unshift({age:S.age,work,family,care,rest,stress:b.stress,relationship:S.part?coupleScore():null});b.history=b.history.slice(0,20);
@@ -3695,6 +3695,108 @@ const intlPopulate=hubPopulate;hubPopulate=function(d){intlPopulate(d);d.querySe
 function activeCar(){return (S.autos||[]).find(x=>x.active)||(S.autos||[]).slice().sort((a,b)=>b.v-a.v)[0]}
 function driveTrip(a){if(!familyAccess()||S.age<18||!S.autos.includes(a)||S.energie<=0||S.argent<30)return false;S.autos.forEach(x=>x.active=x===a);S.energie--;S.argent-=30;a.km=(a.km||0)+150;lifeUse('rest');if(S.part)coupleCare(4);else lifeUse('family');m({moral:4});S.eff=S.eff||{};S.eff.kids=1;return true}
 const giftContinue=continuerAvec;continuerAvec=function(idx){const k=S.kids?.[idx],items=k?.cadeaux?JSON.parse(JSON.stringify(k.cadeaux)):[];const r=giftContinue(idx);for(const g of items){if(g.kind==='immo'){const o={n:g.n,v:g.v,c:0,m:0};normBien(o);S.immo.push(o)}else if(g.kind==='auto'){S.autos.push({n:g.n,v:g.v,k:coutAuto(g.v),col:false,active:true})}else if(g.sl||g.kind==='objet'){S.biens.push({n:g.n,v:g.v,k:g.k,sl:g.sl,col:g.col,ty:g.ty,fx:g.col||g.ty});if(g.sl)S.porte[g.sl]=S.biens.length-1}}sauver();rendre();return r};
+
+/* Amour et fidélité : les deux partenaires ont leur propre agence.
+   La négligence fragilise le lien, mais n'est jamais une justification de la tromperie. */
+function relationVie(){
+ if(!S.part||S.age<18)return null;
+ if(!S.part.vieCouple)S.part.vieCouple={id:(S.relSeq=(S.relSeq||0)+1),trust:75,absence:0,own:null,other:null,crisis:null,repair:false};
+ return S.part.vieCouple;
+}
+function relationRisk(r,work=0,care=0){
+ const low=Math.max(0,65-coupleScore())/100;
+ return Math.min(.45,Math.max(.012,.018+r.absence*.038+low*.28+(work>=2&&!care?.045:0)-(care?.025:0)));
+}
+function relationName(){const n=partenaire(0).nom;return n===S.part?.nom?'Alex':n}
+function affairAvailable(r){return !!r&&(!r.own||!r.own.active&&(r.own.revealed||S.age-r.own.since>=4))&&!r.crisis}
+function startAffair(){
+ const r=relationVie();if(!affairAvailable(r))return 'Tu dois d’abord clarifier la situation actuelle.';
+ r.own={name:relationName(),since:S.age,active:true,revealed:false};
+ S.part.amour=cl(coupleScore()-6);m({moral:3});jal('Tu entames une liaison en dehors de ton couple');
+ return 'Tu commences une liaison avec '+r.own.name+'. Ton partenaire ne le sait pas. Ce secret peut ressurgir dans les années suivantes.';
+}
+function endOwnAffair(){const r=relationVie();if(!r?.own?.active)return 'Il n’y a pas de liaison en cours.';r.own.active=false;return 'Tu mets fin à cette liaison. Ce qui s’est passé peut encore être découvert.'}
+function revealAffair(side){
+ const r=relationVie(),a=r?.[side];if(!a||a.revealed)return false;a.revealed=true;
+ r.trust=cl(r.trust-(side==='own'?42:38));S.part.amour=cl(coupleScore()-20);r.crisis={side,since:S.age};r.repair=false;
+ m({moral:-15,famille:-8});jal(side==='own'?'Ton infidélité est révélée':'Tu découvres l’infidélité de '+S.part.nom);
+ return true;
+}
+function splitRelation(txt){const n=S.part?.nom||'ton partenaire';finCouple(false);m({moral:-12,famille:-8});jal('Rupture avec '+n+' après une crise de confiance');return txt}
+function repairRelation(side,x){
+ const r=relationVie();if(!r)return 'La relation est terminée.';
+ // A reconciliation requires consent from both people; the hurt partner can refuse.
+ if(side==='own'&&x<Math.max(.12,.58-r.trust/125)){return splitRelation('Ton partenaire ne souhaite pas poursuivre la relation. Vous vous séparez.')}
+ if(side==='other'&&x<.14){return splitRelation('Ton partenaire reconnaît les faits mais ne souhaite pas continuer votre relation.')}
+ if(r.own)r.own.active=false;if(r.other)r.other.active=false;r.crisis=null;r.repair=true;
+ coupleCare(5);r.trust=cl(r.trust+3);learnNote('Reconstruire la confiance','Une réconciliation demande l’accord des deux personnes, du temps et des actes cohérents.','emotion',3);
+ return 'Vous décidez d’essayer de reconstruire votre couple. La confiance reste fragile ; elle reviendra progressivement si les actes suivent les paroles.';
+}
+const relationshipCare=coupleCare;
+coupleCare=function(n=8){relationshipCare(n);const r=relationVie();if(r){r.trust=cl(r.trust+(r.repair?Math.min(7,n/2):2));if(r.repair&&r.trust>=75){r.repair=false;jal('La confiance dans ton couple est rétablie')}}};
+function relationAnnual(){
+ const r=relationVie();if(!r)return;
+ const b=lifeBalance(),work=Math.max(b.work,S.eff?.travail?1:0),care=b.couple||0;
+ r.absence=Math.max(0,Math.min(8,r.absence+(care? -2:work>=2?2:1)));
+ if(!care){r.trust=cl(r.trust-(work>=2?5:2));if(r.repair)r.trust=cl(r.trust-3)}
+ else r.trust=cl(r.trust+Math.min(4,care*2));
+ r.lastRisk=relationRisk(r,work,care);
+ if((!r.other||!r.other.active&&r.other.revealed&&S.age-r.other.since>=3)&&!r.crisis&&ch(r.lastRisk)){
+  r.other={name:'',since:S.age,active:true,revealed:false};
+ }
+}
+const beforeRelationBalance=lifeYearBalance;lifeYearBalance=function(){relationAnnual();return beforeRelationBalance()};
+function coupleHasPending(){const r=S.part?.vieCouple;return !!(r&&[r.own,r.other].some(a=>a&&!a.revealed))}
+function relationEventValid(p){const r=relationVie();return !!r&&r.id===p.id}
+function relationQueue(out,key,p){queueLife(out,key,p);out.unshift(out.pop())}
+GEN.revelationCouple={a:[999,999],mk:()=>({}),si:p=>relationEventValid(p)&&!!relationVie()[p.side]&&!relationVie()[p.side].revealed,
+ t:p=>p.side==='own'?S.part.nom+' apprend l’existence de ta liaison'+(relationVie().own.active?' avec '+relationVie().own.name:' passée')+'. La conversation est inévitable.':S.part.nom+' reconnaît avoir eu une liaison avec une autre personne. Tu te sens trahi'+e()+'. Ce choix lui appartient, quelles que soient vos difficultés.',
+ c:p=>p.side==='own'?[
+ {t:'Reconnaître les faits et demander une chance',f:()=>{revealAffair('own');return repairRelation('own',p.x)}},
+ {t:'Accepter la rupture et assumer ton choix',f:()=>{revealAffair('own');return splitRelation('Vous mettez fin à votre relation.')}},
+ {t:'Prendre du recul avant de décider',f:()=>{revealAffair('own');endOwnAffair();return 'Vous prenez vos distances. Il faudra décider de la suite.'}}
+ ]:[
+ {t:'Écouter les explications et tenter de reconstruire',f:()=>{revealAffair('other');return repairRelation('other',p.x)}},
+ {t:'Prendre du temps pour réfléchir',f:()=>{revealAffair('other');return 'Tu n’es pas obligé de décider immédiatement. La question reviendra quand tu auras pris du recul.'}},
+ {t:'Mettre fin à la relation',f:()=>{revealAffair('other');return splitRelation('Tu décides de ne pas poursuivre cette relation. Il te faudra du temps pour te reconstruire.')}}
+ ]};
+GEN.apresTrahison={a:[999,999],mk:()=>({}),si:p=>relationEventValid(p)&&!!relationVie().crisis,
+ t:()=> 'La crise de confiance n’est pas résolue. Vous devez décider si vous voulez continuer ensemble, ou prendre des chemins différents.',
+ c:p=>[{t:'Proposer une reconstruction à deux',f:()=>repairRelation(relationVie().crisis.side,p.x)},{t:'Se séparer',f:()=>splitRelation('Tu décides de tourner la page. La séparation est douloureuse, mais vous pouvez reconstruire chacun votre vie.')} ]};
+const relationPlanner=planifier;
+planifier=function(){const out=relationPlanner(),r=relationVie();if(!r)return out;
+ if(r.crisis&&S.age>r.crisis.since){relationQueue(out,'apresTrahison',{id:r.id,x:R()});return out}
+ for(const side of ['own','other']){
+  const a=r[side];if(!a||a.revealed||S.age<=a.since)continue;
+  const years=S.age-a.since,discover=side==='own'?Math.min(.85,.25+years*.17+(a.active?.12:0)):.55;
+  if(years>=3||ch(discover)){relationQueue(out,'revelationCouple',{id:r.id,side,x:R()});break}
+ }
+ return out
+};
+ACT.push(
+ {cat:'Vie perso',t:'Entamer une liaison',s:'Une action · risque de trahison et de rupture',si:()=>S.age>=18&&!!S.part&&affairAvailable(relationVie()),f:()=>startAffair()},
+ {cat:'Vie perso',t:'Mettre fin à ta liaison',s:'Une action · le passé peut ressurgir',si:()=>S.age>=18&&!!S.part&&!!relationVie()?.own?.active,f:()=>endOwnAffair()},
+ {cat:'Vie perso',t:'Avouer ton infidélité',s:'Une action · vérité et crise de confiance',si:()=>S.age>=18&&!!S.part&&!!relationVie()?.own&&!relationVie().own.revealed,f:()=>{revealAffair('own');endOwnAffair();return 'Tu dis la vérité. Ton partenaire est blessé et a besoin de temps. Vous devrez décider de la suite.'}},
+ {cat:'Vie perso',t:'Faire le point après une trahison',s:'Une action · dialogue et reconstruction',si:()=>S.age>=18&&!!S.part&&!!relationVie()?.repair,f:()=>{coupleCare(10);m({moral:3,famille:3});return 'Vous discutez des limites, des attentes et des blessures. La confiance se reconstruit par des actes.'}}
+);
+// Existing random encounters use the same lasting relationship state.
+const oldOneNight=GEN.coupSoir.c;
+GEN.coupSoir.c=function(p){if(!S.part)return oldOneNight(p);return [
+ {t:'Refuser et rentrer chez toi',f:()=>{coupleCare(3);return 'Tu respectes ton engagement et rentres chez toi.'}},
+ {t:'Céder à la tentation',si:()=>affairAvailable(relationVie()),f:()=>startAffair()},
+ {t:'Mettre fin au couple avant d’aller plus loin',f:()=>{finCouple(false);m({moral:-5});return 'Tu choisis de ne pas mener de double vie. Tu es désormais célibataire.'}}
+]};
+GEN.ancienamour.c=function(){return [{t:'Respecter ton couple',f:()=>{coupleCare(3);return 'Les souvenirs restent des souvenirs.'}},{t:'Reprendre cette histoire en secret',si:()=>affairAvailable(relationVie()),f:()=>startAffair()},{t:'Rompre avant de reprendre contact',f:()=>{finCouple(false);m({moral:-5});return 'Tu mets fin à ta relation avant d’envisager une autre histoire.'}}]};
+const beforeSurprise=GEN.ruptureSurprise.si;GEN.ruptureSurprise.si=p=>beforeSurprise(p)&&!coupleHasPending()&&!S.part?.vieCouple?.crisis;
+function relationHUD(){
+ const r=relationVie();if(!r)return '';
+ return hubRow('Confiance',Math.round(r.trust)+'/100')+hubRow('Présence récente',r.absence>=5?'Éloignement important':r.absence>=2?'Lien fragilisé':'Lien entretenu')+
+ (r.own?.active?hubRow('Ta liaison',esc(r.own.name),r.own.revealed?'Connue du partenaire':'Non révélée'):'')+
+ (r.crisis?'<p class="hub-note">Crise de confiance : une décision reste à prendre.</p>':r.repair?'<p class="hub-note">Reconstruction en cours. Les efforts réguliers comptent.</p>':'')+
+ '<p class="hub-note">L’absence et la surcharge de travail peuvent fragiliser le couple, sans rendre une infidélité certaine ni excusable.</p>'
+}
+const balanceWithRelation=balanceHTML;balanceHTML=function(){return balanceWithRelation()+(S.part&&S.age>=18?'<div class="hub-card"><h3>Confiance dans le couple</h3>'+relationHUD()+'</div>':'')};
+const giftsWithRelation=giftPanel;giftPanel=function(p){return giftsWithRelation(p)+(p.key==='part'&&S.age>=18?'<div class="hub-card"><h3>Confiance et présence</h3>'+relationHUD()+'</div>':'')};
 
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
