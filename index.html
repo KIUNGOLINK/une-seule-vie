@@ -1,6 +1,6 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Une seule vie — Chaque choix compte</title>
 <meta name="description" content="Un jeu de simulation de vie en français. Du premier souffle au dernier, construis ta carrière, tes relations, ton patrimoine et ton héritage. Chaque choix compte.">
-<meta property="og:type" content="website"><meta property="og:title" content="Une seule vie — Chaque choix compte"><meta property="og:description" content="De ta naissance à ton dernier souffle, écris ton histoire. Carrière, famille, patrimoine, ambitions et rebondissements : à toi de choisir."><meta property="og:url" content="https://lentreheure.fr/"><meta property="og:image" content="https://lentreheure.fr/assets/decors/c_luxe.webp"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:title" content="Une seule vie — Chaque choix compte"><meta property="og:description" content="De ta naissance à ton dernier souffle, écris ton histoire. Carrière, famille, patrimoine, ambitions et rebondissements : à toi de choisir."><meta property="og:url" content="https://lentreheure.fr/"><meta property="og:image" content="https://lentreheure.fr/assets/decors/affiche-une-seule-vie.webp"><meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="Jeu narratif à choix où l'on crée son personnage (prénom, nom, sexe, apparence) puis vit toute une vie depuis la naissance, sans pouvoir recommencer. Chaque année mêle des événements réalistes, des événements générés au hasard et des actions libres : chercher un emploi, paris sportifs, casino, crypto, lancer un business, rencontres. Un avatar animé vieillit avec le personnage et une courbe de vie suit sa trajectoire. Ressemble à un simulateur de vie façon BitLife, en plus narratif.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -238,24 +238,17 @@ body.presentation-mode>header.band,body.presentation-mode>main.wrap{display:none
 #presentation .p-secondary{color:var(--p-text);border:1px solid #6f8587;background:#1a2931;text-decoration:none;font-weight:750;font-size:15px}
 #presentation .p-secondary:hover{background:#293b41}
 #presentation .p-nav .p-primary{min-height:40px;padding:10px 15px}
-#presentation .p-hero{display:grid;grid-template-columns: minmax(0,.95fr) minmax(0,1.05fr);min-height:490px;border:1px solid #33464b;border-radius:16px;overflow:hidden;background:#18282e;position:relative}
-#presentation .p-copy{padding:clamp(30px,5vw,65px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;z-index:2}
+#presentation .p-hero{display:grid;grid-template-columns: minmax(0,.88fr) minmax(0,1.12fr);min-height:520px;border:1px solid #33464b;border-radius:16px;overflow:hidden;background:#18282e;position:relative}
+#presentation .p-copy{padding:clamp(28px,4vw,48px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;z-index:2}
 #presentation .p-kicker{font-size:12px;font-weight:800;letter-spacing:2px;color:var(--p-green);margin:0 0 16px}
-#presentation h1{font-size:clamp(53px,6.6vw,90px);line-height:.91;letter-spacing:-.065em;font-weight:900;margin:0 0 20px;max-width:620px}
+#presentation h1{font-size:clamp(48px,4.7vw,65px);line-height:.99;letter-spacing:-.065em;font-weight:900;margin:0 0 20px;max-width:620px}
 #presentation h1 span{display:block;color:var(--p-gold)}
 #presentation .p-lead{font-size:clamp(18px,2vw,21px);line-height:1.45;color:#d7e1dc;margin:0 0 26px;max-width:470px}
 #presentation .p-actions{display:flex;gap:10px;flex-wrap:wrap}
 #presentation .p-save{color:var(--p-muted);font-size:13px;margin:12px 0 0}
 #presentation .p-visual{position:relative;min-height:420px;isolation:isolate;overflow:hidden;background:#717e78}
-#presentation .p-visual img{position:absolute;width:100%;height:100%;object-fit:cover;inset:0;object-position:center}
-#presentation .p-visual .p-scene-one{clip-path:polygon(0 0,62% 0,35% 100%,0 100%);object-position:32% center}
-#presentation .p-visual .p-scene-two{clip-path:polygon(63% 0,100% 0,100% 100%,36% 100%);object-position:65% center}
-#presentation .p-visual:after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,#101b22 0%,transparent 34%),linear-gradient(90deg,#17282e3b,transparent 30%)}
-#presentation .p-person{position:absolute;z-index:2;bottom:15px;width:54%;height:88%;filter:drop-shadow(0 8px 8px #0005);pointer-events:none}
-#presentation .p-person svg{width:100%;height:100%;overflow:visible}
-#presentation .p-person.one{left:0;bottom:9px}
-#presentation .p-person.two{right:0;bottom:15px;height:91%}
-#presentation .p-picture-label{position:absolute;z-index:3;bottom:16px;left:20px;right:20px;display:flex;justify-content:space-between;text-transform:uppercase;letter-spacing:1.5px;font-weight:800;font-size:10px;color:#fff;text-shadow:0 1px 5px #000}
+#presentation .p-visual img{position:absolute;width:100%;height:100%;object-fit:cover;inset:0;object-position:center 25%}
+#presentation .p-visual:after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#18282e22,transparent 24%);pointer-events:none}
 #presentation .p-section{padding:56px 0 0;scroll-margin-top:24px}
 #presentation .p-section h2{font-size:clamp(29px,4vw,44px);line-height:1.08;letter-spacing:-.04em;margin:0 0 12px;font-weight:850}
 #presentation .p-intro{margin:0 0 24px;color:var(--p-muted);max-width:700px}
@@ -281,8 +274,8 @@ body.presentation-mode>header.band,body.presentation-mode>main.wrap{display:none
 #presentation .p-status{min-height:1em;color:var(--p-green);font-size:12px;margin-left:12px}
 .presentation-return{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;padding:9px 13px;border:1px solid #82949755;border-radius:9px;color:inherit;background:transparent;cursor:pointer;font:700 13px Archivo,system-ui,sans-serif}
 .presentation-return:hover{background:#ffffff12}
-@media(max-width:850px){#presentation .p-shell{width:calc(100% - 36px)}#presentation .p-hero{grid-template-columns:1fr;min-height:0}#presentation .p-copy{padding:36px 28px}#presentation .p-visual{min-height:330px}#presentation .p-person{width:44%}#presentation .p-person.one{left:8%}#presentation .p-person.two{right:8%}#presentation .p-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:530px){#presentation .p-shell{width:calc(100% - 28px)}#presentation .p-nav{padding:15px 0;gap:10px}#presentation .p-brand{font-size:16px;gap:7px}.p-navlinks a{display:none}#presentation .p-brandmark{width:28px;height:28px;font-size:19px}#presentation .p-nav .p-primary{font-size:13px;padding:9px 12px}#presentation .p-copy{padding:29px 21px}#presentation h1{font-size:54px}#presentation .p-visual{min-height:255px}#presentation .p-lead{font-size:17px}#presentation .p-grid,#presentation .p-rules{grid-template-columns:1fr}#presentation .p-feature{display:grid;grid-template-columns:32% 1fr}#presentation .p-feature img{height:100%;min-height:110px}#presentation .p-feature div{padding:13px 15px}#presentation .p-feature h3{font-size:18px}#presentation .p-feature p{font-size:13px}#presentation .p-section{padding-top:37px}#presentation .p-end{flex-direction:column;align-items:flex-start;padding:21px;margin-top:35px}#presentation .p-end button{width:100%}#presentation .p-footer{flex-wrap:wrap}.presentation-return{padding:7px;font-size:12px}}
+@media(max-width:850px){#presentation .p-shell{width:calc(100% - 36px)}#presentation .p-hero{grid-template-columns:1fr;min-height:0}#presentation .p-copy{padding:36px 28px}#presentation .p-visual{min-height:0;aspect-ratio:1.16/1}#presentation .p-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:530px){#presentation .p-shell{width:calc(100% - 28px)}#presentation .p-nav{padding:15px 0;gap:10px}#presentation .p-brand{font-size:16px;gap:7px}.p-navlinks a{display:none}#presentation .p-brandmark{width:28px;height:28px;font-size:19px}#presentation .p-nav .p-primary{font-size:13px;padding:9px 12px}#presentation .p-copy{padding:29px 21px}#presentation h1{font-size:clamp(41px,11vw,49px)}#presentation .p-visual{min-height:0;aspect-ratio:1.06/1}#presentation .p-lead{font-size:17px}#presentation .p-grid,#presentation .p-rules{grid-template-columns:1fr}#presentation .p-feature{display:grid;grid-template-columns:32% 1fr}#presentation .p-feature img{height:100%;min-height:110px}#presentation .p-feature div{padding:13px 15px}#presentation .p-feature h3{font-size:18px}#presentation .p-feature p{font-size:13px}#presentation .p-section{padding-top:37px}#presentation .p-end{flex-direction:column;align-items:flex-start;padding:21px;margin-top:35px}#presentation .p-end button{width:100%}#presentation .p-footer{flex-wrap:wrap}.presentation-return{padding:7px;font-size:12px}}
 @media(prefers-reduced-motion:no-preference){#presentation .p-primary,#presentation .p-secondary{transition:background .15s,transform .15s}#presentation .p-primary:hover{transform:translateY(-1px)}}
 </style></head><body><section id="presentation" hidden aria-labelledby="p-title">
   <div class="p-shell">
@@ -296,10 +289,7 @@ body.presentation-mode>header.band,body.presentation-mode>main.wrap{display:none
         <p class="p-save" id="p-save">Joue directement dans ton navigateur.</p>
       </div>
       <div class="p-visual" aria-hidden="true">
-        <img class="p-scene-one" src="assets/decors/cite.webp" alt="" fetchpriority="high">
-        <img class="p-scene-two" src="assets/decors/c_luxe.webp" alt="" fetchpriority="high">
-        <div class="p-person one" id="p-person-one"></div><div class="p-person two" id="p-person-two"></div>
-        <div class="p-picture-label"><span>Le point de départ</span><span>Tout reste à écrire</span></div>
+        <img class="p-keyart" src="assets/decors/affiche-une-seule-vie.webp" alt="" fetchpriority="high" width="1254" height="1254">
       </div>
     </div>
     <section class="p-section" id="univers"><h2>À quoi ressemblera ta vie ?</h2><p class="p-intro">Le succès ne se résume pas à un compte en banque. Construis ton propre chemin, entre ambitions, relations et circonstances imprévues.</p>
@@ -3987,11 +3977,6 @@ function showPresentation(){
  const saved=presentationHasGame();
  p.querySelectorAll('[data-launch]').forEach((b,i)=>{b.textContent=saved?(S.phase==='fin'?'Voir mon destin →':'Reprendre ma vie →'):(i===0?'Jouer →':i===1?'Commencer ma vie →':'Écrire mon histoire →');b.onclick=()=>{presentationVisible=false;p.hidden=true;document.body.classList.remove('presentation-mode');if(location.hash)history.replaceState(null,'',location.pathname+location.search);rendre();window.scrollTo({top:0});}});
  $('p-save').textContent=saved?(S.prenom+' '+(S.nomFamille||'')+' · '+S.age+' ans · Partie sauvegardée sur cet appareil'):'Joue directement dans ton navigateur. Aucune inscription nécessaire.';
- if(!$('p-person-one').innerHTML){
-   const common={age:30,corp:1,moral:70,sante:80,yeux:0,chaussures:'#f5f5f5'};
-   $('p-person-one').innerHTML=corpsSVG({...common,genre:'m',peau:4,style:'degrade',couleur:0,barbe:'court',tenue:['#586c75','capuche']});
-   $('p-person-two').innerHTML=corpsSVG({...common,genre:'f',peau:2,style:'long',couleur:1,tenue:['#333d45','costume']});
- }
  $('p-share').onclick=async()=>{const url='https://lentreheure.fr/';const data={title:'Une seule vie',text:'Une seule vie. Chaque choix compte. Découvre ce simulateur de vie.',url};try{if(navigator.share){await navigator.share(data);return;}await navigator.clipboard.writeText(url);$('p-status').textContent='Lien copié !';}catch(err){if(err?.name==='AbortError')return;$('p-status').textContent=url;}};
 }
 const presentationGameRender=rendre;
