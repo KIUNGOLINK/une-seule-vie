@@ -2984,7 +2984,12 @@ function fittingBands(key,base){
   const mid=Math.min(y1-5,Math.max(y0+5,srcCrotch)),cm=Math.min(end-8,crotch+5);
   mapY=skirt?y=>wy+(y-y0)*(end-wy)/(y1-y0):y=>y<=mid?wy+(y-y0)*(cm-wy)/(mid-y0):cm+(y-mid)*(end-cm)/(y1-mid)
  }else{
-  const scale=Math.max(.35,Math.min(1.45,(waist-shoulder+9)/(refWaist-tshirt[0])));mapY=y=>waist+(y-refWaist)*scale
+  const scale=Math.max(.35,Math.min(1.45,(waist-shoulder+9)/(refWaist-tshirt[0])));
+  const rawY=y=>waist+(y-refWaist)*scale;
+  // High collars must sit below the jaw, even on shorter necks or larger builds.
+  const neck=Math.max(7,shoulder-chin),minCollar=chin+Math.max(7,neck*(['H2','H3','H6'].includes(kind)?.42:.27));
+  const shift=Math.max(0,minCollar-rawY(y0)),relax=Math.max(110,(refWaist-y0)*.42);
+  mapY=y=>rawY(y)+shift*Math.max(0,1-(y-y0)/relax)
  }
  const step=32,N=Math.max(9,Math.ceil((y1-y0)/step)),ys=Array.from({length:N+1},(_,i)=>y0+(y1-y0)*i/N);
  if(bottom&&!skirt&&srcCrotch>y0&&srcCrotch<y1)ys.push(srcCrotch);ys.sort((a,b)=>a-b);
@@ -3166,6 +3171,15 @@ function fittedSprite(key,base,filt,fallback='',maxY=Infinity){
  return '<g data-fit-raster="'+id+'" data-fit-filter="'+(filt||'')+'">'+sprite(key,filt,temp)+'</g>'
 }
 
+/* Art HD v1: six painted facial expressions, pre-coloured for each skin tone.
+   Only interior facial features are drawn. Each body keeps its own skull and jaw. */
+function premiumAdultFace(L,base,v){
+ const b=atlasFit.body[base];if(!b||v<1||v>6)return '';
+ const tone=Math.max(0,Math.min(5,Math.round(Number(L.peau??2)||0))),iris=Math.max(0,Math.min(3,Math.round(Number(L.yeux)||0)));
+ const headH=b[1]-b[0],w=b[6]*.86,h=headH*.61,x=512-w/2,y=b[0]+headH*.32,cell=180,col=v-1;
+ const layer=(file,row,total)=>'<svg x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" viewBox="'+(col*cell)+' '+(row*cell)+' 180 180" preserveAspectRatio="none" style="overflow:hidden"><image href="assets/personnages/'+file+'" width="1080" height="'+total+'" /></svg>';
+ return layer('visages-hd.webp',tone,1080)+(iris?layer('iris-hd.webp',iris,720):'');
+}
 function illustrated(L,back=false,portrait=false){
  const a=assetAge(L.age),f=L.genre==='f',sex=f?'femme':'homme',m=morphCode(L.corp??1),side=back?'dos':'face',minor=ageSex(a,f);
  let base=a==='B'?(back?(f?'B4':'B2'):(f?'B3':'B1')+(m===2?'':'-M'+m)):`${a}-${minor}-${m===1?'mince':m>=5?'enveloppee':'moyenne'}-${side}`;
@@ -3208,7 +3222,7 @@ function illustrated(L,back=false,portrait=false){
   if(sprites[aged]){faceKey=aged;ft=''}else if(['A0','A1'].includes(a)&&sprites[childFace])faceKey=childFace;
   const accessoryT=atlasFit.body[base]?fitFace('V2',base,a,sex):ft;
   if(atlasFit.body[base])ft=fitFace(faceKey,base,a,sex);
-  o+=sprite(faceKey,null,ft);
+  o+=(a==='B'?premiumAdultFace(L,base,v):'')||sprite(faceKey,null,ft);
   if(L.genre==='m'&&L.age>=19){const b=beardNames.find(t=>t[0]===beardCode(L.barbe));if(b?.[2])o+=sprite(b[2],hair?.[0],accessoryT)}
   if(a!=='A0'){o+=sprite(sprites[hk+'-avant']?hk+'-avant':hk,hair?.[0],headT);if(ty==='casquette')o+=sprite('H9-S-'+sex,topCol?.[0],headT)}
   if(L.lunettes&&a!=='A0')o+=sprite('X4',null,accessoryT);
