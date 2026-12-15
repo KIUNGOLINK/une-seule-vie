@@ -277,7 +277,16 @@ body.presentation-mode>header.band,body.presentation-mode>main.wrap{display:none
 @media(max-width:850px){#presentation .p-shell{width:calc(100% - 36px)}#presentation .p-hero{grid-template-columns:1fr;min-height:0}#presentation .p-copy{padding:36px 28px}#presentation .p-visual{min-height:0;aspect-ratio:1.16/1}#presentation .p-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:530px){#presentation .p-shell{width:calc(100% - 28px)}#presentation .p-nav{padding:15px 0;gap:10px}#presentation .p-brand{font-size:16px;gap:7px}.p-navlinks a{display:none}#presentation .p-brandmark{width:28px;height:28px;font-size:19px}#presentation .p-nav .p-primary{font-size:13px;padding:9px 12px}#presentation .p-copy{padding:29px 21px}#presentation h1{font-size:clamp(41px,11vw,49px)}#presentation .p-visual{min-height:0;aspect-ratio:1.06/1}#presentation .p-lead{font-size:17px}#presentation .p-grid,#presentation .p-rules{grid-template-columns:1fr}#presentation .p-feature{display:grid;grid-template-columns:32% 1fr}#presentation .p-feature img{height:100%;min-height:110px}#presentation .p-feature div{padding:13px 15px}#presentation .p-feature h3{font-size:18px}#presentation .p-feature p{font-size:13px}#presentation .p-section{padding-top:37px}#presentation .p-end{flex-direction:column;align-items:flex-start;padding:21px;margin-top:35px}#presentation .p-end button{width:100%}#presentation .p-footer{flex-wrap:wrap}.presentation-return{padding:7px;font-size:12px}}
 @media(prefers-reduced-motion:no-preference){#presentation .p-primary,#presentation .p-secondary{transition:background .15s,transform .15s}#presentation .p-primary:hover{transform:translateY(-1px)}}
-</style></head><body><section id="presentation" hidden aria-labelledby="p-title">
+</style>
+<style>
+.usv-step-l{animation:usv-step 1s ease-in-out infinite alternate}.usv-step-r{animation:usv-step 1s ease-in-out -.999s infinite alternate}
+@keyframes usv-step{from{transform:rotate(-3deg) translateY(3px)}to{transform:rotate(3deg) translateY(-12px)}}
+.usv-travel{animation:usv-travel 4s ease-in-out infinite alternate}@keyframes usv-travel{from{transform:translateX(-22px)}to{transform:translateX(22px)}}
+.usv-pose-controls{padding:9px 12px;justify-content:center;flex-wrap:wrap;border-top:1px solid var(--line)}
+.digital-page .digital-profile{display:flex;align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}.digital-profile small{display:block;color:var(--mute);margin-top:5px}.digital-avatar{width:76px;height:76px;overflow:hidden;border-radius:12px;background:#b9c9bf;flex:none}.digital-avatar svg{width:100%;height:100%}.digital-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}.digital-stats>div{background:rgba(120,145,151,.15);border-radius:10px;padding:12px}.digital-stats b,.digital-stats small{display:block}.digital-stats b{font-size:22px;overflow-wrap:anywhere}.digital-stats small{color:var(--mute)}.digital-page label{display:block;margin:10px 0}.digital-page input,.digital-page select{display:block;width:100%;margin-top:5px;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:inherit}.digital-page .btn{margin:8px 0}.digital-page .seg{flex-wrap:wrap}
+@media(prefers-reduced-motion:reduce){.usv-step-l,.usv-step-r,.usv-travel{animation:none}}
+</style>
+</head><body><section id="presentation" hidden aria-labelledby="p-title">
   <div class="p-shell">
     <nav class="p-nav" aria-label="Présentation"><a class="p-brand" href="#presentation"><span class="p-brandmark" aria-hidden="true">1</span> UNE SEULE VIE</a><div class="p-navlinks"><a href="#univers">Le jeu</a><a href="#regles">Règles</a><button type="button" class="p-primary" data-launch>Jouer</button></div></nav>
     <div class="p-hero">
@@ -1512,7 +1521,7 @@ const momentDuJour=()=>['jour','coucher','nuit'][(S.age+(S.prenom||'').length)%3
 function ambiance(){if(S.job==='rue')return 'rue';if(S.job==='prison')return 'prison';if(S.vit)return 'monde';const n=niveauLogement();if(['standing','villa','palace'].includes(n))return 'chic';if(n==='maison')return 'pavillon';if(['t2','t3'].includes(n))return 'ville';if(/village/.test(S.ville))return 'village';return S.milieu===2?'ville':'cite'}
 function immeuble(x,y,w,h,c,nuit,seed,balcons){let o=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`;let s=seed;for(let r=y+10;r<y+h-14;r+=18)for(let cx=x+8;cx<x+w-10;cx+=16){s=s*16807%2147483647;const on=nuit&&s%3===0;o+=`<rect x="${cx}" y="${r}" width="8" height="10" fill="${on?'#ffd76b':nuit?'#1d2747':'#bcd3e6'}" opacity="${on?1:.85}"/>`;if(balcons)o+=`<rect x="${cx-2}" y="${r+10}" width="12" height="2" fill="#0004"/>`}return o}
 const PASSANTS={};
-function passant(x,dur,delay,i){const P=PASSANTS[i]||(PASSANTS[i]={p:['Mo','Anaïs','Jean-Luc','Bérénice'][i%4]});const g2=i%2?'f':'m';return `<g class="marche" style="animation-duration:${dur}s;animation-delay:-${delay}s"><g class="pas">${persoMini(lookAutre(P,g2,20+((i*13)%50)),x,262,92)}</g></g>`}
+function passant(x,dur,delay,i){const P=PASSANTS[i]||(PASSANTS[i]={p:['Mo','Anaïs','Jean-Luc','Bérénice'][i%4]});const g2=i%2?'f':'m';return `<g class="marche" style="animation-duration:${dur}s;animation-delay:-${delay}s"><g class="pas">${worldCharacter(lookAutre(P,g2,20+((i*13)%50)),x,262,92,'marche',false)}</g></g>`}
 function trafic(lane,i,prix,dur,delay){const y=lane?222:246;const car=voitureSVG(0,0,prix);return `<g class="${lane?'trafic2':'trafic'}" style="animation-duration:${dur}s;animation-delay:-${delay}s"><g transform="translate(0 ${y})${lane?' scale(-1 1)':''}">${car}</g></g>`}
 function quartierSVG(){
  const W=640,H=270,amb=ambiance(),moment=momentDuJour(),nuit=moment==='nuit';
@@ -1549,7 +1558,7 @@ function quartierSVG(){
   let gx=250;if(S.part&&S.flags.couple&&amb!=='rue'){o+=persoMini(lookAutre(S.part,S.part.g,Math.max(18,S.age)),gx+40,268,112);}
   (S.kids||[]).filter(k=>ageK(k)<16).slice(0,3).forEach((k,i)=>{if(amb!=='rue')o+=persoMini(lookAutre(k,k.g,ageK(k)),gx+76+i*26,268,60+ageK(k)*3)});
   if(S.pet&&amb!=='rue')o+=animalSVG(S.pet,gx-34,266,1.1);
-  o+=persoMini(looks(),gx,268,128);
+  o+=worldCharacter(looks(),gx,268,128,worldPose);
  }
  o+=meteoSVG(0,W,H);
  o+=`<rect x="10" y="10" width="${titres[amb].length*7.4+20}" height="24" rx="12" fill="#0b3a2b"/><text x="20" y="27" fill="#fff" font-size="13" font-weight="700" font-family="Archivo,system-ui,sans-serif">${esc(titres[amb])}</text>`;
@@ -2480,7 +2489,7 @@ maisonSVG=function(){const niv=niveauLogement(),cle='int_'+niv;if(!DECORS[cle])r
  o+=teinteMoment(640,360,moment);
  const gens=[];if(S.part&&S.flags.couple)gens.push(lookAutre(S.part,S.part.g,Math.max(18,S.age)));for(const k of (S.kids||[]).filter(k=>ageK(k)<20).slice(0,4))gens.push(lookAutre(k,k.g,ageK(k)));
  gens.forEach((L,i)=>{o+=persoMini(L,380+i*52,338,L.age<12?95+L.age*7:180)});
- o+=persoMini(looks(),300,342,196);if(S.pet)o+=animalSVG(S.pet,230,346,1.9);
+ o+=worldCharacter(looks(),300,342,196,worldPose);if(S.pet)o+=animalSVG(S.pet,230,346,1.9);
  if(moment==='nuit')o+=`<rect width="640" height="360" fill="#ffb84d" opacity=".08"/>`;
  o+=`<rect x="10" y="10" width="${titre.length*7.4+20}" height="24" rx="12" fill="#0b3a2b"/><text x="20" y="27" fill="#fff" font-size="13" font-weight="700" font-family="Archivo,system-ui,sans-serif">${esc(titre)}</text>`;
  return o+'</svg>'};
@@ -3194,7 +3203,7 @@ function illustrated(L,back=false,portrait=false){
  if(['A2','A3','A5'].includes(a)&&sprites[a+'-'+hk+'-dos']){hk=a+'-'+hk;headT=''}
  if(atlasFit.body[base])headT=fitHair(hk,base,a);
  let o='';
- if(!back&&a!=='A0')o+=sprite(hk+'-arriere',hair?.[0],headT);
+ if(!back&&a!=='A0'&&!(a==='B'&&hk==='C3'))o+=sprite(hk+'-arriere',hair?.[0],headT);
  o+=sprite(base)+sprite(base+'-peau',skin?.[0]);
  if(a!=='A0'){
   const size=m<=2?'S':m<=4?'M':'L';
@@ -4001,6 +4010,93 @@ rendre=function(){
  if(top){let b=top.querySelector('.presentation-return');if(!b){b=document.createElement('button');b.type='button';b.className='presentation-return';b.textContent='Accueil';b.onclick=()=>{showPresentation();window.scrollTo({top:0});};top.appendChild(b);}
  const timed=presentationHasGame()&&S.phase==='scene'&&!S.res&&scene(S.scene)?.chrono;b.hidden=!!timed;}
 };
+
+/* Une seule vie — univers vivant : sprites HD, poses, sports, rencontres et médias. */
+Object.assign(sprites,{"C1":["coiffures-hd.webp",2,2,252,198,439,68,586,193,1024,768],"C2":["coiffures-hd.webp",258,2,252,186,429,61,596,193,1024,768],"C3-avant":["coiffures-hd.webp",514,2,252,215,403,23,621,206,1024,768],"C7":["coiffures-hd.webp",770,2,252,175,446,87,579,193,1024,768],"C8-degrade-bas":["coiffures-hd.webp",2,258,252,210,442,91,582,190,1024,768],"C9-degrade-haut":["coiffures-hd.webp",258,258,252,233,441,77,584,187,1024,768],"C10-high-top-afro":["coiffures-hd.webp",514,258,252,212,435,40,590,188,1024,768],"C11-twists-courtes":["coiffures-hd.webp",770,258,252,177,431,61,593,192,1024,768],"C12-locks-courtes":["coiffures-hd.webp",2,514,252,184,430,65,595,220,1024,768],"C13-cornrows":["coiffures-hd.webp",258,514,252,193,443,83,581,193,1024,768],"C14-raie-laterale":["coiffures-hd.webp",514,514,252,196,438,67,586,194,1024,768],"C15-pompadour":["coiffures-hd.webp",770,514,252,203,438,50,587,194,1024,768],"V7":["barbes-hd.webp",2,2,252,195,454,181,570,268,1024,768],"V8":["barbes-hd.webp",258,2,252,173,481,220,543,234,1024,768],"V9-barbe-3-jours":["barbes-hd.webp",514,2,252,186,455,188,570,266,1024,768],"V10-barbe-courte-taillee":["barbes-hd.webp",770,2,252,207,452,185,572,272,1024,768],"V11-barbe-pleine-moyenne":["barbes-hd.webp",2,258,252,225,449,182,574,282,1024,768],"V12-barbe-longue":["barbes-hd.webp",258,258,235,252,446,180,579,317,1024,768],"V13-bouc-menton":["barbes-hd.webp",514,258,217,159,491,239,533,277,1024,768],"V14-barbe-circulaire":["barbes-hd.webp",770,258,252,244,478,218,546,279,1024,768],"V15-bouc-van-dyke":["barbes-hd.webp",2,514,252,216,474,218,551,289,1024,768],"V16-barbe-ancre":["barbes-hd.webp",258,514,252,190,460,218,565,281,1024,768],"V17-moustache-fine":["barbes-hd.webp",514,514,252,52,480,222,544,234,1024,768],"V18-moustache-chevron":["barbes-hd.webp",770,514,252,116,473,216,552,241,1024,768]});
+let worldPose='debout',poseSerial=0;
+function worldCharacter(L,x,y,h,mode='debout',travel=true){
+ if(mode==='debout'||L.age<13)return persoMini(L,x,y,h);
+ const art=illustrated(L);if(!art)return persoMini(L,x,y,h);
+ const id='usvpose'+(++poseSerial),top=art.bi.top,hip=top+(1478-top)*.49,knee=hip+(1478-hip)*.48;
+ const sc=h/(1478-top+30),sit=mode==='assis',drop=sit?(knee-hip)*.64:0;
+ const use='<use href="#'+id+'"/>';
+ const clip=(name,x0,y0,w,hh)=>'<clipPath id="'+id+name+'"><rect x="'+x0+'" y="'+y0+'" width="'+w+'" height="'+hh+'"/></clipPath>';
+ const part=(name,transform='',cls='')=>'<g '+(cls?'class="'+cls+'" style="transform-origin:512px '+hip+'px"':'')+' transform="'+(transform||'translate(0 0)')+'"><g clip-path="url(#'+id+name+')">'+use+'</g></g>';
+ let o='<defs><g id="'+id+'">'+art.markup+'</g>'+clip('upper',0,0,1024,hip+2)+clip('left',0,hip,512,1536-hip)+clip('right',512,hip,512,1536-hip)+clip('thigh',0,hip,1024,knee-hip+2)+clip('shin',0,knee,1024,1536-knee)+'</defs>';
+ o+=part('upper');
+ if(sit){o+=part('thigh','translate(512 '+hip+') scale(1.05 .36) translate(-512 -'+hip+')');o+=part('shin','translate(0 -'+drop+')');}
+ else{o+=part('left','','usv-step-l')+part('right','','usv-step-r');}
+ const stool=sit?'<g stroke="#272421" stroke-width="2"><path d="M'+(x-22)+' '+(y-42)+' v39 M'+(x+22)+' '+(y-42)+' v39" fill="none"/><rect x="'+(x-28)+'" y="'+(y-53)+'" width="56" height="12" rx="4" fill="#74614f"/></g>':'';
+ return stool+'<g transform="translate('+x+' '+y+')"><g class="'+(mode==='marche'&&travel?'usv-travel':'')+'"><g transform="translate('+(-512*sc)+' '+(-(1478-drop)*sc)+') scale('+sc+')">'+o+'</g></g></g>';
+}
+const activeSport=()=>['tennis','basket'].includes(S.car?.id)&&S.job==='car'?S.car.id:['tennis','basket'].includes(S.sportType)?S.sportType:null;
+function worldArt(type){
+ const names={tennis:'Sur le court',basket:'Sur le parquet',podcast:'Le Grand Entretien',streaming:'Ton studio de création'};
+ const sv='<svg class="bd" viewBox="0 0 640 360" role="img" aria-label="'+names[type]+'" style="width:100%;display:block;border-radius:12px"><image href="assets/decors/c_'+type+'.webp" width="640" height="360" preserveAspectRatio="xMidYMid slice"/>';
+ const player=looks();
+ let figures='';
+ if(type==='tennis'||type==='basket'){
+  const x=320,y=345,h=222,sc=h/1382;
+  figures=worldCharacter({...player,tenue:['#e4e6df','maillot'],outfit:{bottom:'P3',bottomColor:'#35465b'}},x,y,h,'debout');
+  const handX=x+185*sc,handY=y-650*sc;
+  figures+=type==='tennis'?'<g transform="translate('+handX+' '+handY+') rotate(-20)" stroke="#252832" stroke-width="2"><path d="M0 0 V39" stroke-width="4"/><ellipse cy="55" rx="14" ry="20" fill="#dbe6de" fill-opacity=".72"/>'+[-8,-4,0,4,8].map(v=>'<path d="M'+v+' 41 V69 M-11 '+(55+v)+' H11" stroke-width=".7"/>').join('')+'<path d="M0 0 v13" stroke="#ded5bd" stroke-width="6"/></g>':'<g transform="translate('+(handX+3)+' '+(handY+8)+')" stroke="#36251b" stroke-width="1.5"><circle r="13" fill="#bf6c37"/><path d="M-13 0 H13 M0 -13 V13 M-8 -10 Q4 0 -8 10 M8 -10 Q-4 0 8 10" fill="none"/></g>';
+ }else if(type==='podcast'){
+  figures=worldCharacter(player,224,334,250,'assis')+worldCharacter(lookAutre({p:'Le journaliste'},'m',38),420,334,250,'assis');
+ }else figures=worldCharacter(player,320,340,260,'assis');
+ return sv+figures+'<rect x="14" y="12" rx="8" width="'+(names[type].length*8+24)+'" height="30" fill="#16242e" opacity=".92"/><text x="26" y="32" fill="#fff" font-size="15" font-weight="700">'+names[type]+'</text></svg>';
+}
+const worldCine=cineSVG;
+cineSVG=function(type,sub){const k=type==='stade'?activeSport():['podcast','streaming'].includes(type)?type:null;return k?'<div class="cine">'+worldArt(k)+'</div>':worldCine(type,sub)};
+ACT.push({cat:'Santé et sport',t:()=>activeSport()==='tennis'?'S’entraîner sur le court':'S’entraîner sur le parquet',s:'Une action · technique et régularité',si:()=>S.age>=13&&!!activeSport(),f:()=>{CINE='stade';lifeUse('rest');S.eff=S.eff||{};S.eff.sport=1;m({foot:4,sante:2,moral:2});return activeSport()==='tennis'?'Tu travailles ton service, ton déplacement et ta régularité. Le classement se construit point par point.':'Tu travailles tes tirs, tes appuis et la lecture du jeu. La régularité compte davantage qu’un exploit isolé.'}});
+const matchApps=[['etincelle','Étincelle','Rencontres spontanées'],['affinites','Affinités','Relations durables'],['horizon','Horizon','Nouvelles personnes']];
+function datingState(){const d=S.dating||(S.dating={app:'etincelle',pool:[],age:-1,msg:''});if(d.age!==S.age){d.age=S.age;d.pool=Array.from({length:3},()=>({...partenaire(.15),age:Math.max(18,S.age+rint(-4,5)),hobby:pick(['Sport','Voyages','Cuisine','Musique','Entrepreneuriat','Culture']),intent:pick(['Relation sérieuse','Faire connaissance','Sans précipitation']),compat:rint(35,90)}));if(d.pending&&S.age-d.pending.since>1)delete d.pending;d.msg='';}return d}
+function digitalAllowed(){return S.phase==='libre'&&S.job!=='prison'&&S.age>=18}
+function digitalAction(work=false){if(!digitalAllowed()||S.energie<=0)return false;S.energie--;D=[];lifeUse(work?'work':'friends');return true}
+function digitalPage(E,title,html){E.innerHTML='<div class="card libre digital-page">'+retour+'<h2>'+title+'</h2>'+html+'</div>';$('ret').onclick=()=>{UI.vue='menu';UI.msg=null;rendre()}}
+const datingAct=ACT.find(a=>a.t==='Appli de rencontre');if(datingAct){datingAct.t='Applications de rencontre';datingAct.s='Profils, matchs, messages et rendez-vous';datingAct.vue='dating';datingAct.gratuit=true}
+function showDating(E){
+ if(!digitalAllowed()||S.part){digitalPage(E,'Rencontres','<p>Tu ne peux pas utiliser cette application actuellement.</p>');return}
+ const d=datingState(),p=d.pending,off=S.energie<=0?'disabled':'';
+ const tabs='<div class="seg">'+matchApps.map(([k,n])=>'<button data-app="'+k+'" aria-pressed="'+(k===d.app)+'">'+n+'</button>').join('')+'</div>';
+ const profile=q=>'<div class="digital-profile"><div class="digital-avatar">'+avatarSVG(lookAutre(q,q.g,q.age))+'</div><div><b>'+esc(q.nom)+', '+q.age+' ans</b><small>'+esc(q.hobby)+' · '+esc(q.intent)+'</small></div></div>';
+ digitalPage(E,'Rencontres',tabs+'<p class="hub-note">'+matchApps.find(a=>a[0]===d.app)?.[2]+' · '+S.energie+' action(s) restante(s)</p>'+(d.msg?'<div class="msg">'+esc(d.msg)+'</div>':'')+(p?profile(p)+'<div class="choix">'+(p.stage==='match'?'<button data-date="talk" '+off+'>Échanger des messages</button>':p.stage==='talk'?'<button data-date="walk" '+off+'>Proposer une promenade</button><button data-date="coffee" '+(S.argent<15?'disabled':off)+'>Proposer un café (15 €)</button>':'<button data-date="commit" '+off+'>Proposer une relation sérieuse</button><button data-date="wait" '+off+'>Prendre le temps de se connaître</button>')+'<button data-date="stop">Ne pas poursuivre</button></div>':d.pool.map((q,i)=>profile(q)+'<button class="btn" data-like="'+i+'" '+off+'>Envoyer un like · 1 action</button>').join('')+(d.pool.length?'':'<p>Tu as parcouru les profils disponibles. Reviens l’année prochaine.</p>')));
+ E.querySelectorAll('[data-app]').forEach(b=>b.onclick=()=>{d.app=b.dataset.app;sauver();rendre()});
+ E.querySelectorAll('[data-like]').forEach(b=>b.onclick=()=>{if(!digitalAction())return;const q=d.pool.splice(+b.dataset.like,1)[0];if(!q)return;const bonus=d.app==='affinites'&&q.intent==='Relation sérieuse'?.12:0;if(ch(.24+q.compat/200+bonus)){d.pending={...q,since:S.age,stage:'match'};d.msg='Match mutuel ! À toi de créer une vraie conversation.';}else d.msg='Pas de match cette fois. Chacun a le droit de choisir.';finChoix()});
+ E.querySelectorAll('[data-date]').forEach(b=>b.onclick=()=>{const k=b.dataset.date,q=d.pending;if(!q)return;if(k==='stop'){delete d.pending;d.msg='Tu mets fin aux échanges avec respect.';finChoix();return}if(k==='coffee'&&S.argent<15)return;if(!digitalAction())return;if(k==='coffee')m({argent:-15});if(k==='talk'){q.stage='talk';d.msg='Vous échangez sur vos centres d’intérêt. Un rendez-vous reste à confirmer ensemble.'}else if(k==='walk'||k==='coffee'){if(ch(.30+q.compat/150)){q.stage='met';d.msg='Le rendez-vous se passe bien. Vous avez envie de vous revoir.';m({moral:4})}else{delete d.pending;d.msg='Vous ne ressentez pas la même chose. Tu respectes sa décision.'}}else if(k==='wait'){q.compat=Math.min(95,q.compat+4);d.msg='Vous prenez le temps de construire la confiance.'}else if(k==='commit'){if(ch(.35+q.compat/160)){S.part={nom:q.nom,g:q.g,tox:q.tox,look:q.look,amour:65,ageAuDebut:q.age};S.flags.couple=1;S.coupleDepuis=S.age;delete d.pending;jal('Nouvelle relation avec '+q.nom);m({moral:8,famille:3});UI.vue='menu';UI.msg={t:'Une nouvelle relation',txt:'Vous décidez ensemble de former un couple.',d:D}}else{d.msg='Cette personne ne souhaite pas s’engager pour le moment.';q.compat=Math.max(30,q.compat-5)}}finChoix()});
+}
+ACT.push({cat:'Vie perso',t:'Partager un moment d’intimité',s:'Adultes · respect, consentement et proximité',si:()=>S.age>=18&&!!S.part&&!!S.flags.couple&&(S.part.ageAuDebut??18)>=18,f:()=>{const r=relationVie();if(r?.crisis||coupleScore()<35||!ch(.50+coupleScore()/250))return 'Ton partenaire n’en a pas envie aujourd’hui. Tu respectes sa décision, sans insister.';coupleCare(8);m({moral:4});return 'Vous partagez un moment intime, choisi et consenti par vous deux. Vous vous sentez plus proches.'}});
+const channelThemes=['Lifestyle','Sport','Gaming','Business','Culture','Vlogs et voyages'];
+const mediaState=()=>S.media||(S.media={name:'',theme:'',followers:0,views:0,videos:0,lives:0,quality:20,trust:65,revenue:0,posts:[],sponsorAge:-1,lastInterview:-1});
+function publishMedia(kind,budget=0){
+ const p=mediaState();if(!p.name||S.argent<budget||!digitalAction(true))return;
+ if(budget)m({argent:-budget});p.quality=cl(p.quality+(budget?4:2));const total=p.videos+p.lives;
+ let views=Math.round((80+p.followers*.4+p.quality*12)*(0.35+R()*1.6)*(kind==='live'?.65:1));
+ const viral=ch(.012+Math.min(.045,p.quality/2200));if(viral)views*=rint(12,65);views=Math.min(25000000,views);
+ const newF=Math.round(views*(.009+p.trust/3200)*(R()*.75+.5));p.followers+=newF;p.views+=views;p[kind==='live'?'lives':'videos']++;
+ const monetized=p.followers>=1000&&p.views>=100000&&p.videos+p.lives>=5;
+ const rev=monetized?Math.round(views*(kind==='live'?.006:.0025)*.7):0;p.revenue+=rev;if(rev)m({argent:rev});
+ p.posts.unshift({age:S.age,kind,views,newF,rev});p.posts=p.posts.slice(0,8);if(p.followers>=1000&&p.followers-newF<1000)jal('1 000 abonnés sur '+p.name);if(p.followers>=100000&&p.followers-newF<100000)jal('100 000 abonnés sur '+p.name);
+ if(viral)m({reput:4,moral:5});p.msg=(viral?'Ton contenu devient viral ! ':'')+views.toLocaleString('fr-FR')+' vues · '+newF.toLocaleString('fr-FR')+' nouveaux abonnés'+(rev?' · '+eur(rev)+' net simulé':'');S.eff=S.eff||{};S.eff.travail=1;finChoix();
+}
+function showCreator(E){
+ if(!digitalAllowed()){digitalPage(E,'Médias et réseaux','<p>Accessible à partir de 18 ans.</p>');return}
+ const p=mediaState(),off=S.energie<=0?'disabled':'',fmt=n=>n.toLocaleString('fr-FR');
+ if(!p.name){digitalPage(E,'Créer ta chaîne','<p>Choisis un nom et un univers. Tu partiras de zéro.</p><form id="channel-form"><label>Nom de la chaîne<input id="channel-name" maxlength="35" required placeholder="Nom de ta chaîne"></label><label>Thématique<select id="channel-theme">'+channelThemes.map(n=>'<option>'+n+'</option>').join('')+'</select></label><button class="btn plein" '+off+'>Lancer ma chaîne · 1 action</button></form>');$('channel-form').onsubmit=e=>{e.preventDefault();const n=$('channel-name').value.trim();if(!n||!digitalAction(true))return;p.name=n;p.theme=$('channel-theme').value;jal('Création de la chaîne '+p.name);finChoix()};return}
+ const enabled=p.followers>=1000&&p.views>=100000&&p.videos+p.lives>=5;
+ digitalPage(E,esc(p.name),worldArt('streaming')+'<div class="digital-stats">'+[['Abonnés',fmt(p.followers)],['Vues',fmt(p.views)],['Revenus cumulés',eur(p.revenue)],['Vidéos / lives',p.videos+' / '+p.lives]].map(([k,v])=>'<div><small>'+k+'</small><b>'+v+'</b></div>').join('')+'</div><p class="hub-note">'+esc(p.theme)+' · '+(enabled?'Monétisation active':'Monétisation : 1 000 abonnés, 100 000 vues et 5 contenus (règles du jeu)')+' · '+S.energie+' action(s)</p>'+(p.msg?'<div class="msg">'+esc(p.msg)+'</div>':'')+'<div class="choix"><button data-publish="video" '+off+'>Publier une vidéo</button><button data-publish="pro" '+(S.argent<250?'disabled':off)+'>Produire une vidéo travaillée · 250 €</button><button data-publish="live" '+off+'>Lancer un live</button>'+(p.followers>=10000&&p.sponsorAge!==S.age?'<button data-sponsor '+off+'>Négocier un partenariat rémunéré et déclaré</button>':'')+'</div><h3>Activité récente</h3>'+p.posts.map(q=>'<div class="hub-row"><span>'+q.age+' ans · '+(q.kind==='live'?'Live':'Vidéo')+'</span><b>'+fmt(q.views)+' vues</b></div>').join(''));
+ E.querySelectorAll('[data-publish]').forEach(b=>b.onclick=()=>publishMedia(b.dataset.publish==='live'?'live':'video',b.dataset.publish==='pro'?250:0));
+ E.querySelector('[data-sponsor]')?.addEventListener('click',()=>{if(p.followers<10000||p.sponsorAge===S.age||!digitalAction(true))return;p.sponsorAge=S.age;const rev=Math.round(Math.min(100000,p.followers*.035)*.7);p.revenue+=rev;m({argent:rev,reput:1});p.trust=cl(p.trust+2);p.msg='Partenariat clairement indiqué comme publicitaire. '+eur(rev)+' net simulé.';finChoix()});
+}
+catsUI['Médias et réseaux']=['Médias','social'];
+ACT.push({cat:'Médias et réseaux',t:'Ma chaîne vidéo et mes lives',s:'Publier, créer une communauté et monétiser',si:()=>S.age>=18,vue:'creator',gratuit:true});
+GEN.grandEntretien={a:[999,999],mk:()=>({}),si:()=>S.age>=18&&S.job!=='prison',t:p=>['Un grand média t’invite pour un entretien en profondeur. « D’où viens-tu et comment en es-tu arrivé là ? »','« On voit tes réussites, mais que t’ont-elles coûté dans ta vie privée ? »','« Quel conseil donnerais-tu à quelqu’un qui veut suivre tes traces ? »'][p.step||0],c:p=>{
+ const next=(text,delta)=>{CINE='podcast';m(delta);if((p.step||0)<2)relationQueue(S.file,'grandEntretien',{step:(p.step||0)+1});return text};
+ return [{t:'Répondre honnêtement, sans embellir',f:()=>next('Tu racontes aussi les échecs et les efforts qu’on ne voit pas. Le public apprécie ta sincérité.',{reput:2})},{t:'Garder une limite entre public et privé',f:()=>next('Tu réponds sans exposer tes proches. Ta vie privée mérite des limites.',{moral:2})},{t:'Faire une déclaration provocatrice',f:()=>next('Un extrait fait le tour des réseaux. Les réactions sont partagées.',{reput:ch(.45)?3:-4})},{t:'Mettre fin à l’entretien',f:()=>{CINE='podcast';return 'Tu remercies le journaliste et ne poursuis pas l’entretien.'}}]
+}};
+const digitalPlanner=planifier;
+planifier=function(){const out=digitalPlanner();if(S.age>=18&&S.job!=='prison'&&(S.st.reput>=60||S.media?.followers>=10000||(S.job==='car'&&S.car?.r>=3))){const p=mediaState();if(S.age-p.lastInterview>=4&&ch(.32)){p.lastInterview=S.age;queueLife(out,'grandEntretien',{step:0})}}return out};
+const beforeDigitalLibre=rendreLibre;
+rendreLibre=function(E){if(UI.vue==='dating')return showDating(E);if(UI.vue==='creator')return showCreator(E);beforeDigitalLibre(E);if(UI.vue==='menu'&&!UI.ent){const controls=E.querySelector('.world-controls');if(controls&&S.age>=13){const extra=document.createElement('div');extra.className='seg usv-pose-controls';extra.innerHTML=[['debout','Debout'],['marche','Marcher'],['assis','S’asseoir']].map(([k,n])=>'<button type="button" data-pose="'+k+'" aria-pressed="'+(worldPose===k)+'">'+n+'</button>').join('');controls.after(extra);extra.querySelectorAll('button').forEach(b=>b.onclick=()=>{worldPose=b.dataset.pose;rendre()})}}};
 
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
