@@ -286,7 +286,12 @@ body.presentation-mode>header.band,body.presentation-mode>main.wrap{display:none
 .digital-page .digital-profile{display:flex;align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}.digital-profile small{display:block;color:var(--mute);margin-top:5px}.digital-avatar{width:76px;height:76px;overflow:hidden;border-radius:12px;background:#b9c9bf;flex:none}.digital-avatar svg{width:100%;height:100%}.digital-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}.digital-stats>div{background:rgba(120,145,151,.15);border-radius:10px;padding:12px}.digital-stats b,.digital-stats small{display:block}.digital-stats b{font-size:22px;overflow-wrap:anywhere}.digital-stats small{color:var(--mute)}.digital-page label{display:block;margin:10px 0}.digital-page input,.digital-page select{display:block;width:100%;margin-top:5px;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:inherit}.digital-page .btn{margin:8px 0}.digital-page .seg{flex-wrap:wrap}
 @media(prefers-reduced-motion:reduce){.usv-step-l,.usv-step-r,.usv-travel{animation:none}}
 </style>
-</head><body><section id="presentation" hidden aria-labelledby="p-title">
+
+<style>
+.phone-shell{max-width:520px;margin:12px auto;background:#0e2028;border:1px solid #536a71;border-radius:26px;padding:17px;box-shadow:0 12px 30px #0004}.phone-top{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#b8d5cf;padding:8px 4px 18px}.phone-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.phone-app{background:#203842;border:1px solid #48616a;color:#f4f3e9;border-radius:15px;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:6px;min-height:112px;padding:14px;cursor:pointer}.phone-app:hover,.world-quick button:hover{border-color:#e5bc7b;background:#2e4952}.phone-app svg,.world-quick svg{width:24px;height:24px;stroke:#e4bd7d;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}.phone-app small{font-size:12px;color:#bdd1d2}.public-profile{display:flex;align-items:center;gap:16px;background:linear-gradient(125deg,#294b50,#20323d);border-radius:12px;padding:12px;margin:12px 0}.public-profile svg{width:82px;height:82px;flex:none;border-radius:12px;background:#a9bcb7}.public-profile h3{margin:0 0 4px}.public-profile p{margin:0;color:#ccded9}.world-quick{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.world-quick button{display:inline-flex;align-items:center;gap:6px;border:1px solid #536a71;background:#203842;color:#f0ede6;border-radius:10px;padding:7px 10px;cursor:pointer;font-size:13px;font-weight:700}.world-quick svg{width:19px;height:19px}.digital-page .hub-row{overflow-wrap:anywhere;gap:12px}.digital-page .hub-row b{text-align:right;max-width:65%}.digital-page .sports-scene{margin:0 0 12px}.digital-page .hub-card{margin-top:12px}
+@media(max-width:540px){.world-headline{align-items:flex-start;gap:8px}.world-quick{justify-content:flex-end}.world-quick button{padding:7px;font-size:11px}.phone-shell{padding:10px}.phone-app{min-height:105px;padding:11px}.digital-page .hub-row{align-items:flex-start}}
+</style>
+<style>.action-filter{display:flex;flex-wrap:wrap;gap:5px;margin:9px 0}.action-filter button{font-size:12px;padding:8px}.action-choice button[hidden]{display:none!important}</style></head><body><section id="presentation" hidden aria-labelledby="p-title">
   <div class="p-shell">
     <nav class="p-nav" aria-label="Présentation"><a class="p-brand" href="#presentation"><span class="p-brandmark" aria-hidden="true">1</span> UNE SEULE VIE</a><div class="p-navlinks"><a href="#univers">Le jeu</a><a href="#regles">Règles</a><button type="button" class="p-primary" data-launch>Jouer</button></div></nav>
     <div class="p-hero">
@@ -2791,6 +2796,7 @@ function rendre(){
   if(S.phase==='annee'){
     const b=S.bilan||{rev:0};const L=[];
     if(S.age>=18){const sl=salaire();if(sl)L.push(`Salaire : ${eur(sl)} net par mois`);L.push(`Épargné sur l'année, après impôts et dépenses : ${b.rev>=0?'+':'−'}${eur(Math.abs(b.rev*12))}`)}if(b.prime)L.push(`En plus de ton salaire sur 12 mois : ${b.prime.det.join(' · ')}.`);if(b.lache)L.push('Tu ne t\'es pas entraîné'+e()+' cette année : ton niveau baisse.');if(b.retro)L.push(`Ton niveau ne suit plus : retour à ${b.retro}.`);if(b.fiche)L.push('Fin de ton fichage à la Banque de France : les banques peuvent de nouveau te prêter.');if(b.pret)L.push(b.pret>1?`${b.pret} prêts entièrement remboursés.`:'Un prêt entièrement remboursé.');if((S.prets||[]).length)L.push(`Crédits en cours : ${eur(S.prets.reduce((a,p)=>a+p.c,0))} restant à rembourser.`);if(b.bou)L.push(`Bourse : ${b.bou>=0?'+':'−'}${eur(Math.abs(b.bou))}`);if(valBoite())L.push(`Valeur de tes parts dans ta boîte : ${eur(valBoite())}`);
+    if(b.sportSeason){const q=b.sportSeason,c=SPORT_SIM[q.id];if(c)L.push(c.name+' : '+q.played+' '+c.unit.toLowerCase()+' · '+c.metric+' '+q.value+(q.classement?' · classement #'+q.classement:'')+(q.trophy?' · titre remporté':'')+(q.prize?' · prime '+eur(q.prize):'')+(q.sponsor?' · contrat publicitaire '+eur(q.sponsor):''));}if(b.editorCost)L.push('Production vidéo : '+eur(b.editorCost)+' de montage sur l’année.');
     if(b.liv)L.push(`Intérêts du livret : +${eur(b.liv)}`);
     if(b.cry!=null)L.push(b.rug?`Crypto : la plateforme a fermé du jour au lendemain. ${eur(-b.cry)} envolés.`:`Crypto : ${b.cry>=0?'+':'−'}${eur(Math.abs(b.cry))}`);
     E.innerHTML=`<div class="card annee"><div class="gros">${S.age} ans</div>${L.length?L.map(x=>`<p>${esc(x)}</p>`).join(''):`<p>Une année de plus. Tout ce que tu as choisi t'a suivi${e()}.</p>`}<button class="btn plein" id="go">Vivre cette année</button></div>`;
@@ -3237,7 +3243,7 @@ function illustrated(L,back=false,portrait=false){
   if(L.lunettes&&a!=='A0')o+=sprite('X4',null,accessoryT);
   if(a==='B'){if(L.montre)o+=sprite('X1');if(L.bijou==='chaine'||L.bijou==='collier')o+=sprite('X2');if(L.sac)o+=sprite('X3')}
  }else if(a!=='A0')o+=sprite(hk+'-dos',hair?.[0],headT);
- return {markup:'<defs>'+defs+'</defs>'+o,bi};
+ return {markup:'<defs>'+defs+'</defs>'+o,bi,base};
 }
 const originalFull=corpsSVG,originalPortrait=avatarSVG,originalBack=dosSVG;
 const spriteFull=(art)=>`<g transform="translate(-23.333 0) scale(.1627604)">${art.markup}</g>`;
@@ -4017,7 +4023,7 @@ let worldPose='debout',poseSerial=0;
 function worldCharacter(L,x,y,h,mode='debout',travel=true){
  if(mode==='debout'||L.age<13)return persoMini(L,x,y,h);
  const art=illustrated(L);if(!art)return persoMini(L,x,y,h);
- const id='usvpose'+(++poseSerial),top=art.bi.top,hip=top+(1478-top)*.49,knee=hip+(1478-hip)*.48;
+ const id='usvpose'+(++poseSerial),top=art.bi.top,anatomy=atlasFit.body[art.base],hip=anatomy?anatomy[4]-25:top+(1478-top)*.49,knee=hip+(1478-hip)*.48;
  const sc=h/(1478-top+30),sit=mode==='assis',drop=sit?(knee-hip)*.64:0;
  const use='<use href="#'+id+'"/>';
  const clip=(name,x0,y0,w,hh)=>'<clipPath id="'+id+name+'"><rect x="'+x0+'" y="'+y0+'" width="'+w+'" height="'+hh+'"/></clipPath>';
@@ -4026,7 +4032,7 @@ function worldCharacter(L,x,y,h,mode='debout',travel=true){
  o+=part('upper');
  if(sit){o+=part('thigh','translate(512 '+hip+') scale(1.05 .36) translate(-512 -'+hip+')');o+=part('shin','translate(0 -'+drop+')');}
  else{o+=part('left','','usv-step-l')+part('right','','usv-step-r');}
- const stool=sit?'<g stroke="#272421" stroke-width="2"><path d="M'+(x-22)+' '+(y-42)+' v39 M'+(x+22)+' '+(y-42)+' v39" fill="none"/><rect x="'+(x-28)+'" y="'+(y-53)+'" width="56" height="12" rx="4" fill="#74614f"/></g>':'';
+ const seatY=y-(1478-drop-hip)*sc+4,seatW=Math.max(32,(art.bi.width||400)*sc*.85);const stool=sit?'<g stroke="#272421" stroke-width="2"><path d="M'+(x-seatW*.38)+' '+(seatY+5)+' V'+(y-2)+' M'+(x+seatW*.38)+' '+(seatY+5)+' V'+(y-2)+'" fill="none"/><rect x="'+(x-seatW/2)+'" y="'+seatY+'" width="'+seatW+'" height="8" rx="3" fill="#74614f"/></g>':'';
  return stool+'<g transform="translate('+x+' '+y+')"><g class="'+(mode==='marche'&&travel?'usv-travel':'')+'"><g transform="translate('+(-512*sc)+' '+(-(1478-drop)*sc)+') scale('+sc+')">'+o+'</g></g></g>';
 }
 const activeSport=()=>['tennis','basket'].includes(S.car?.id)&&S.job==='car'?S.car.id:['tennis','basket'].includes(S.sportType)?S.sportType:null;
@@ -4046,7 +4052,7 @@ function worldArt(type){
  return sv+figures+'<rect x="14" y="12" rx="8" width="'+(names[type].length*8+24)+'" height="30" fill="#16242e" opacity=".92"/><text x="26" y="32" fill="#fff" font-size="15" font-weight="700">'+names[type]+'</text></svg>';
 }
 const worldCine=cineSVG;
-cineSVG=function(type,sub){const k=type==='stade'?activeSport():['podcast','streaming'].includes(type)?type:null;return k?'<div class="cine">'+worldArt(k)+'</div>':worldCine(type,sub)};
+cineSVG=function(type,sub){const k=type==='stade'?activeSport():['podcast','streaming','tennis','basket'].includes(type)?type:null;return k?'<div class="cine">'+worldArt(k)+'</div>':worldCine(type,sub)};
 ACT.push({cat:'Santé et sport',t:()=>activeSport()==='tennis'?'S’entraîner sur le court':'S’entraîner sur le parquet',s:'Une action · technique et régularité',si:()=>S.age>=13&&!!activeSport(),f:()=>{CINE='stade';lifeUse('rest');S.eff=S.eff||{};S.eff.sport=1;m({foot:4,sante:2,moral:2});return activeSport()==='tennis'?'Tu travailles ton service, ton déplacement et ta régularité. Le classement se construit point par point.':'Tu travailles tes tirs, tes appuis et la lecture du jeu. La régularité compte davantage qu’un exploit isolé.'}});
 const matchApps=[['etincelle','Étincelle','Rencontres spontanées'],['affinites','Affinités','Relations durables'],['horizon','Horizon','Nouvelles personnes']];
 function datingState(){const d=S.dating||(S.dating={app:'etincelle',pool:[],age:-1,msg:''});if(d.age!==S.age){d.age=S.age;d.pool=Array.from({length:3},()=>({...partenaire(.15),age:Math.max(18,S.age+rint(-4,5)),hobby:pick(['Sport','Voyages','Cuisine','Musique','Entrepreneuriat','Culture']),intent:pick(['Relation sérieuse','Faire connaissance','Sans précipitation']),compat:rint(35,90)}));if(d.pending&&S.age-d.pending.since>1)delete d.pending;d.msg='';}return d}
@@ -4069,13 +4075,13 @@ const channelThemes=['Lifestyle','Sport','Gaming','Business','Culture','Vlogs et
 const mediaState=()=>S.media||(S.media={name:'',theme:'',followers:0,views:0,videos:0,lives:0,quality:20,trust:65,revenue:0,posts:[],sponsorAge:-1,lastInterview:-1});
 function publishMedia(kind,budget=0){
  const p=mediaState();if(!p.name||S.argent<budget||!digitalAction(true))return;
- if(budget)m({argent:-budget});p.quality=cl(p.quality+(budget?4:2));const total=p.videos+p.lives;
- let views=Math.round((80+p.followers*.4+p.quality*12)*(0.35+R()*1.6)*(kind==='live'?.65:1));
+ if(budget)m({argent:-budget});p.quality=cl(p.quality+(budget?4:2)+(p.editor?2:0));const total=p.videos+p.lives;
+ let views=Math.round((100+p.followers*.45+p.quality*18+Math.max(0,S.st.reput-40)*25+Math.min(100000,(S.publicLife?.followers||0)*.10))*(.45+R()*1.7)*(kind==='live'?.65:1)*(p.editor?1.28:1));
  const viral=ch(.012+Math.min(.045,p.quality/2200));if(viral)views*=rint(12,65);views=Math.min(25000000,views);
  const newF=Math.round(views*(.009+p.trust/3200)*(R()*.75+.5));p.followers+=newF;p.views+=views;p[kind==='live'?'lives':'videos']++;
  const monetized=p.followers>=1000&&p.views>=100000&&p.videos+p.lives>=5;
  const rev=monetized?Math.round(views*(kind==='live'?.006:.0025)*.7):0;p.revenue+=rev;if(rev)m({argent:rev});
- p.posts.unshift({age:S.age,kind,views,newF,rev});p.posts=p.posts.slice(0,8);if(p.followers>=1000&&p.followers-newF<1000)jal('1 000 abonnés sur '+p.name);if(p.followers>=100000&&p.followers-newF<100000)jal('100 000 abonnés sur '+p.name);
+ if(S.publicLife&&p.followers>=1000){S.publicLife.followers+=Math.round(newF*.12);S.publicLife.approval=cl(S.publicLife.approval+1)}p.posts.unshift({age:S.age,kind,views,newF,rev});p.posts=p.posts.slice(0,8);if(p.followers>=1000&&p.followers-newF<1000)jal('1 000 abonnés sur '+p.name);if(p.followers>=100000&&p.followers-newF<100000)jal('100 000 abonnés sur '+p.name);
  if(viral)m({reput:4,moral:5});p.msg=(viral?'Ton contenu devient viral ! ':'')+views.toLocaleString('fr-FR')+' vues · '+newF.toLocaleString('fr-FR')+' nouveaux abonnés'+(rev?' · '+eur(rev)+' net simulé':'');S.eff=S.eff||{};S.eff.travail=1;finChoix();
 }
 function showCreator(E){
@@ -4097,6 +4103,313 @@ const digitalPlanner=planifier;
 planifier=function(){const out=digitalPlanner();if(S.age>=18&&S.job!=='prison'&&(S.st.reput>=60||S.media?.followers>=10000||(S.job==='car'&&S.car?.r>=3))){const p=mediaState();if(S.age-p.lastInterview>=4&&ch(.32)){p.lastInterview=S.age;queueLife(out,'grandEntretien',{step:0})}}return out};
 const beforeDigitalLibre=rendreLibre;
 rendreLibre=function(E){if(UI.vue==='dating')return showDating(E);if(UI.vue==='creator')return showCreator(E);beforeDigitalLibre(E);if(UI.vue==='menu'&&!UI.ent){const controls=E.querySelector('.world-controls');if(controls&&S.age>=13){const extra=document.createElement('div');extra.className='seg usv-pose-controls';extra.innerHTML=[['debout','Debout'],['marche','Marcher'],['assis','S’asseoir']].map(([k,n])=>'<button type="button" data-pose="'+k+'" aria-pressed="'+(worldPose===k)+'">'+n+'</button>').join('');controls.after(extra);extra.querySelectorAll('button').forEach(b=>b.onclick=()=>{worldPose=b.dataset.pose;rendre()})}}};
+
+/* Vies publiques et carrières : données persistantes, séparées de la sauvegarde historique. */
+const SPORT_SIM={
+ foot:{name:'Football',unit:'Matchs',metric:'Buts + passes',max:44,range:[4,48],title:'Championnat',team:true},
+ basket:{name:'Basket',unit:'Matchs',metric:'Points par match',max:72,range:[3,32],title:'Championnat',team:true},
+ tennis:{name:'Tennis',unit:'Matchs',metric:'Victoires',max:75,range:[10,68],title:'Tournoi majeur'},
+ boxe:{name:'Boxe',unit:'Combats',metric:'Victoires',max:9,range:[1,8],title:'Ceinture'},
+ rugby:{name:'Rugby',unit:'Matchs',metric:'Essais',max:30,range:[1,18],title:'Championnat',team:true},
+ hand:{name:'Handball',unit:'Matchs',metric:'Buts',max:42,range:[20,210],title:'Championnat',team:true},
+ athle:{name:'Athlétisme',unit:'Meetings',metric:'Podiums',max:18,range:[1,14],title:'Meeting majeur'}
+};
+const proSport=()=>S.job==='car'&&SPORT_SIM[S.car?.id]?S.car.id:null;
+const practicedSport=()=>proSport()||SPORT_SIM[S.sportType]&&S.sportType||(S.flags.club||S.flags.centre?'foot':null);
+const stadiumScene={foot:'stade',basket:'basket',tennis:'tennis',boxe:'stade',rugby:'stade',hand:'stade',athle:'stade'};
+const simNum=n=>Math.round(Number(n)||0).toLocaleString('fr-FR');
+function sportsCenter(){return S.sportsCenter||(S.sportsCenter={records:{},agent:null,deal:null,lastProfessional:null,retirement:null,events:[]})}
+function sportRecord(id=practicedSport()){
+ if(!id)return null;const p=sportsCenter(),r=p.records[id]||(p.records[id]={years:[],fatigue:18,train:0,yearsTrained:0,age:-1,injury:0,medals:0,last:null});
+ if(r.age!==S.age){r.age=S.age;r.train=0;r.recovery=0;r.focus='balanced';r.message='';}return r;
+}
+function sportLog(txt){const p=sportsCenter();p.events.unshift({age:S.age,txt});p.events=p.events.slice(0,20)}
+function sportCanAct(){return S.age>=6&&S.phase==='libre'&&S.job!=='prison'&&!UI.ent&&!S.mort&&S.energie>0}
+function sportAction(kind){
+ const id=practicedSport(),r=sportRecord(id);if(!r||!sportCanAct())return false;
+ D=[];S.energie--;S.eff=S.eff||{};
+ if(kind==='tech'){r.train++;r.yearsTrained+=.35;r.fatigue=cl(r.fatigue+13);S.eff.sport=1;lifeUse('work');m({foot:r.injury?1:4,discipline:2,moral:2});r.message=SPORT_SIM[id].name+' : tu travailles la technique et la régularité.'}
+ else if(kind==='competition'){r.train++;r.yearsTrained+=.3;r.fatigue=cl(r.fatigue+22);S.eff.sport=1;lifeUse('work');m({foot:r.injury?1:3,reput:r.injury?0:1});r.focus='ambition';r.message='Tu mises sur la compétition. La fatigue augmente ; la récupération sera importante.'}
+ else if(kind==='recover'){r.recovery++;r.fatigue=cl(r.fatigue-28);r.injury=Math.max(0,r.injury-1);lifeUse('rest',2);S.eff.sport=1;m({sante:3,moral:4,foot:1});r.message='Tu laisses du temps à ton corps, suis ton encadrement et prépares la suite.'}
+ else if(kind==='family'){r.fatigue=cl(r.fatigue-10);r.focus='balanced';lifeUse('rest');lifeUse('family');S.eff.famille=1;if(S.part)coupleCare(8);for(const k of S.kids||[])k.rel=cl((k.rel??65)+5);S.eff.kids=1;m({famille:4,moral:4});r.message='Tu protèges un temps réservé à tes proches, malgré la saison.'}
+ else{S.energie++;return false}
+ sportLog(r.message);return true;
+}
+function sponsorOffer(id,r){
+ const rank=proSport()===id?S.car.r:0;
+ if(S.age<18||rank<1||S.st.reput<43)return 0;
+ const b=salR(id,rank),p=publicState(),mult=.45+p.approval/150;
+ return Math.round(Math.min(18000000,Math.max(3000,b*12*(.10+rank*.045)*mult))/100)*100;
+}
+function signAgent(type){
+ const p=sportsCenter();if(S.age<18||!proSport()||!sportCanAct()||!['indep','elite'].includes(type)||p.agent?.until>S.age)return false;
+ const fees=type==='elite'?.12:.07;D=[];S.energie--;lifeUse('work');p.agent={type,fees,until:S.age+3};sportLog('Agent '+(type==='elite'?'international':'indépendant')+' : '+Math.round(fees*100)+' % des nouveaux contrats publicitaires, pendant trois saisons.');return true;
+}
+function signSportDeal(grow){
+ const p=sportsCenter(),id=proSport(),r=sportRecord(id);
+ if(!id||!sportCanAct()||S.age<18||p.deal?.until>S.age||p.lastDealAge===S.age)return false;
+ const offer=sponsorOffer(id,r);if(!offer)return false;
+ S.energie--;D=[];lifeUse('work');p.lastDealAge=S.age;
+ const agent=p.agent?.until>S.age?p.agent:null,bonus=agent?.type==='elite'?.14:agent?.type==='indep'?.06:0;
+ if(grow&&!ch(.40+S.st.reput/300+bonus)){sportLog('La négociation échoue. La marque choisit un autre profil.');m({moral:-2});return true}
+ const gross=Math.round(offer*(grow?1.3:1)),commission=agent?Math.round(gross*agent.fees):0,net=Math.round((gross-commission)*.65);
+ p.deal={sport:id,gross,commission,net,until:S.age+2,signed:S.age,lastPay:-1};sportLog('Nouveau contrat publicitaire : '+eur(net)+' net simulé par saison, deux saisons.');jal('Contrat publicitaire sportif signé');return true;
+}
+function sportSeason(){
+ const id=practicedSport();if(!id||S.age<6||S.job==='prison'||S.mort||(!proSport()&&S.sportsCenter?.retirement))return;
+ const pro=proSport()===id,p=sportsCenter(),r=sportRecord(id),cfg=SPORT_SIM[id];
+ if(r.last?.age===S.age)return;
+ const rank=pro?S.car.r:0,eff=(S.eff||{}).sport,training=r.train+(eff&&!r.train?1:0);
+ if(pro)p.lastProfessional={id,rank,age:S.age,monthly:salR(id,rank)};
+ const fatigue=r.fatigue,form=cl(S.st.foot*.60+S.st.discipline*.16+S.st.sante*.19+training*3-fatigue*.18-(r.injury?10:0));
+ const injury=r.injury>0||pro&&ch(Math.min(.32,.025+fatigue/430+(r.focus==='ambition'?.045:0)));if(injury){r.injury=Math.max(r.injury,1);if(pro){S.st.sante=cl(S.st.sante-2);S.st.moral=cl(S.st.moral-2)}}
+ const factor=Math.max(.15,Math.min(1,(.35+form/110)*(injury?.55:1)));
+ const played=Math.min(cfg.max,Math.max(1,Math.round(cfg.max*factor*(pro?1:.5)*(.85+R()*.3))));
+ const winRate=Math.max(.12,Math.min(.90,.20+form/120+(R()-.5)*.24));
+ let value=id==='tennis'||id==='boxe'?Math.min(played,Math.round(played*winRate)):id==='athle'?Math.min(played,Math.round(played*winRate*.75)):id==='basket'?Math.round(cfg.range[0]+(cfg.range[1]-cfg.range[0])*Math.max(0,Math.min(1,(form-35)/65))*(.8+R()*.3)*10)/10:Math.round((cfg.range[0]+(cfg.range[1]-cfg.range[0])*Math.max(0,Math.min(1,(form-42)/58)))*(played/cfg.max));
+ const trophy=pro&&rank>=2&&form>=65&&ch(Math.min(.40,(form-60)/110+rank*.025));
+ const tennisBands=[[380,1200],[130,380],[35,130],[10,35],[2,10],[1,3]];
+ const classement=id==='tennis'&&pro?Math.max(1,Math.round(tennisBands[Math.min(rank,5)][0]+(tennisBands[Math.min(rank,5)][1]-tennisBands[Math.min(rank,5)][0])*(1-form/100))):null;
+ let prize=pro&&S.age>=18&&trophy?Math.round(salR(id,rank)*(id==='tennis'||id==='boxe'?1.5:.6)):0;
+ if(trophy){r.medals++;S.st.reput=cl(S.st.reput+3);S.jalons.push({age:S.age,t:cfg.title+' remporté en '+cfg.name.toLowerCase()});}
+ if(prize)S.argent+=prize;
+ const row={age:S.age,rank,form:Math.round(form),played,value,injury:!!injury,trophy,classement,prize};
+ r.last=row;r.years.unshift(row);r.years=r.years.slice(0,45);r.fatigue=cl(fatigue+(training===0?-12:-5)-(r.recovery||0)*5);if(!injury)r.injury=0;else if(!pro)r.injury=0;
+ if(pro&&p.deal?.sport===id&&p.deal.until>S.age&&p.deal.lastPay!==S.age){
+  if(publicState().approval>=25){S.argent+=p.deal.net;p.deal.lastPay=S.age;row.sponsor=p.deal.net;}
+  else{sportLog('Le sponsor suspend le contrat après une perte de confiance du public.');p.deal=null;}
+ }
+}
+function sportsArt(id){if(id==='tennis'||id==='basket')return worldArt(id);return worldCine('stade','').replace('class="cine"','class="cine sports-scene"')}
+function showSportsCenter(E){
+ const id=practicedSport(),p=sportsCenter(),r=sportRecord(id),pro=proSport(),past=p.lastProfessional;
+ if(!r&&!past){digitalPage(E,'Vie sportive','<p>Inscris-toi à un club pour commencer ton parcours.</p>');return}
+ if(!r||(!pro&&p.retirement)){
+  digitalPage(E,'Après ta carrière','<div class="hub-card"><h3>Ton parcours</h3>'+Object.entries(p.records).map(([k,v])=>hubRow(SPORT_SIM[k]?.name||k,simNum(v.medals)+' titre(s)',v.years.length+' saisons')).join('')+'<p class="hub-note">'+esc(p.retirement?.message||'Ton expérience sportive peut devenir un nouveau métier.')+'</p></div>');return;
+ }
+ const cfg=SPORT_SIM[id],last=r.last,off=(!sportCanAct())?'disabled':'',agent=p.agent?.until>S.age?p.agent:null,deal=p.deal?.until>S.age?p.deal:null,offer=pro?sponsorOffer(id,r):0;
+ let html=sportsArt(id)+'<div class="digital-stats">'+[['Niveau',Math.round(S.st.foot)+'/100'],['Fatigue',Math.round(r.fatigue)+'/100'],['Palmarès',r.medals+' titre(s)'],['Saisons',r.years.length]].map(([k,v])=>'<div><small>'+k+'</small><b>'+v+'</b></div>').join('')+'</div>';
+ html+='<div class="hub-card"><h3>'+esc(pro?titreR(id,S.car.r):'En club / amateur')+'</h3>'+(last?hubRow('Dernière saison',last.age+' ans')+hubRow(cfg.unit,simNum(last.played))+hubRow(cfg.metric,simNum(last.value))+(last.classement?hubRow('Classement estimé', '#'+last.classement):'')+hubRow('Forme',last.form+'/100')+(last.injury?'<p class="hub-note">Une blessure a écourté la saison.</p>':''):'<p class="hub-note">Les statistiques se calculent à la fin de chaque année.</p>')+'</div>';
+ html+=(r.message?'<div class="msg">'+esc(r.message)+'</div>':'')+'<h3>Préparer ta saison</h3><div class="choix">'+[['tech','Travailler la technique'],['competition','Intensifier la préparation'],['recover','Récupération et encadrement'],['family','Protéger du temps pour les proches']].map(([k,n])=>'<button data-sport-plan="'+k+'" '+off+'>'+n+' · 1 action</button>').join('')+'</div>';
+ if(pro&&S.age>=18)html+='<div class="hub-card"><h3>Agent et image</h3>'+(agent?hubRow('Agent',agent.type==='elite'?'International':'Indépendant','Commission publicitaire '+Math.round(agent.fees*100)+' % · jusqu’à '+agent.until+' ans'):'<div class="choix"><button data-agent="indep" '+off+'>Agent indépendant · 7 % des contrats</button><button data-agent="elite" '+off+'>Agent international · 12 % des contrats</button></div>')+(deal?hubRow('Sponsor',eur(deal.net)+'/saison','Jusqu’à '+deal.until+' ans · net simulé'):offer&&p.lastDealAge!==S.age?'<p>Offre : '+eur(offer)+' brut par saison, deux saisons.</p><div class="choix"><button data-sport-deal="sign" '+off+'>Signer</button><button data-sport-deal="negotiate" '+off+'>Négocier 30 % de plus (risque de perdre l’offre)</button></div>':'<p class="hub-note">Développe ton niveau, ta réputation et tes résultats pour recevoir une offre.</p>')+'</div>';
+ html+='<div class="hub-card"><h3>Historique des saisons</h3>'+(r.years.length?r.years.slice(0,12).map(y=>hubRow(y.age+' ans · '+cfg.unit.toLowerCase()+' '+y.played, cfg.metric+' '+y.value,(y.trophy?'Titre remporté · ':'')+(y.injury?'Saison écourtée · ':'')+(y.sponsor?'Sponsor '+eur(y.sponsor):''))).join(''):'<p class="hub-note">Aucune saison terminée.</p>')+'</div>';
+ if(p.events.length)html+='<details class="hub-card"><summary>Journal sportif</summary>'+p.events.slice(0,8).map(q=>hubRow(q.age+' ans',esc(q.txt))).join('')+'</details>';
+ digitalPage(E,cfg.name+' · Ma saison',html);
+ E.querySelectorAll('[data-sport-plan]').forEach(b=>b.onclick=()=>{if(sportAction(b.dataset.sportPlan))finChoix()});
+ E.querySelectorAll('[data-agent]').forEach(b=>b.onclick=()=>{if(signAgent(b.dataset.agent))finChoix()});
+ E.querySelectorAll('[data-sport-deal]').forEach(b=>b.onclick=()=>{if(signSportDeal(b.dataset.sportDeal==='negotiate'))finChoix()});
+}
+ACT.push({cat:'Santé et sport',t:'Mon centre sportif',s:'Saisons, statistiques, récupération, contrats',si:()=>S.age>=6&&!!(practicedSport()||S.sportsCenter?.lastProfessional),vue:'sportscenter',gratuit:true});
+/* Image publique et téléphone : le nombre d’abonnés n’est pas la confiance du public. */
+function publicState(){return S.publicLife||(S.publicLife={followers:0,approval:65,exposure:15,privacy:'protected',history:[],year:-1,posts:0,lastPress:-100,lastRenew:-100,lastPost:-100})}
+function publicLevel(){const p=publicState(),f=Math.max(p.followers,S.media?.followers||0),r=S.job==='car'?S.car?.r||0:0,career=S.job==='car'?CAR[S.car?.id]?.cat:'';return f>=10000000?'Icône internationale':f>=1000000||(['sport','scene'].includes(career)&&r>=5)?'Célébrité internationale':f>=100000||(['sport','scene'].includes(career)&&r>=3)?'Personnalité publique':f>=10000||S.st.reput>=70?'Notoriété nationale':f>=1000||S.st.reput>=55?'Notoriété locale':'Vie privée'}
+function socialAllowed(){return S.age>=13&&S.phase==='libre'&&S.job!=='prison'&&!S.mort&&!UI.ent}
+function socialSpend(){if(!socialAllowed()||S.energie<=0)return false;D=[];S.energie--;lifeUse('friends');return true}
+function publicLog(kind,txt){const p=publicState();p.history.unshift({age:S.age,kind,txt});p.history=p.history.slice(0,24)}
+function publicPost(kind){
+ if(!socialSpend())return false;const p=publicState(),age=S.age;if(age<18)p.privacy='private';if(p.year!==age){p.year=age;p.posts=0}
+ p.posts++;p.lastPost=age;
+ const audience=Math.max(20,p.followers),scale=age<18?0.25:1,base=40+Math.max(0,S.st.reput-35)*8+audience*.10+Math.min(250000,(S.media?.followers||0)*.05);
+ let gain=Math.round(base*(.45+R()*1.25)*scale*(kind==='work'?1.18:kind==='private'?.55:1)*(p.privacy==='private'?.15:1));
+ if(age>=18&&p.privacy!=='private'&&ch(.018+p.approval/5000))gain*=rint(6,22);
+ gain=Math.min(2500000,gain);p.followers+=gain;
+ if(kind==='work'){p.approval=cl(p.approval+2);lifeUse('work');p.exposure=cl(p.exposure+4)}
+ else if(kind==='private'){p.exposure=cl(p.exposure-5);p.approval=cl(p.approval+1);lifeUse('rest');m({moral:2})}
+ else{p.exposure=cl(p.exposure+9);p.approval=cl(p.approval+1)}
+ if(p.privacy==='private')p.exposure=cl(p.exposure-4);
+ publicLog('Publication','+'+simNum(gain)+' abonnés · '+(kind==='work'?'parcours professionnel':kind==='private'?'projet personnel partagé': 'publication du quotidien'));
+ if(p.followers>=100000&&p.followers-gain<100000)jal('100 000 abonnés sur le réseau social');return true;
+}
+function publicYear(){
+ if(S.age<13||S.mort||!S.publicLife&&!S.media&&!['sport','scene'].includes(S.job==='car'?CAR[S.car?.id]?.cat:''))return;
+ const p=publicState(),m0=S.media;
+ if(p.lastYear===S.age)return;p.lastYear=S.age;
+ const fame=publicLevel(),famous=!['Vie privée','Notoriété locale'].includes(fame);
+ if(p.lastPost!==S.age)p.followers=Math.max(0,Math.round(p.followers*(p.privacy==='private'?.985:.94)));
+ if(famous&&S.age>=18&&p.privacy!=='private'){
+  const growth=Math.round(Math.max(100,p.followers*.045)+Math.max(0,S.st.reput-65)*120);
+  p.followers+=growth;p.exposure=cl(p.exposure+4-(p.privacy==='protected'?3:0));
+ }
+ if(p.privacy==='private')p.exposure=cl(p.exposure-9);
+ const b=lifeBalance();if(p.exposure>=70&&(b.family||0)===0&&famous){S.st.moral=cl(S.st.moral-2);if(S.part)S.part.amour=cl(coupleScore()-3)}
+ if(m0?.name){
+  m0.lastEditorCost=0;
+  const count=m0.posts.filter(x=>x.age===S.age).length;
+  if(!count){m0.followers=Math.round(m0.followers*.94);m0.trust=cl(m0.trust-2)}
+  if(m0.editor){const cost=m0.editor.monthly*12;if(S.argent>=cost){S.argent-=cost;m0.quality=cl(m0.quality+2);m0.lastEditorCost=cost;}else{m0.editor=null;publicLog('Équipe','Le contrat de montage se termine : budget insuffisant.')}}
+ }
+}
+function showSocial(E){
+ if(!socialAllowed())return digitalPage(E,'Réseau social','<p>Ce réseau devient accessible à 13 ans.</p>');
+ const p=publicState(),off=S.energie<=0?'disabled':'',minor=S.age<18;
+ const modes=minor?[['private','Proches seulement']]:[['private','Proches seulement'],['protected','Public avec limites'],['open','Public']];
+ if(minor)p.privacy='private';
+ digitalPage(E,'Fil social','<div class="public-profile">'+avatarSVG(looks())+'<div><h3>'+esc(S.prenom+' '+(S.nomFamille||''))+'</h3><p>'+esc(publicLevel())+'</p></div></div><div class="digital-stats">'+[['Abonnés',simNum(p.followers)],['Confiance',Math.round(p.approval)+'/100'],['Exposition',Math.round(p.exposure)+'/100'],['Audience chaîne',simNum(S.media?.followers||0)]].map(([k,v])=>'<div><small>'+k+'</small><b>'+v+'</b></div>').join('')+'</div><div class="hub-card"><h3>Vie privée</h3><div class="seg">'+modes.map(([k,n])=>'<button data-privacy="'+k+'" aria-pressed="'+(p.privacy===k)+'">'+n+'</button>').join('')+'</div><p class="hub-note">'+(minor?'Compte privé limité aux proches dans le jeu.':'Tu peux être connu sans montrer ta famille ni partager chaque moment de ta vie.')+'</p></div><h3>Publier</h3><div class="choix">'+[['work','Partager un projet ou une réussite'],['private','Partager un loisir sans exposer tes proches'],['daily','Partager une tranche de vie']].map(([k,n])=>'<button data-social-post="'+k+'" '+off+'>'+n+' · 1 action</button>').join('')+'</div><div class="hub-card"><h3>Activité</h3>'+(p.history.length?p.history.map(q=>hubRow(q.age+' ans · '+q.kind,esc(q.txt))).join(''):'<p class="hub-note">Rien à signaler pour le moment.</p>')+'</div>');
+ E.querySelectorAll('[data-privacy]').forEach(b=>b.onclick=()=>{if(minor&&b.dataset.privacy!=='private')return;p.privacy=b.dataset.privacy;sauver();rendre()});
+ E.querySelectorAll('[data-social-post]').forEach(b=>b.onclick=()=>{if(publicPost(b.dataset.socialPost))finChoix()});
+}
+Object.assign(iconsUI,{phone:'M7 2h10v20H7z M10 18h4 M9 5h6',mic:'M9 3h6v12H9z M5 10v2a7 7 0 0 0 14 0v-2 M12 19v3 M8 22h8',ball:'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20 M2 12h20 M12 2v20 M5 5q14 7 0 14 M19 5q-14 7 0 14',heart:'M12 20 4 12Q0 6 6 4q4-1 6 3 2-4 6-3 6 2 2 8z'});
+function phoneApp(view,label,desc,icon,visible){return visible?'<button class="phone-app" data-phone="'+view+'">'+iconUI(icon)+'<b>'+label+'</b><small>'+desc+'</small></button>':''}
+function showPhone(E){
+ if(!socialAllowed())return digitalPage(E,'Téléphone','<p>Disponible à partir de 13 ans.</p>');
+ digitalPage(E,'Mon téléphone','<div class="phone-shell"><div class="phone-top"><span>● ● ●</span><b>'+esc(S.prenom)+'</b><span>'+S.age+' ans</span></div><div class="phone-grid">'+phoneApp('socialfeed','Fil social','Publications et audience','social',true)+phoneApp('creator','Studio vidéo','Chaînes, lives, revenus','mic',S.age>=18)+phoneApp('dating','Rencontres','Profils et rendez-vous','heart',S.age>=18&&!S.part)+phoneApp('sportscenter','Sport','Statistiques et contrats','ball',!!(practicedSport()||S.sportsCenter?.lastProfessional))+phoneApp('perso','Dressing','Tenues et accessoires','style',true)+phoneApp('publiccareer','Image publique','Presse et partenariat','work',S.age>=18)+'</div></div><p class="hub-note">Les applications sont fictives et font partie de la simulation.</p>');
+ E.querySelectorAll('[data-phone]').forEach(b=>b.onclick=()=>{UI.vue=b.dataset.phone;UI.msg=null;rendre()});
+}
+ACT.push({cat:'Médias et réseaux',t:'Mon téléphone',s:'Réseaux, rencontres, dressing et studio',si:()=>S.age>=13,vue:'phone',gratuit:true});
+ACT.push({cat:'Médias et réseaux',t:'Mon réseau social',s:'Publications, abonnés et vie privée',si:()=>S.age>=13,vue:'socialfeed',gratuit:true});
+function showPublicCareer(E){
+ if(!digitalAllowed())return digitalPage(E,'Image publique','<p>Accessible à partir de 18 ans.</p>');
+ const p=publicState(),off=S.energie<=0?'disabled':'',famous=!['Vie privée','Notoriété locale'].includes(publicLevel());
+ digitalPage(E,'Image publique','<div class="public-profile">'+avatarSVG(looks())+'<div><h3>'+esc(publicLevel())+'</h3><p>Ta réputation dans le monde, pas seulement sur les réseaux.</p></div></div><div class="digital-stats">'+[['Confiance du public',Math.round(p.approval)+'/100'],['Exposition',Math.round(p.exposure)+'/100'],['Abonnés réseau',simNum(p.followers)],['Réputation',Math.round(S.st.reput)+'/100']].map(([k,v])=>'<div><small>'+k+'</small><b>'+v+'</b></div>').join('')+'</div><div class="choix"><button data-public-action="limit" '+off+'>Poser des limites à la presse et protéger tes proches</button><button data-public-action="community" '+off+'>Participer à un événement associatif</button>'+(famous?'<button data-public-action="interview" '+(p.lastPress===S.age?'disabled':off)+'>Accorder une interview de fond</button>':'')+'</div><div class="hub-card"><h3>Actualité</h3>'+(p.history.length?p.history.slice(0,10).map(q=>hubRow(q.age+' ans · '+q.kind,esc(q.txt))).join(''):'<p class="hub-note">Aucune actualité publique.</p>')+'</div>');
+ E.querySelectorAll('[data-public-action]').forEach(b=>b.onclick=()=>{const k=b.dataset.publicAction;if(k==='interview'&&p.lastPress===S.age)return;if(!digitalAction(k==='interview'))return;
+ if(k==='limit'){p.privacy='protected';p.exposure=cl(p.exposure-20);lifeUse('rest');if(S.part)coupleCare(5);publicLog('Vie privée','Tu fixes des limites claires avec la presse.')}
+ else if(k==='community'){p.approval=cl(p.approval+5);m({reput:2,moral:3});publicLog('Engagement','Tu aides une association sur le terrain, sans promesse de retour financier.')}
+ else{p.lastPress=S.age;p.approval=cl(p.approval+3);p.exposure=cl(p.exposure+8);publicLog('Interview','Un entretien long sur ton parcours est publié.');UI.vue='menu';UI.msg={t:'Grand entretien',txt:'Tu racontes ton parcours, tes échecs et les limites que tu poses à la célébrité.',cine:'podcast',d:D};}
+ finChoix()});
+}
+ACT.push({cat:'Médias et réseaux',t:'Image publique',s:'Gérer ta notoriété, tes prises de parole et tes limites',si:()=>S.age>=18,vue:'publiccareer',gratuit:true});
+GEN.publicPress={a:[999,999],mk:()=>({}),si:()=>S.age>=18&&S.job!=='prison',t:p=>({rumor:'Une rumeur sur ta vie personnelle circule dans les médias. Tes proches n’ont rien demandé.',critique:'Un extrait de ton interview est sorti de son contexte. Les commentaires se multiplient, et un partenaire commercial te demande des explications.',collab:'Une autre personnalité te propose un projet commun : un entretien et une vidéo sur vos parcours. Une occasion de toucher de nouveaux publics.',doc:'Un producteur te propose un documentaire sur ton parcours, mais souhaite aussi filmer ta vie de famille.'})[p.kind],
+ c:p=>{const q=publicState();const result=(note,trust,exposure,mood=0)=>{q.approval=cl(q.approval+trust);q.exposure=cl(q.exposure+exposure);m({moral:mood,reput:Math.round(trust/3)});publicLog('Presse',note);CINE='press';return note};
+ if(p.kind==='rumor')return [{t:'Faire une mise au point sobre, sans exposer tes proches',f:()=>{if(S.part)coupleCare(4);return result('Tu rectifies les faits et gardes ta famille à l’écart.',4,-12,1)}},{t:'Garder le silence et protéger ta vie privée',f:()=>result('Tu refuses d’alimenter la rumeur. Elle finit par s’essouffler.',0,-14,2)},{t:'Répondre publiquement à chaque commentaire',f:()=>result('La polémique se prolonge. Ton temps personnel en pâtit.',-5,15,-5)}];
+ if(p.kind==='critique')return [{t:'Publier le contexte complet et écouter les critiques',f:()=>result('Tu expliques le contexte et reconnais ce qui mérite d’être corrigé.',5,-4,1)},{t:'Faire une pause et revoir tes pratiques',f:()=>result('Tu t’éloignes des réseaux et prends du recul.',2,-18,4)},{t:'Doubler la mise pour faire le buzz',f:()=>{const delta=ch(.32)?3:-13;return result('La controverse attire l’attention, mais la confiance devient fragile.',delta,18,-4)}}];
+ if(p.kind==='collab')return [{t:'Accepter une collaboration cohérente avec tes valeurs',f:()=>{const n=Math.round(Math.max(200,q.followers*.07));q.followers+=n;if(S.media?.name)S.media.followers+=Math.round(n*.2);return result('La collaboration t’apporte '+simNum(n)+' nouveaux abonnés.',4,8,2)}},{t:'Refuser poliment et conserver du temps libre',f:()=>result('Tu préfères préserver ton rythme.',1,-5,3)}];
+ return [{t:'Accepter uniquement si tes proches ne sont pas filmés',f:()=>result('Le documentaire raconte ton parcours sans franchir les limites familiales.',6,6,2)},{t:'Accepter après discussion et accord de chaque adulte concerné',f:()=>{if(coupleScore()<35&&S.part)return result('Tes proches ne souhaitent pas participer. Tu respectes leur choix et réduis le projet.',2,-5,1);return result('Les adultes concernés définissent les sujets qu’ils acceptent d’aborder. Les enfants restent hors caméra.',3,12,1)}},{t:'Refuser le documentaire',f:()=>result('Tu gardes ton histoire personnelle pour toi.',1,-10,3)}]
+ }};
+GEN.sportAfter={a:[999,999],mk:()=>({}),si:()=>S.age>=18&&S.job!=='prison'&&!!S.sportsCenter?.retirement&&!S.sportsCenter.retirement.chosen,t:()=> 'Ta carrière de sportif professionnel est terminée. Les habitudes, les revenus et le rythme changent. Comment te reconvertir ?',c:()=>{
+ const p=sportsCenter(),last=p.lastProfessional,finish=(k,txt)=>{p.retirement.chosen=k;p.retirement.message=txt;jal('Reconversion : '+k);return txt};
+ return [{t:'Te former et devenir entraîneur',f:()=>{const cost=Math.min(1500,Math.max(0,S.argent));m({argent:-cost,moral:5,etudes:3});S.job='autre';S.jobBase='Entraîneur sportif';S.jobT=S.jobBase;S.jobRev=Math.max(1800,Math.min(11000,Math.round((last?.monthly||2500)*.045)));S.jobStat=64;S.jobDepuis=S.age;return finish('Entraînement','Tu reprends une formation et transmets ton expérience aux plus jeunes.')}} ,
+ {t:'Devenir consultant et intervenant dans les médias',f:()=>{S.job='autre';S.jobBase='Consultant sportif';S.jobT=S.jobBase;S.jobRev=Math.max(1700,Math.min(16000,Math.round((last?.monthly||2500)*.06)));S.jobStat=67;S.jobDepuis=S.age;return finish('Consultant','Ton expérience devient utile aux médias, sans dépendre de tes performances sur le terrain.')}} ,
+ {t:'Faire une pause et réfléchir à un nouveau projet',f:()=>{S.job='chomage';S.jobT=null;S.jobRev=0;m({moral:5});return finish('Transition','Tu ne comptes pas sur une rente fictive : tu fais le point sur ton épargne et tes objectifs.')}}]
+}};
+const maximumYear=finAnnee;
+finAnnee=function(){
+ const oldAge=S.age,id=proSport(),beforeSport=id?{id,rank:S.car.r,monthly:salR(id,S.car.r)}:null;
+ if(practicedSport())sportSeason();
+ publicYear();
+ const p=S.sportsCenter;if(p&&S.mods?.sponso){if(p.legacySponsorUntil==null)p.legacySponsorUntil=S.age+3;if(S.age>=p.legacySponsorUntil||!id)delete S.mods.sponso}
+ const result=maximumYear.apply(this,arguments);
+ if(S.age!==oldAge&&beforeSport&&proSport()!==beforeSport.id&&S.phase!=='fin'){
+  const p=sportsCenter();p.lastProfessional={...beforeSport,age:oldAge};p.retirement={age:S.age,chosen:null,message:'Tu as terminé ta carrière professionnelle.'};p.deal=null;p.agent=null;delete S.mods.sponso;
+ }
+ if(S.age!==oldAge&&S.bilan){const last=(id||practicedSport())&&sportsCenter().records[id||practicedSport()]?.last;if(last?.age===oldAge)S.bilan.sportSeason={id:id||practicedSport(),...last};if(S.media?.lastEditorCost&&S.media?.editor)S.bilan.editorCost=S.media.lastEditorCost;}
+ if(S.age!==oldAge&&S.courbe?.length)S.courbe[S.courbe.length-1].f=fortune();
+ return result;
+};
+const maximumPlan=planifier;
+planifier=function(){const out=maximumPlan(),p=S.publicLife;
+ if(S.age>=18&&S.job!=='prison'&&p&&S.age-p.lastPress>=3&&!['Vie privée','Notoriété locale'].includes(publicLevel())&&ch(.18+p.exposure/300)){
+  p.lastPress=S.age;const kind=p.exposure>=65?pick(['rumor','critique','doc']):pick(['collab','doc','critique']);queueLife(out,'publicPress',{kind});
+ }
+ if(S.sportsCenter?.retirement&&!S.sportsCenter.retirement.chosen&&S.job!=='prison')relationQueue(out,'sportAfter',{});
+ return out;
+};
+/* Les carrières restent compatibles avec les anciennes parties, mais leurs événements respectent le sport pratiqué. */
+const maxGenCar=genCar;
+genCar=function(){const k=maxGenCar(),p=S.gp[k]?.p,id=proSport();
+ if(id&&p){const r=sportRecord(id);if(p.type==='jackpot'&&(S.car.r>=topR()||S.st.foot<SEUILS[Math.min(5,S.car.r+1)]-2||r.injury))p.type='routine';
+ if(p.type==='promo'&&r.injury>0)p.type='routine';}
+ return k;
+};
+const maxCarChoices=GEN.car.c;
+GEN.car.c=function(p){const id=proSport(),choices=maxCarChoices(p);if(!id)return choices;
+ return choices.map(choice=>({...choice,f:()=>{const r=sportRecord(id),rank=S.car?.r,out=choice.f();if(p.type==='routine'){const label=typeof choice.t==='function'?choice.t():choice.t;if(label==='Tout donner'){r.fatigue=cl(r.fatigue+14);r.train++;lifeUse('work')}else if(label==='Garder l’équilibre'){r.fatigue=cl(r.fatigue-8);lifeUse('rest');lifeUse('family')}}if(p.type==='chute'){r.injury=proSport()?1:0;r.fatigue=cl(r.fatigue+12);if(!proSport()){const sc=sportsCenter();sc.lastProfessional={id,rank,monthly:salR(id,rank),age:S.age};sc.retirement={age:S.age,chosen:null,message:'La blessure a mis fin à ta carrière.'};sc.deal=null;sc.agent=null;delete S.mods.sponso;}}return out}}));
+};
+const oldContractChoices=GEN.contratPro.c;
+GEN.contratPro.c=function(p){const id=practicedSport();if(!id||id==='foot'||id==='basket')return oldContractChoices(p);
+ return [{t:'Découvrir la décision du centre',f:()=>{S.flags.cfFin=1;if(p.x<(S.st.foot/100)*Math.min(1.3,S.chance||1)*.55){if(S.job==='car')quitterCar();startCar(id,Math.min(2,CAR[id].r.length-1));CINE='stade';jal('Premier contrat professionnel en '+SPORT_SIM[id].name.toLowerCase());m({moral:16,famille:6});return 'Ta formation débouche sur une place professionnelle dans ta discipline.'}S.flags.pasPerce=1;m({moral:-15});return 'Tu n’es pas retenu pour l’instant. Il reste d’autres voies.'}}]
+};
+const oldFailedChoices=GEN.pasPerce.c;
+GEN.pasPerce.c=function(p){const id=practicedSport();if(!id||id==='foot')return oldFailedChoices(p);
+ return [{t:'Repartir en amateur dans ta discipline',f:()=>{S.flags.pasPerce=2;if(S.job==='car')quitterCar();startCar(id,0);m({moral:3});return 'Tu repars à un niveau accessible, avec un projet de progression à long terme.'}},{t:'Poursuivre les études et continuer le sport en club',f:()=>{S.flags.pasPerce=2;m({etudes:5,moral:3});return 'Tu gardes le sport dans ta vie sans miser tout ton avenir dessus.'}}]
+};
+/* La chaîne est aussi un outil de travail : production, équipe et synergie avec le réseau. */
+const creatorBefore=showCreator;
+showCreator=function(E){
+ const p=mediaState();
+ if(S.job==='car'&&S.car?.id==='influence'&&S.car.r>=1&&!p.name){const floor=[0,100000,1000000,3000000,10000000][Math.min(4,S.car.r)];p.name=S.prenom+' Studio';p.theme='Lifestyle';p.followers=floor;p.views=Math.max(100000,floor*12);p.videos=5;p.quality=Math.max(p.quality,55);}
+ creatorBefore(E);if(!p.name||!digitalAllowed())return;
+ const box=document.createElement('div');box.className='hub-card';box.innerHTML='<h3>Production et équipe</h3>'+hubRow('Qualité éditoriale',Math.round(p.quality)+'/100')+hubRow('Confiance de la communauté',Math.round(p.trust)+'/100')+(p.editor?hubRow('Monteur indépendant',eur(p.editor.monthly)+'/mois','Coût annuel payé sur tes revenus et ton épargne')+'<button class="btn" data-editor="stop">Mettre fin à la collaboration</button>':'<p class="hub-note">Un monteur améliore la qualité et libère du temps, mais représente une dépense régulière.</p><button class="btn" data-editor="hire" '+(S.argent<6000||S.energie<=0?'disabled':'')+'>Engager un monteur · 500 €/mois</button>');
+ E.querySelector('.digital-page')?.append(box);box.querySelector('[data-editor]')?.addEventListener('click',ev=>{if(ev.currentTarget.dataset.editor==='stop'){p.editor=null;p.msg='La collaboration s’achève.';finChoix()}else if(!p.editor&&S.argent>=6000&&digitalAction(true)){p.editor={monthly:500,since:S.age};p.msg='Tu engages un monteur pour améliorer la production.';finChoix()}});
+};
+const maximumLibre=rendreLibre;
+rendreLibre=function(E){
+ if(UI.vue==='phone')return showPhone(E);if(UI.vue==='socialfeed')return showSocial(E);if(UI.vue==='publiccareer')return showPublicCareer(E);if(UI.vue==='sportscenter')return showSportsCenter(E);
+ maximumLibre(E);
+ if(UI.vue==='menu'&&!UI.ent&&S.age>=13&&S.job!=='prison'){
+  const a=E.querySelector('.world-headline');if(a){const b=document.createElement('div');b.className='world-quick';b.innerHTML='<button data-shortcut="phone" aria-label="Téléphone">'+iconUI('phone')+' Téléphone</button>'+(practicedSport()?'<button data-shortcut="sportscenter">'+iconUI('ball')+' Ma saison</button>':'');a.append(b);b.querySelectorAll('button').forEach(q=>q.onclick=()=>{UI.vue=q.dataset.shortcut;UI.msg=null;rendre()})}
+ }
+};
+
+/* Each discipline has a dedicated original illustrated environment and its own equipment. */
+const worldArtOriginal=worldArt;
+worldArt=function(type){
+ const title={foot:'Terrain d’entraînement',boxe:'Salle de boxe',rugby:'Terrain de rugby',hand:'Terrain de handball',athle:'Piste d’athlétisme',press:'Conférence de presse'}[type];
+ if(!title)return worldArtOriginal(type);
+ const L=looks(),x=320,y=345,h=222,sc=h/1382,baseWidth=illustrated(L)?.bi.width||400;
+ const dx=Math.max(24,Math.min(43,baseWidth*.46*sc)),handY=y-635*sc;
+ const open='<svg class="bd" viewBox="0 0 640 360" role="img" aria-label="'+title+'" style="width:100%;display:block;border-radius:12px"><image href="assets/decors/c_'+type+'.webp" width="640" height="360" preserveAspectRatio="xMidYMid slice"/>';
+ const sportL={...L,tenue:[type==='boxe'?'#ad443d':'#315f79','maillot'],outfit:{bottom:'P3',bottomColor:'#293841'},montre:false,bijou:false,sac:false,lunettes:false};
+ let figures=type==='press'?worldCharacter({...L,tenue:['#35414a','costume'],outfit:{bottom:'P2',bottomColor:'#2b343a'}},320,340,222,'debout'):worldCharacter(sportL,x,y,h,type==='athle'?'marche':'debout',false);
+ if(type==='foot')figures+='<g transform="translate(373 333)" stroke="#262821" stroke-width="1.6"><circle r="13" fill="#e9e9df"/><path d="M0 -7 7 -2 5 6 -5 6 -7 -2Z M0 -7 0 -13 M7 -2 12 -5 M5 6 8 10 M-5 6 -8 10 M-7 -2 -12 -5" fill="#424643"/></g>';
+ if(type==='boxe'){for(const sign of [-1,1])figures+='<g transform="translate('+(x+sign*dx)+' '+handY+') rotate('+(sign*-9)+')" stroke="#2b2021" stroke-width="1.6"><path d="M-9 -5 Q-17 -12 -12 -20 Q-3 -28 6 -23 Q16 -20 14 -5 L8 8 H-8 Z" fill="#9d3632"/><path d="M-8 -1 H8 L8 8 H-8Z" fill="#262b2c"/><path d="M-7 -16 Q0 -21 7 -15" fill="none" stroke="#e18475"/></g>'}
+ if(type==='rugby')figures+='<g transform="translate('+(x+dx+2)+' '+(handY+6)+') rotate(-30)" stroke="#23272b" stroke-width="1.8"><ellipse rx="17" ry="10" fill="#e7e1d3"/><path d="M-12 -7 Q-5 0 -12 7 M12 -7 Q5 0 12 7" fill="#395d74"/><path d="M-8 0 H8 M-4 -3 V3 M0 -3 V3 M4 -3 V3" fill="none"/></g>';
+ if(type==='hand')figures+='<g transform="translate('+(x+dx+3)+' '+(handY+6)+')" stroke="#2d2925" stroke-width="1.3"><circle r="11" fill="#cc9a56"/><path d="M-10 0 0 -7 10 0 0 7Z M0 -7 V-11 M0 7 V11" fill="#5f6c77"/></g>';
+ return open+figures+'<rect x="14" y="12" rx="8" width="'+(title.length*8+23)+'" height="30" fill="#16242e" opacity=".92"/><text x="26" y="32" fill="#fff" font-size="15" font-weight="700">'+title+'</text></svg>';
+};
+sportsArt=function(id){return worldArt(id)};
+const contextualCine=cineSVG;
+cineSVG=function(type,sub){const id=type==='stade'?(proSport()||practicedSport()):type;if(['foot','boxe','rugby','hand','athle','press'].includes(id))return '<div class="cine">'+worldArt(id)+'</div>';return contextualCine(type,sub)};
+
+/* Streamer life: audience does not only mean money; moderation, trust and boundaries matter. */
+GEN.liveMoment={a:[999,999],mk:()=>({}),si:()=>S.age>=18&&S.job!=='prison'&&!!S.media?.name,
+ t:p=>({chat:'Pendant un live très suivi, le chat s’emballe : des spectateurs s’en prennent à un invité.',tech:'Tu annonces un grand live. À quelques minutes du début, ton installation tombe en panne.',collab:'Une autre chaîne t’invite pour un live commun. Elle a une audience bien plus importante, mais un style très provocateur.',viral:'Un passage drôle de ton live devient viral. Des imitateurs, des marques et des journalistes te contactent.'})[p.kind],
+ c:p=>{const a=mediaState(),u=publicState();const result=(note,t,exposure,mood=0,growth=0)=>{a.trust=cl(a.trust+t);u.approval=cl(u.approval+Math.round(t*.6));u.exposure=cl(u.exposure+exposure);a.followers=Math.max(0,a.followers+growth);m({moral:mood});publicLog('Streaming',note);a.msg=note;CINE='streaming';return note};
+ if(p.kind==='chat')return [{t:'Modérer, protéger ton invité et rappeler les règles',f:()=>result('Tu bloques les comportements abusifs et poursuis dans un cadre respectueux.',7,-3,3)},{t:'Arrêter le live pour protéger les personnes présentes',f:()=>result('Tu mets fin au direct. Ton équipe apprécie que tu privilégies les personnes aux vues.',5,-6,2)},{t:'Ignorer les commentaires pour conserver l’audience',f:()=>result('L’audience augmente sur le moment, mais ton invité se désolidarise et ta communauté perd confiance.',-12,9,-4,Math.round(a.followers*.015))}];
+ if(p.kind==='tech')return [{t:'Reporter et prévenir ta communauté',f:()=>result('Tu expliques le problème et donnes un nouveau rendez-vous.',3,-2,1)},{t:'Investir dans du matériel de secours (600 €)',si:()=>S.argent>=600,f:()=>{m({argent:-600});a.quality=cl(a.quality+6);return result('Tu as prévu une solution de secours pour les prochains directs.',4,0,2)}},{t:'Improviser avec le matériel disponible',f:()=>result('Tu fais un live plus simple, avec quelques interruptions.',ch(.6)?2:-3,2,-1)}];
+ if(p.kind==='collab')return [{t:'Accepter en fixant des limites éditoriales',f:()=>result('Le direct commun fonctionne. Tu conserves tes propres règles.',5,5,3,Math.max(100,Math.round(a.followers*.06)))},{t:'Refuser la collaboration',f:()=>result('Tu préserves ta ligne éditoriale et ton rythme.',2,-3,2)},{t:'Accepter sans encadrer le format',f:()=>result('Le live attire des spectateurs, mais certaines séquences divisent ton audience.',-6,13,-2,Math.max(150,Math.round(a.followers*.10)))}];
+ return [{t:'Préparer un vrai contenu de suivi',f:()=>{a.quality=cl(a.quality+3);return result('Tu transformes un moment viral en rendez-vous régulier.',4,7,3,Math.max(200,Math.round(a.followers*.12)))}},{t:'Refuser de courir après le buzz',f:()=>result('Tu reprends ton programme habituel et prends du recul.',3,-8,4)},{t:'Multiplier les sollicitations et mises en scène',f:()=>result('Les vues montent, mais ton rythme de vie devient difficile à tenir.',-5,16,-6,Math.round(a.followers*.15))}];
+ }};
+const streamerPlan=planifier;
+planifier=function(){const out=streamerPlan(),a=S.media;
+ if(S.age>=18&&S.job!=='prison'&&a?.name&&a.lives>0&&a.posts.some(x=>x.kind==='live'&&x.age>=S.age-2)&&S.age-(a.lastLiveStory??-100)>=2&&ch(.35)){
+  a.lastLiveStory=S.age;queueLife(out,'liveMoment',{kind:pick(['chat','tech','collab','viral'])})
+ }return out};
+const selectionGenerator=genSel;
+genSel=function(){const k=selectionGenerator();if(!k)return k;const p=S.gp[k]?.p,id=proSport();
+ if(p?.type==='sponsor'&&id){const sc=sportsCenter(),offer=sponsorOffer(id,sportRecord(id));if(S.age<18||!offer||sc.deal?.until>S.age||sc.lastDealAge===S.age){delete S.gp[k];return null;}p.x=offer;}
+ return k;
+};
+const selectionText=GEN.selection.t,selectionChoices=GEN.selection.c;
+GEN.selection.t=function(p){if(p.type==='sponsor')return 'Un équipementier te propose '+eur(p.x)+' brut par saison, pendant deux saisons. Le montant net dépend des frais et de la réserve fiscale simulée.';if(p.type==='tournoi'&&!SPORT_SIM[proSport()]?.team)return p.cp[0].toUpperCase()+p.cp.slice(1)+' : tu t’apprêtes à participer à la compétition. La préparation, la récupération et ton niveau vont compter.';if(p.type==='convocA'&&proSport()==='tennis')return 'Tu reçois une invitation pour représenter ton pays en compétition internationale de tennis.';return selectionText(p)};
+GEN.selection.c=function(p){
+ if(p.type==='sponsor')return [{t:'Signer le contrat pour deux saisons',f:()=>{const sc=sportsCenter(),id=proSport();if(!id||sc.deal?.until>S.age)return 'Tu disposes déjà d’un contrat en cours.';const agent=sc.agent?.until>S.age?sc.agent:null,commission=Math.round(p.x*(agent?.fees||0)),net=Math.round((p.x-commission)*.65);sc.deal={sport:id,gross:p.x,commission,net,until:S.age+2,signed:S.age,lastPay:-1};sc.lastDealAge=S.age;m({reput:3});jal('Contrat publicitaire sportif signé');return 'Contrat signé : '+eur(net)+' net simulé par saison, pendant deux saisons.';}},{t:'Refuser cette offre',f:()=>{sportsCenter().lastDealAge=S.age;return 'Tu préfères une collaboration qui correspond mieux à tes valeurs.'}}];
+ return selectionChoices(p)
+};
+tournoi=function(p,bonus,blessure){
+ const id=proSport();if(!id)return 'Tu ne participes finalement pas à la compétition.';
+ const r=sportRecord(id),cfg=SPORT_SIM[id],form=cl(S.st.foot-r.fatigue*.18-(r.injury?12:0)),chance=Math.max(.04,Math.min(.62,.16+(form-72)/95+bonus+(S.car.r>=5?.08:0)));
+ CINE='stade';r.fatigue=cl(r.fatigue+(bonus?16:6));
+ if(ch(Math.min(.27,blessure+r.fatigue/850))){r.injury=1;m({sante:-6,foot:-4,moral:-7});return 'Une blessure interrompt ta participation. Tu te concentres sur la récupération avec ton encadrement.';}
+ const res=R();if(res<chance){S.flags.mondial=1;S.sel=3;r.medals++;const gain=Math.round(salR(id,S.car.r)*(id==='tennis'||id==='boxe'?.8:.35));if(S.age>=18)m({argent:gain});m({reput:12,moral:16});jal('Titre : '+p.cp+' à '+S.age+' ans');if(S.car.r<topR()&&S.st.foot>=SEUILS[Math.min(5,S.car.r+1)]&&ch(.35))setRang(S.car.r+1);return 'Tu remportes la compétition ! '+(S.age>=18?'Prime nette simulée : '+eur(gain)+'. ':'')+'Ton travail porte ses fruits.'}
+ if(res<chance+.24){m({reput:5,moral:3});jal('Parcours remarquable : '+p.cp);return cfg.team?'Ton équipe atteint les derniers tours, sans remporter le titre.':'Tu fais une très belle performance, sans remporter le titre.'}
+ m({moral:-4});return cfg.team?'Ton équipe est éliminée. Tu analyses la saison et continues à travailler.':'Tu n’atteins pas la finale. Le résultat rappelle que la performance n’est jamais garantie.';
+};
+
+
+/* A large action universe remains navigable: distinguish destinations from choices that advance the life. */
+let actionFilter='all',filterCat=null;
+const tidyLibre=rendreLibre;
+rendreLibre=function(E){
+ tidyLibre(E);if(UI.vue!=='menu'||UI.ent)return;
+ const list=E.querySelector('.action-choice');if(!list)return;
+ const buttons=[...list.querySelectorAll('[data-a]')];if(buttons.length<7)return;
+ if(filterCat!==worldCat){actionFilter='all';filterCat=worldCat;}
+ const match=(b,k)=>k==='all'||(k==='places'?!!ACT[+b.dataset.a]?.vue:!ACT[+b.dataset.a]?.vue);
+ const counts=['all','places','choices'].map(k=>buttons.filter(b=>match(b,k)).length);
+ const panel=document.createElement('div');panel.className='action-filter seg';panel.innerHTML=[['all','Tout'],['places','Destinations'],['choices','Actions']].map(([k,n],i)=>'<button data-action-filter="'+k+'" aria-pressed="'+(k===actionFilter)+'" '+(counts[i]===0?'disabled':'')+'>'+n+' ('+counts[i]+')</button>').join('');
+ const apply=()=>{if(!buttons.some(b=>match(b,actionFilter)))actionFilter='all';buttons.forEach(b=>b.hidden=!match(b,actionFilter));panel.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.actionFilter===actionFilter)))};
+ list.before(panel);apply();panel.querySelectorAll('button').forEach(b=>b.onclick=()=>{actionFilter=b.dataset.actionFilter;apply()});
+};
 
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
