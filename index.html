@@ -291,7 +291,19 @@ body.presentation-mode>header.band,body.presentation-mode>main.wrap{display:none
 .phone-shell{max-width:520px;margin:12px auto;background:#0e2028;border:1px solid #536a71;border-radius:26px;padding:17px;box-shadow:0 12px 30px #0004}.phone-top{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#b8d5cf;padding:8px 4px 18px}.phone-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.phone-app{background:#203842;border:1px solid #48616a;color:#f4f3e9;border-radius:15px;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:6px;min-height:112px;padding:14px;cursor:pointer}.phone-app:hover,.world-quick button:hover{border-color:#e5bc7b;background:#2e4952}.phone-app svg,.world-quick svg{width:24px;height:24px;stroke:#e4bd7d;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}.phone-app small{font-size:12px;color:#bdd1d2}.public-profile{display:flex;align-items:center;gap:16px;background:linear-gradient(125deg,#294b50,#20323d);border-radius:12px;padding:12px;margin:12px 0}.public-profile svg{width:82px;height:82px;flex:none;border-radius:12px;background:#a9bcb7}.public-profile h3{margin:0 0 4px}.public-profile p{margin:0;color:#ccded9}.world-quick{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.world-quick button{display:inline-flex;align-items:center;gap:6px;border:1px solid #536a71;background:#203842;color:#f0ede6;border-radius:10px;padding:7px 10px;cursor:pointer;font-size:13px;font-weight:700}.world-quick svg{width:19px;height:19px}.digital-page .hub-row{overflow-wrap:anywhere;gap:12px}.digital-page .hub-row b{text-align:right;max-width:65%}.digital-page .sports-scene{margin:0 0 12px}.digital-page .hub-card{margin-top:12px}
 @media(max-width:540px){.world-headline{align-items:flex-start;gap:8px}.world-quick{justify-content:flex-end}.world-quick button{padding:7px;font-size:11px}.phone-shell{padding:10px}.phone-app{min-height:105px;padding:11px}.digital-page .hub-row{align-items:flex-start}}
 </style>
-<style>.action-filter{display:flex;flex-wrap:wrap;gap:5px;margin:9px 0}.action-filter button{font-size:12px;padding:8px}.action-choice button[hidden]{display:none!important}</style></head><body><section id="presentation" hidden aria-labelledby="p-title">
+<style>.action-filter{display:flex;flex-wrap:wrap;gap:5px;margin:9px 0}.action-filter button{font-size:12px;padding:8px}.action-choice button[hidden]{display:none!important}</style>
+<style>
+/* Menu de jeu, navigation courte et stable sur tous les écrans. */
+.life-nav{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;padding:5px;border:1px solid #3c5862;background:#142731;border-radius:15px;margin:0 0 15px;box-shadow:0 5px 16px #07151b35}
+.life-nav button{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:9px 3px;border:0;border-radius:10px;color:#b9c9cc;background:transparent;cursor:pointer;font:inherit;font-weight:700;font-size:12px;min-height:60px}
+.life-nav button[aria-current=page]{background:#c9e6d5;color:#182f39}.life-nav button:hover:not([aria-current]){background:#2c4450;color:#fff}.life-nav svg,.life-destination svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.life-destinations{display:grid;gap:7px;grid-template-columns:1fr}.life-destination{display:flex;align-items:center;gap:12px;width:100%;padding:12px;color:#ecf0ea;background:#263f49;border:1px solid #425f69;border-radius:12px;text-align:left;min-height:54px;font:inherit;font-weight:750;font-size:14px;cursor:pointer}.life-destination svg{color:#e6c28a}.life-destination span{flex:1}.life-destination b{font-size:20px;color:#acc3c6}.life-destination:hover,.life-choice:hover:not(:disabled){background:#35525a;border-color:#95b9a7}
+.life-panel-title{display:flex;align-items:center;gap:10px;margin-bottom:12px}.life-panel-title button{width:37px;height:37px;border:1px solid #4b6873;border-radius:10px;background:#243e49;color:#e9dfc9;font-size:26px;cursor:pointer;flex:none}.life-panel-title h3{margin:0;font-size:18px}.life-panel-title small{display:block;color:#a6bbc1;font-size:11px;margin:0 0 3px}
+.life-choices{display:grid;gap:6px;max-height:min(480px,60vh);overflow-y:auto;scrollbar-width:thin;padding-right:2px}.life-choice{border:1px solid #41606a;border-radius:11px;background:#233b46;color:#edf0e9;display:flex;align-items:center;justify-content:space-between;gap:9px;padding:11px;text-align:left;cursor:pointer;min-height:54px;font:inherit}.life-choice:disabled{opacity:.42;cursor:not-allowed}.life-choice span{min-width:0}.life-choice b{display:block;font-size:13px;line-height:1.25}.life-choice small{display:block;color:#afc4c6;font-size:11px;line-height:1.3;margin-top:3px}.life-choice em{font-size:11px;font-style:normal;color:#e8c38b;white-space:nowrap;flex:none}.life-inner-nav{max-width:1120px;margin:0 auto 12px}.life-portfolio-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:12px}.life-portfolio-nav button{font:inherit;font-size:13px;font-weight:750;border:1px solid #506e79;background:#233e49;color:#e1e9e5;border-radius:10px;min-height:42px;padding:6px;cursor:pointer}.life-subtabs{display:flex;gap:6px;margin:12px 0}.life-subtabs button{flex:1;min-width:0;padding:9px 5px;font:inherit;font-weight:700;font-size:12px;border:1px solid #506e79;background:#233e49;color:#e3eae4;border-radius:9px;cursor:pointer}.life-subtabs button[aria-pressed=true]{background:#ccebd8;color:#19363c}.life-content-hidden{display:none!important}.life-portfolio-nav button[aria-pressed=true]{background:#ccebd8;color:#19363c}.life-portfolio-nav+.hub-tabs{flex-wrap:wrap;overflow:visible}.life-portfolio-nav+.hub-tabs [hidden]{display:none!important}.life-portfolio-nav+.hub-tabs[hidden]{display:none!important}
+@media(min-width:901px){.action-panel .year-action{position:sticky;bottom:8px;z-index:2}}
+@media(max-width:600px){.play-layout.life-section-open>.action-panel{grid-row:1}.life-nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;margin-bottom:10px;padding:4px}.life-nav button{font-size:11px;min-height:48px;padding:5px 2px;gap:3px}.life-nav svg{width:20px;height:20px}.life-destinations{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.life-destination{padding:9px;min-height:54px;gap:7px;font-size:12px}.life-destination svg{width:20px;height:20px}.life-choices{max-height:none;overflow:visible}.life-portfolio-nav button{font-size:11px}.life-nav button:first-child{grid-column:span 1}}
+</style>
+</head><body><section id="presentation" hidden aria-labelledby="p-title">
   <div class="p-shell">
     <nav class="p-nav" aria-label="Présentation"><a class="p-brand" href="#presentation"><span class="p-brandmark" aria-hidden="true">1</span> UNE SEULE VIE</a><div class="p-navlinks"><a href="#univers">Le jeu</a><a href="#regles">Règles</a><button type="button" class="p-primary" data-launch>Jouer</button></div></nav>
     <div class="p-hero">
@@ -4406,19 +4418,134 @@ tournoi=function(p,bonus,blessure){
 };
 
 
-/* A large action universe remains navigable: distinguish destinations from choices that advance the life. */
-let actionFilter='all',filterCat=null;
-const tidyLibre=rendreLibre;
+/* Navigation par univers. Les index sont ceux du catalogue ACT historique : aucune action n'est remplacée. */
+const lifeSections=[
+ {id:'moi',title:'Moi',icon:'style',groups:[
+  ['identite','Mon personnage','style',[29],[]],['parcours','Parcours de vie','book',[],[['journal','Jalons de vie'],['learn','Compétences']]],['equilibre','Mon équilibre','health',[],[['equilibre','Équilibre personnel']]],['etudes','École et formation','school',[0,3,9],[]]]},
+ {id:'proches',title:'Relations',icon:'social',groups:[
+  ['famille','Famille et enfants','social',[2,14,28,40,46],[['family','Gérer mes proches']]],['couple','Vie de couple','heart',[12,42,44,45,55],[]],['projets','Projets et mariage','home',[25,26,27],[]],['crises','Crises et séparation','heart',[13,49,50,51,52],[]],['amis','Amis et rencontres','social',[11,15,10,17],[]]]},
+ {id:'travail',title:'Carrière',icon:'work',groups:[
+  ['emploi','Emploi et orientation','work',[4,21,5,6,23,48],[]],['business','Créer et gérer une entreprise','work',[7,8,43],[['biz','Direction d’entreprise']]],['empire','Développer mon groupe','chart',[24,41],[['empire','Médias, marques et Brixim']]]]},
+ {id:'argent',title:'Patrimoine',icon:'wallet',groups:[
+  ['comptes','Comptes et placements','wallet',[33,34,38,39],[['patrimoine','Vue du patrimoine']]],['logement','Logement et immobilier','home',[31,35],[]],['garage','Garage','car',[32],[]],['achats','Boutique et objets','style',[30],[['objets','Mes objets']]],['jeux','Jeux d’argent','wallet',[36,37],[]]]},
+ {id:'activites',title:'Activités',icon:'ball',groups:[
+  ['sport','Sport et entraînement','ball',[1,18,22,54,57],[]],['sante','Santé et récupération','health',[19,20,47,53],[]],['vacances','Voyages et détente','street',[16],[]]]},
+ {id:'digital',title:'Téléphone',icon:'phone',groups:[
+  ['applis','Mes applications','phone',[58,59],[]],['studio','Studio et image publique','mic',[56,60],[]]]}
+];
+let lifeNav={section:null,group:null},lifeNavView=null;
+function lifeNavActions(){return ACT.map((a,i)=>({a,i})).filter(({a})=>(!a.si||a.si())&&(S.job!=='prison'||a.pr))}
+function lifeHubAllowed(k){if(k==='journal'||k==='family')return true;if(k==='learn')return S.age>=6;if(k==='equilibre')return S.age>=6;if(k==='patrimoine'||k==='objets')return S.age>=12&&S.job!=='prison';return S.age>=18&&S.job!=='prison'}
+function lifeNavModel(){
+ const eligible=lifeNavActions(),byId=new Map(eligible.map(x=>[x.i,x])),assigned=new Set();
+ const sections=lifeSections.map(s=>({...s,groups:s.groups.map(([id,title,icon,ids,hubs])=>{
+  const actions=ids.map(i=>byId.get(i)).filter(Boolean);actions.forEach(x=>assigned.add(x.i));
+  return {id,title,icon,actions,hubs:hubs.filter(([k])=>lifeHubAllowed(k))};
+ }).filter(g=>g.actions.length||g.hubs.length)})).filter(s=>s.groups.length);
+ const spare=eligible.filter(x=>!assigned.has(x.i));if(spare.length){let s=sections.find(x=>x.id==='activites');if(!s){s={id:'activites',title:'Activités',icon:'ball',groups:[]};sections.push(s)}s.groups.push({id:'autres',title:'Autres activités',icon:'home',actions:spare,hubs:[]})}
+ return sections;
+}
+function lifeNavResolve(model){
+ let section=model.find(s=>s.id===lifeNav.section);if(!section){lifeNav={section:null,group:null};return {}}
+ const group=section.groups.find(g=>g.id===lifeNav.group);if(!group)lifeNav.group=null;return {section,group};
+}
+function lifeNavRoute(model,view){for(const s of model)for(const g of s.groups)if(g.actions.some(x=>x.a.vue===view))return {section:s.id,group:g.id};return null}
+function lifeNavIcon(k){return iconUI(k)}
+function lifeNavOpenHub(key){
+ if(key==='equilibre'||key==='objets'){openLifeHub(key==='equilibre'?'journal':'patrimoine');const d=$('life-hub');if(d?.open){hubPage=key;hubPopulate(d)}return}
+ openLifeHub(key)
+}
+function lifeNavBar(model){return '<nav class="life-nav" aria-label="Univers du jeu">'+[['','Aujourd’hui','home'],...model.map(s=>[s.id,s.title,s.icon])].map(([k,t,i])=>'<button type="button" data-life-nav="'+k+'" '+((lifeNav.section||'')===k?'aria-current="page"':'')+'>'+lifeNavIcon(i)+'<span>'+t+'</span></button>').join('')+'</nav>'}
+function lifeNavCard(g){return '<button type="button" class="life-destination" data-life-group="'+g.id+'">'+lifeNavIcon(g.icon)+'<span>'+g.title+'</span><b aria-hidden="true">›</b></button>'}
+function lifeNavPanel(model){
+ const {section,group}=lifeNavResolve(model),dots=Array.from({length:S.emax||3},(_,i)=>'<i class="'+(i<S.energie?'':'v')+'"></i>').join('');
+ const energy='<div class="energie">'+dots+' '+S.energie+' action'+(S.energie===1?'':'s')+' restante'+(S.energie===1?'':'s')+'</div>';
+ let content='';
+ if(!section){
+  const shortcuts=lifeNavActions().filter(x=>[4,29,57,58].includes(x.i)).slice(0,3);
+  content='<h3>Accès rapide</h3><div class="life-choices">'+shortcuts.map(({a,i})=>'<button type="button" class="life-choice" data-a="'+i+'"><span><b>'+esc(typeof a.t==='function'?a.t():a.t)+'</b></span><em>›</em></button>').join('')+'<button type="button" class="life-choice" data-life-open="journal"><span><b>Carnet de vie</b></span><em>›</em></button></div>';
+ }
+ else if(!group){content='<div class="life-panel-title"><button type="button" data-life-nav="" aria-label="Retour à Aujourd’hui">‹</button><h3>'+section.title+'</h3></div><div class="life-destinations">'+section.groups.map(lifeNavCard).join('')+'</div>'}
+ else{
+  const items=group.actions.map(({a,i})=>{const title=typeof a.t==='function'?a.t():a.t,desc=typeof a.s==='function'?a.s():a.s;return '<button type="button" class="life-choice" data-a="'+i+'" '+(!a.gratuit&&!a.vue&&S.energie<=0?'disabled':'')+'><span><b>'+esc(title)+'</b><small>'+esc(desc||'')+'</small></span><em>'+(a.vue?'›':a.gratuit?'Libre':'1 action')+'</em></button>'});
+  const hubs=group.hubs.map(([key,title])=>'<button type="button" class="life-choice" data-life-open="'+key+'"><span><b>'+title+'</b></span><em>›</em></button>');
+  content='<div class="life-panel-title"><button type="button" data-life-group="" aria-label="Retour à '+section.title+'">‹</button><div><small>'+section.title+'</small><h3>'+group.title+'</h3></div></div><div class="life-choices">'+[...hubs,...items].join('')+'</div>';
+ }
+ return energy+content+'<button class="btn plein year-action" id="suite"><span>▷</span> Passer à '+(S.age+1)+' ans</button>';
+}
+function bindLifeNav(E){
+ E.querySelectorAll('[data-life-nav]').forEach(b=>b.onclick=()=>{lifeNav={section:b.dataset.lifeNav||null,group:null};UI.vue='menu';UI.res='';rendre();$('ecran')?.querySelector('.life-nav')?.scrollIntoView?.({block:'nearest'})});
+ E.querySelectorAll('[data-life-group]').forEach(b=>b.onclick=()=>{lifeNav.group=b.dataset.lifeGroup||null;rendre()});
+ E.querySelectorAll('[data-life-open]').forEach(b=>b.onclick=()=>lifeNavOpenHub(b.dataset.lifeOpen));
+}
+const lifeNavPrevious=rendreLibre;
 rendreLibre=function(E){
- tidyLibre(E);if(UI.vue!=='menu'||UI.ent)return;
- const list=E.querySelector('.action-choice');if(!list)return;
- const buttons=[...list.querySelectorAll('[data-a]')];if(buttons.length<7)return;
- if(filterCat!==worldCat){actionFilter='all';filterCat=worldCat;}
- const match=(b,k)=>k==='all'||(k==='places'?!!ACT[+b.dataset.a]?.vue:!ACT[+b.dataset.a]?.vue);
- const counts=['all','places','choices'].map(k=>buttons.filter(b=>match(b,k)).length);
- const panel=document.createElement('div');panel.className='action-filter seg';panel.innerHTML=[['all','Tout'],['places','Destinations'],['choices','Actions']].map(([k,n],i)=>'<button data-action-filter="'+k+'" aria-pressed="'+(k===actionFilter)+'" '+(counts[i]===0?'disabled':'')+'>'+n+' ('+counts[i]+')</button>').join('');
- const apply=()=>{if(!buttons.some(b=>match(b,actionFilter)))actionFilter='all';buttons.forEach(b=>b.hidden=!match(b,actionFilter));panel.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.actionFilter===actionFilter)))};
- list.before(panel);apply();panel.querySelectorAll('button').forEach(b=>b.onclick=()=>{actionFilter=b.dataset.actionFilter;apply()});
+ lifeNavPrevious(E);if(UI.ent)return;
+ const model=lifeNavModel();
+ if(UI.vue!=='menu'){
+  if(lifeNavView!==UI.vue){const route=lifeNavRoute(model,UI.vue);if(route)lifeNav=route}
+  lifeNavView=UI.vue;const {section,group}=lifeNavResolve(model),bar=document.createElement('div');bar.className='life-inner-nav';bar.innerHTML=lifeNavBar(model);
+  E.prepend(bar);const ret=E.querySelector('#ret');if(ret&&group)ret.textContent='← '+group.title;
+  bindLifeNav(E);return;
+ }
+ lifeNavView='menu';lifeNavResolve(model);
+ const panel=E.querySelector('.action-panel'),headline=E.querySelector('.world-headline');if(!panel||!headline)return;
+ headline.querySelector('.world-quick')?.remove();const bar=document.createElement('div');bar.innerHTML=lifeNavBar(model);headline.after(bar);
+ panel.innerHTML=lifeNavPanel(model);E.querySelector('.play-layout')?.classList.toggle('life-section-open',!!lifeNav.section);
+ E.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>faireAction(+b.dataset.a));
+ bindLifeNav(E);$('suite').onclick=()=>{lifeNav={section:null,group:null};finAnnee();sauver();rendre();window.scrollTo({top:0,behavior:'smooth'})};
+};
+/* Les onglets du portefeuille deviennent trois familles cohérentes. */
+const lifePortfolioGroups=[['overview','Synthèse',['overview']],['money','Argent',['placements','dettes','international']],['goods','Biens',['immo','autos','objets']],['companies','Entreprises',['affaires','direction','empire']]];
+const lifePreviousHub=hubPopulate;
+hubPopulate=function(d){
+ lifePreviousHub(d);
+ if(hubMode!=='patrimoine')return;
+ const tabs=d.querySelector('.hub-tabs');if(!tabs)return;
+ const active=lifePortfolioGroups.find(g=>g[2].includes(hubPage))||lifePortfolioGroups[0];
+ const nav=document.createElement('div');nav.className='life-portfolio-nav';nav.innerHTML=lifePortfolioGroups.map(([k,t,ids])=>'<button type="button" data-pgroup="'+k+'" aria-pressed="'+(k===active[0])+'">'+t+'</button>').join('');
+ tabs.before(nav);tabs.querySelectorAll('button[data-hub-page]').forEach(b=>{b.hidden=!active[2].includes(b.dataset.hubPage)});
+ if(active[2].length===1)tabs.hidden=true;
+ nav.querySelectorAll('button').forEach(b=>b.onclick=()=>{const group=lifePortfolioGroups.find(g=>g[0]===b.dataset.pgroup);if(!group)return;hubPage=group[2][0];hubPopulate(d);d.scrollTop=0});
+};
+/* Les fiches familiales et l'atelier ne montrent qu'une catégorie à la fois. */
+let lifeFamilyTab='account',lifeWardrobeTab='top',lifeAppearanceTab='hair';
+function lifeSplitTabs(anchor,options,selected,onChange){
+ const nav=document.createElement('div');nav.className='life-subtabs';nav.innerHTML=options.map(([k,t])=>'<button type="button" data-local-tab="'+k+'" aria-pressed="'+(k===selected)+'">'+t+'</button>').join('');
+ anchor.before(nav);nav.querySelectorAll('button').forEach(b=>b.onclick=()=>onChange(b.dataset.localTab,nav));return nav;
+}
+function lifeHideNodes(nodes,hide){nodes.forEach(n=>n.classList.toggle('life-content-hidden',hide))}
+function lifeTabPressed(nav,k){nav.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.localTab===k)))}
+function lifeSplitDressing(root){
+ const headers=[...root.querySelectorAll('.wardrobe-label')],top=headers.find(n=>n.textContent==='Hauts'),bottom=headers.find(n=>n.textContent==='Bas');if(!top||!bottom||top.parentElement!==bottom.parentElement)return;
+ const nodes=[...top.parentElement.children],a=nodes.indexOf(top),b=nodes.indexOf(bottom),last=nodes.findIndex((n,i)=>i>b&&n.classList.contains('wardrobe-info'));const upper=nodes.slice(a,b),lower=nodes.slice(b,last<0?undefined:last);
+ const apply=(k,nav)=>{lifeWardrobeTab=k;lifeHideNodes(upper,k!=='top');lifeHideNodes(lower,k!=='bottom');if(nav)lifeTabPressed(nav,k)};
+ const nav=lifeSplitTabs(top,[['top','Hauts'],['bottom','Bas']],lifeWardrobeTab,apply);apply(lifeWardrobeTab,nav);
+}
+function lifeSplitAppearance(root){
+ const h=[...root.querySelectorAll('.wardrobe-label')],hair=h.find(n=>n.textContent==='Coiffures'),beard=h.find(n=>n.textContent==='Barbe et moustache');if(!hair||!beard)return;
+ const nodes=[...hair.parentElement.children],a=nodes.indexOf(hair),b=nodes.indexOf(beard),first=nodes.slice(a,b),second=nodes.slice(b);
+ const apply=(k,nav)=>{lifeAppearanceTab=k;lifeHideNodes(first,k!=='hair');lifeHideNodes(second,k!=='beard');if(nav)lifeTabPressed(nav,k)};
+ const nav=lifeSplitTabs(hair,[['hair','Cheveux'],['beard','Barbe et moustache']],lifeAppearanceTab,apply);apply(lifeAppearanceTab,nav);
+}
+const lifeDetailHub=hubPopulate;
+hubPopulate=function(d){
+ lifeDetailHub(d);
+ if(hubMode!=='journal'||hubPage!=='famille')return;
+ const detail=d.querySelector('.family-detail');if(!detail)return;
+ const nodes=[...detail.children],account=nodes.find(n=>n.tagName==='H3'&&n.textContent==='Compte personnel'),dress=nodes.find(n=>n.tagName==='H3'&&n.textContent==='Dressing'),gifts=[...d.querySelectorAll('.hub-body > .hub-card')].find(n=>n.querySelector('h3')?.textContent==='Relation et cadeaux');if(!account||!dress||!gifts)return;
+ const a=nodes.indexOf(account),b=nodes.indexOf(dress),accountNodes=nodes.slice(a,b),dressNodes=nodes.slice(b);
+ const wrap=document.createElement('div');wrap.className='life-family-dressing';dress.before(wrap);dressNodes.forEach(n=>wrap.append(n));lifeSplitDressing(wrap);
+ const apply=(k,nav)=>{lifeFamilyTab=k;lifeHideNodes(accountNodes,k!=='account');lifeHideNodes([wrap],k!=='dress');lifeHideNodes([gifts],k!=='gifts');if(nav)lifeTabPressed(nav,k)};
+ const nav=lifeSplitTabs(account,[['account','Compte'],['dress','Tenues'],['gifts','Cadeaux']],lifeFamilyTab,apply);apply(lifeFamilyTab,nav);
+};
+const lifePreviousRender=rendre;
+rendre=function(){
+ lifePreviousRender();if(presentationVisible)return;
+ if(S?.phase==='libre'&&UI.vue==='menu'&&!UI.ent){document.querySelector('.hub-shortcuts')?.remove()}
+ const wardrobe=document.querySelector('.wardrobe-panel'),studio=document.querySelector('.studio-form');
+ if(wardrobe){lifeSplitDressing(wardrobe);lifeSplitAppearance(wardrobe)}
+ if(studio&&creationTab==='tenue')lifeSplitDressing(studio);
 };
 
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
