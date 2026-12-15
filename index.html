@@ -2582,7 +2582,7 @@ function planifier(){
   if(!out.length)out.push(S.age<6?'petit':'annee');
   return out;
 }
-const scene=id=>{if(id==='annee')return ANNEE;if(id==='petit')return PETIT;if(id[0]==='g'&&S.gp&&S.gp[id]){const {k,p}=S.gp[id],T=GEN[k];return {id,gen:1,car:k==='car',get ok(){return !T.si||T.si(p)},t:()=>T.t(p),get c(){return T.c(p)}}}return SC.find(s=>s.id===id)};
+const scene=id=>{if(id==='annee')return ANNEE;if(id==='petit')return PETIT;if(id[0]==='g'&&S.gp&&S.gp[id]){const {k,p}=S.gp[id],T=GEN[k];return {id,gen:1,car:k==='car',note:T.note,get ok(){return !T.si||T.si(p)},t:()=>T.t(p),get c(){return T.c(p)}}}return SC.find(s=>s.id===id)};
 function suivante(){
   if(S.gp&&S.scene&&S.gp[S.scene])delete S.gp[S.scene];
   while(S.file.length){const id=S.file.shift();const s=scene(id);if(!s)continue;if(id==='annee'||id==='petit'||(s.gen&&(!s.car||S.job==='car')&&s.ok)||(!s.gen&&dispo(s))){S.scene=id;S.res=null;S.phase='scene';S.texte=s.t();D=[];if(s.pre)s.pre();S.preD=D;return}}
@@ -3797,6 +3797,73 @@ function relationHUD(){
 }
 const balanceWithRelation=balanceHTML;balanceHTML=function(){return balanceWithRelation()+(S.part&&S.age>=18?'<div class="hub-card"><h3>Confiance dans le couple</h3>'+relationHUD()+'</div>':'')};
 const giftsWithRelation=giftPanel;giftPanel=function(p){return giftsWithRelation(p)+(p.key==='part'&&S.age>=18?'<div class="hub-card"><h3>Confiance et présence</h3>'+relationHUD()+'</div>':'')};
+
+
+/* Santé psychologique : des trajectoires, du soutien et du deuil.
+   Aucune action de suicide, aucun détail graphique, aucune récompense. */
+function psyState(){
+ return S.psy||(S.psy={charge:Math.max(0,40-S.st.moral),duration:0,followUntil:-1,grief:0,hide:false,helpAge:-1,lastCrisis:-999,lastGrief:-999});
+}
+function psyHelp(kind){
+ const p=psyState();
+ if(p.helpAge!==S.age){p.helpAge=S.age;p.charge=cl(p.charge-12);}
+ if(kind==='pro')p.followUntil=Math.max(p.followUntil,S.age+2);
+ return kind==='pro'?'Tu prends contact avec un professionnel. Un accompagnement se met en place progressivement.':kind==='close'?'Tu parles à une personne de confiance. Tu peux être écouté(e) sans jugement.':'Tu prends contact avec un service de soutien. Tu n’as pas à traverser cette période seul(e).';
+}
+function psyAnnual(){
+ if(S.age<15)return;
+ const p=psyState(),b=lifeBalance(),low=S.st.moral<35;
+ p.duration=low||b.stress>=65?Math.min(10,p.duration+1):Math.max(0,p.duration-1);
+ p.charge=cl(p.charge+(low?9:0)+(b.stress>=65?7:0)+(p.grief>0?5:0)-(p.followUntil>=S.age?12:0)-(p.helpAge===S.age?5:0)-(b.friends+b.family+b.rest>0?5:0)-3);
+ p.grief=Math.max(0,p.grief-1);
+}
+const beforePsyYear=lifeYearBalance;
+lifeYearBalance=function(){const r=beforePsyYear();psyAnnual();return r};
+const psyNote='Dans la vraie vie, le 3114 est le numéro national de prévention du suicide, gratuit et disponible 24 h/24 en France, aussi pour les proches.';
+const psyOptions=()=>[
+ {t:'Demander un accompagnement professionnel',f:()=>psyHelp('pro')},
+ {t:'En parler à une personne de confiance',f:()=>psyHelp('close')},
+ {t:'Contacter un service de soutien',f:()=>psyHelp('service')}
+];
+const depressionScene=SC.find(x=>x.id==='depression');
+depressionScene.c=psyOptions();
+depressionScene.note='Tu peux demander de l’aide, même si tu ne sais pas comment expliquer ce que tu ressens.';
+GEN.psyAvertissement={a:[999,999],mk:()=>({}),si:p=>S.age>=18&&!psyState().hide&&(p.kind!=='deuil'||!S.flags.amiPerdu),
+ t:()=> 'Thème sensible : la scène suivante aborde le suicide et la souffrance psychologique, sans détails graphiques. Tu peux la passer sans pénalité.',
+ c:p=>[
+ {t:'Afficher la scène',f:()=>{relationQueue(S.file,p.kind==='deuil'?'psyDeuil':'psyCrise',{});return 'Tu choisis de poursuivre.'}},
+ {t:'Passer cette scène',f:()=> 'La scène est passée, sans conséquence.'},
+ {t:'Masquer ces scènes pour cette partie',f:()=>{psyState().hide=true;return 'Ces thèmes sont masqués. Tu peux modifier ce choix dans Ma vie → Équilibre.'}}
+ ]};
+GEN.psyCrise={a:[999,999],mk:()=>({}),si:()=>S.age>=18&&!psyState().hide,
+ t:()=> 'Depuis quelque temps, tu traverses une période de grande détresse. Des idées suicidaires te traversent. Tu n’as pas à rester seul(e) avec ce que tu ressens. De l’aide existe, même lorsque tout semble sans issue.',
+ note:psyNote,c:psyOptions};
+function psyLoss(kind){
+ if(!S.flags.amiPerdu){const p=psyState();S.flags.amiPerdu=1;p.grief=3;p.charge=cl(p.charge+18);m({moral:-10});jal('Décès de '+S.ami);}
+ return kind==='pro'?psyHelp('pro'):kind==='close'?psyHelp('close'):'Tu prends le temps de vivre ton deuil. Les émotions peuvent changer au fil du temps ; tu peux toujours demander du soutien.';
+}
+GEN.psyDeuil={a:[999,999],mk:()=>({}),si:()=>S.age>=22&&!psyState().hide&&!!S.ami&&!S.flags.amiPerdu,
+ t:()=> 'Tu apprends que '+S.ami+' est décédé(e) par suicide. La nouvelle te bouleverse. Il n’y a pas d’explication simple à un suicide, et tu n’es pas responsable de ce décès.',
+ note:psyNote,c:()=>[
+ {t:'Te rapprocher de tes proches',f:()=>psyLoss('close')},
+ {t:'Chercher un accompagnement pour ton deuil',f:()=>psyLoss('pro')},
+ {t:'Prendre du temps pour faire ton deuil',f:()=>psyLoss('time')}
+ ]};
+const beforePsyPlanner=planifier;
+planifier=function(){
+ const out=beforePsyPlanner();if(S.age<18)return out;const p=psyState();if(p.hide)return out;
+ if(p.duration>=2&&p.charge>=50&&S.age-p.lastCrisis>=4&&ch(.35)){p.lastCrisis=S.age;relationQueue(out,'psyAvertissement',{kind:'crise'});}
+ else if(S.age>=22&&S.ami&&!S.flags.amiPerdu&&S.age-p.lastGrief>=5&&ch(.006)){p.lastGrief=S.age;relationQueue(out,'psyAvertissement',{kind:'deuil'});}
+ return out;
+};
+ACT.push({cat:'Santé et sport',pr:1,gratuit:true,t:'Demander du soutien psychologique',s:'Sans action · accompagnement et écoute',si:()=>S.age>=15&&psyState().helpAge!==S.age,f:()=>psyHelp('pro')});
+const beforePsyHTML=balanceHTML;
+balanceHTML=function(){
+ const base=beforePsyHTML();if(S.age<15)return base;const p=psyState();
+ return base+'<div class="hub-card"><h3>Santé psychologique</h3>'+hubRow('Ressenti',p.charge>=50?'Période difficile':p.charge>=25?'Besoin de récupération':'Équilibre en construction')+hubRow('Accompagnement',p.followUntil>=S.age?'En cours':'Disponible dans Santé et sport')+(p.grief>0?'<p class="hub-note">Tu traverses un deuil. Tu peux prendre du temps et demander du soutien.</p>':'')+'<p class="hub-note">Les scènes sensibles sont facultatives. Dans la vraie vie, le <a href="https://3114.fr/" target="_blank" rel="noopener noreferrer">3114</a> est accessible à tout moment en France.</p><button class="btn" data-psy-sensitive>'+ (p.hide?'Autoriser':'Masquer')+' les scènes liées au suicide</button></div>';
+};
+const beforePsyPopulate=hubPopulate;
+hubPopulate=function(d){beforePsyPopulate(d);const b=d.querySelector('[data-psy-sensitive]');if(b)b.onclick=()=>{const p=psyState();p.hide=!p.hide;sauver();hubPopulate(d);};};
 
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
