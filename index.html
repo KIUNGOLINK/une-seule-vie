@@ -335,6 +335,9 @@ body.presentation-mode>header.band,body.presentation-mode>main.wrap{display:none
 .drill-tip{font-size:14px;margin:10px 0;color:#d4e4e0}.drill-meter{height:20px;position:relative;background:#273c44;border:1px solid #58737b;border-radius:8px;margin:12px 0 16px}.drill-zone{position:absolute;height:100%;top:0;background:#91c9a5;border-radius:3px}.drill-needle{position:absolute;width:4px;height:30px;top:-6px;background:#ffe4ad;border-radius:3px;box-shadow:0 0 6px #000;transform:translateX(-50%)}
 .drill-actions{display:flex;gap:8px;flex-wrap:wrap}.drill-actions .btn{flex:1;min-width:120px}.drill-result{min-height:22px;font-weight:700;color:#e5ca93;margin:8px 0}.drill-summary{border-left:3px solid #cce6cf;padding:8px 12px;margin:10px 0;background:#273c41;border-radius:6px;font-weight:650}
 </style>
+<style>
+.pro-desk{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:4px 0 12px}.pro-desk label{flex:1;margin:0!important}.pro-desk span{font-size:12px;color:#c7d9d4;white-space:nowrap}.pro-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}.pro-card{overflow:hidden;padding:0!important;border:1px solid #536a73;border-radius:12px;background:#233b44;color:#e5ebe8;text-align:left;cursor:pointer;display:flex;flex-direction:column}.pro-card img{width:100%;height:100px;object-fit:cover}.pro-card span{display:grid;padding:10px;gap:3px}.pro-card small{font-size:12px;color:#c6d9d4}.pro-card em{font-size:11px;font-style:normal;color:#e7ca91}.pro-card:disabled{opacity:.52;cursor:default}.pro-scene{width:100%;height:auto;display:block;border-radius:12px}.pro-mission-meta{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#c7d9d4;margin:8px 0}.pro-dialogue{padding:14px;background:#213943;border:1px solid #526c73;border-radius:12px;margin:12px 0}.pro-dialogue small{color:#e5ca93;font-weight:700}.pro-dialogue p{font-size:16px;margin:7px 0 0}.pro-choices{display:grid;gap:8px}.pro-choices .btn{text-align:left;margin:0}.pro-feedback,.pro-result{border-left:3px solid #bddfc9;padding:12px;background:#263f45;border-radius:8px}.pro-result{margin:8px 0 14px}.pro-result h3{margin:6px 0}.pro-result p{margin:8px 0}.pro-result details{margin-top:8px}.pro-abandon{font-size:12px;min-height:36px}.pro-card:focus-visible,.pro-choices button:focus-visible{outline:2px solid #f3d09a;outline-offset:3px}@media(max-width:420px){.pro-card img{height:82px}.pro-desk{align-items:flex-end}.pro-card span{padding:8px}}
+</style>
 </head><body><section id="presentation" hidden aria-labelledby="p-title">
   <div class="p-shell">
     <nav class="p-nav" aria-label="Présentation"><a class="p-brand" href="#presentation"><span class="p-brandmark" aria-hidden="true">1</span> UNE SEULE VIE</a><div class="p-navlinks"><a href="#univers">Le jeu</a><a href="#regles">Règles</a><button type="button" class="p-primary" data-launch>Jouer</button></div></nav>
@@ -4443,7 +4446,7 @@ showCreator=function(E){
 };
 const maximumLibre=rendreLibre;
 rendreLibre=function(E){
- if(UI.vue==='phone')return showPhone(E);if(UI.vue==='socialfeed')return showSocial(E);if(UI.vue==='publiccareer')return showPublicCareer(E);if(UI.vue==='sportscenter')return showSportsCenter(E);
+ if(UI.vue==='promissions')return showProMissions(E);if(UI.vue==='phone')return showPhone(E);if(UI.vue==='socialfeed')return showSocial(E);if(UI.vue==='publiccareer')return showPublicCareer(E);if(UI.vue==='sportscenter')return showSportsCenter(E);
  maximumLibre(E);
  if(UI.vue==='menu'&&!UI.ent&&S.age>=13&&S.job!=='prison'){
   const a=E.querySelector('.world-headline');if(a){const b=document.createElement('div');b.className='world-quick';b.innerHTML='<button data-shortcut="phone" aria-label="Téléphone">'+iconUI('phone')+' Téléphone</button>'+(practicedSport()?'<button data-shortcut="sportscenter">'+iconUI('ball')+' Ma saison</button>':'');a.append(b);b.querySelectorAll('button').forEach(q=>q.onclick=()=>{UI.vue=q.dataset.shortcut;UI.msg=null;rendre()})}
@@ -4544,7 +4547,7 @@ function lifeNavOpenHub(key){
  openLifeHub(key)
 }
 function lifeNavBar(model){return '<nav class="life-nav" aria-label="Univers du jeu">'+[['','Aujourd’hui','home'],...model.map(s=>[s.id,s.title,s.icon])].map(([k,t,i])=>'<button type="button" data-life-nav="'+k+'" '+((lifeNav.section||'')===k?'aria-current="page"':'')+'>'+lifeNavIcon(i)+'<span>'+t+'</span></button>').join('')+'</nav>'}
-function lifeNavCard(g){return '<button type="button" class="life-destination" data-life-group="'+g.id+'">'+lifeNavIcon(g.icon)+'<span>'+g.title+'</span><b aria-hidden="true">›</b></button>'}
+function lifeNavCard(g){if(g.id==='missions'&&g.actions.length===1)return '<button type="button" class="life-destination" data-a="'+g.actions[0].i+'">'+lifeNavIcon(g.icon)+'<span>'+g.title+'</span><b aria-hidden="true">›</b></button>';return '<button type="button" class="life-destination" data-life-group="'+g.id+'">'+lifeNavIcon(g.icon)+'<span>'+g.title+'</span><b aria-hidden="true">›</b></button>'}
 function lifeNavPanel(model){
  const {section,group}=lifeNavResolve(model),dots=Array.from({length:S.emax||3},(_,i)=>'<i class="'+(i<S.energie?'':'v')+'"></i>').join('');
  const energy='<div class="energie">'+dots+' '+S.energie+' action'+(S.energie===1?'':'s')+' restante'+(S.energie===1?'':'s')+'</div>';
@@ -4898,6 +4901,252 @@ showSportsCenter=function(E){
  }
  if(r.lastDrill){const stats=E.querySelector('.digital-stats'),summary=document.createElement('div');summary.className='drill-summary';summary.textContent='Dernière séance : '+r.lastDrill.successes+'/3 gestes réussis'+(r.lastDrill.successes===3?' · technique +1':'');stats?.after(summary)}
 };
+
+/* Missions professionnelles : choix en deux temps, conséquences et apprentissage.
+   Une mission utilise une seule action, y compris si le joueur quitte l'écran. */
+const PRO_MISSIONS={
+ interview:{role:'search',name:'Entretien de recrutement',skill:'nego',art:'c_entretien',person:'Responsable recrutement',steps:[
+  ['« Parlez-moi d’une situation où vous avez obtenu un résultat. »',[
+   ['Présenter un exemple concret : situation, action, résultat',2,'Des faits vérifiables rendent ton expérience crédible.'],
+   ['Réciter le contenu de ton CV',0,'Le recruteur connaît déjà ton CV ; il attend des exemples.'],
+   ['Amplifier tes résultats pour impressionner',-2,'Des affirmations invérifiables fragilisent la confiance.']]],
+  ['« Avez-vous des questions sur le poste ? »',[
+   ['Clarifier les objectifs, les moyens et les critères de réussite',2,'Tu évalues aussi l’employeur, au-delà du salaire.'],
+   ['Demander uniquement le salaire',0,'La rémunération compte, mais le contenu du poste aussi.'],
+   ['Dire que tu acceptes toutes les conditions',-1,'Tu risques d’accepter un poste qui ne te convient pas.']]]]},
+ network:{role:'search',name:'Rencontre avec un recruteur',skill:'reseau',art:'c_bureau',person:'Contact professionnel',steps:[
+  ['Un contact travaille dans le secteur que tu vises. Comment aborder la discussion ?',[
+   ['Lui poser des questions sur les réalités du métier',2,'Un échange utile construit une relation avant une demande.'],
+   ['Lui envoyer ton CV sans message',0,'Un CV seul donne peu de raisons de répondre.'],
+   ['Lui demander directement une recommandation personnelle',-1,'Une recommandation implique une confiance que tu dois construire.']]],
+  ['Le contact te donne un conseil et un nom. Que fais-tu ?',[
+   ['Remercier et faire un suivi personnalisé',2,'Le suivi transforme une rencontre en relation durable.'],
+   ['Contacter immédiatement toutes ses relations',-1,'Ce n’est pas à toi d’utiliser ses contacts sans accord.'],
+   ['Attendre son retour sans rien faire',0,'Tu rates une occasion de prendre l’initiative.']]]]},
+ review:{role:'employee',name:'Entretien annuel',skill:'nego',art:'c_entretien',person:'Responsable hiérarchique',steps:[
+  ['Ton responsable évoque tes objectifs de l’année. Comment défends-tu ton travail ?',[
+   ['Présenter les résultats et expliquer les difficultés',2,'Des indicateurs et du contexte rendent l’échange constructif.'],
+   ['Mettre en avant tes longues journées uniquement',0,'Le temps passé ne suffit pas à démontrer la valeur créée.'],
+   ['Comparer ta situation à celle des collègues',-1,'Tu risques de déplacer le sujet vers une comparaison peu documentée.']]],
+  ['Une progression est envisageable, mais le budget est serré.',[
+   ['Demander des critères précis et une date de réévaluation',2,'Un engagement concret prépare la prochaine négociation.'],
+   ['Accepter un objectif supplémentaire sans contrepartie claire',0,'Tu gagnes une occasion, mais attention à la charge de travail.'],
+   ['Exiger une promotion immédiate sous peine de partir',-1,'Une menace sans alternative réelle réduit ta marge de manœuvre.']]]]},
+ conflict:{role:'employee',name:'Conflit entre collègues',skill:'emotion',art:'c_bureau',person:'Collègue',steps:[
+  ['Un collègue remet en cause ton travail devant l’équipe.',[
+   ['Proposer un échange en privé sur les faits',2,'Séparer la personne du problème facilite le dialogue.'],
+   ['Ne rien dire et laisser la situation s’envenimer',0,'Éviter le conflit ne résout pas toujours son origine.'],
+   ['L’attaquer publiquement à ton tour',-2,'L’escalade peut durablement abîmer la coopération.']]],
+  ['Vous découvrez que les responsabilités n’étaient pas clairement définies.',[
+   ['Clarifier la répartition des tâches et les engagements',2,'Une responsabilité explicite évite de répéter le conflit.'],
+   ['Tout reprendre toi-même',0,'Tu gagnes du temps maintenant, mais tu risques de t’épuiser.'],
+   ['Faire porter toute la faute à l’autre',-2,'Cela ne résout ni le manque de clarté ni les causes du problème.']]]]},
+ overtime:{role:'employee',name:'Urgence au travail',skill:'gestion',art:'c_bureau',person:'Responsable hiérarchique',steps:[
+  ['Un dossier urgent arrive alors que tu avais prévu du temps pour tes proches.',[
+   ['Clarifier l’échéance et proposer un ordre de priorité',2,'Un délai négocié est souvent plus efficace qu’une promesse irréaliste.'],
+   ['Accepter de travailler toute la soirée',0,'Tu avances, mais la fatigue et tes engagements personnels comptent.'],
+   ['Refuser sans expliquer la situation',-1,'Une limite peut être légitime ; l’expliquer reste utile.']]],
+  ['Le projet peut être livré en deux parties.',[
+   ['Livrer le nécessaire et fixer la suite sur des horaires raisonnables',2,'Tu protèges la qualité du travail et ton équilibre.'],
+   ['Annuler tes projets personnels et tout terminer',0,'Faire un effort exceptionnel est possible, mais a un coût personnel.'],
+   ['Livrer vite sans vérification',-2,'Des erreurs peuvent coûter davantage que le retard.']]]]},
+ prospect:{role:'business',name:'Premier rendez-vous client',skill:'vente',art:'c_entretien',person:'Prospect',steps:[
+  ['Le prospect te dit : « Je veux automatiser mon activité, mais je ne sais pas par où commencer. »',[
+   ['Identifier ses tâches répétitives et mesurer leur coût',2,'Tu qualifies le besoin avant de vendre une solution.'],
+   ['Présenter toutes les fonctionnalités de ton offre',0,'Une démonstration générique peut passer à côté du besoin.'],
+   ['Promettre de diviser ses coûts par deux sans information',-2,'Une promesse non étayée crée un risque de déception.']]],
+  ['Le prospect veut un prix immédiatement.',[
+   ['Définir un périmètre et proposer un prochain rendez-vous de chiffrage',2,'Le devis doit correspondre à un besoin défini et une charge estimée.'],
+   ['Donner une estimation avec des hypothèses explicites',1,'Une estimation peut être utile si ses limites sont claires.'],
+   ['Donner un prix au hasard pour signer rapidement',-2,'Une mauvaise estimation peut faire perdre de l’argent.']]]]},
+ negotiation:{role:'business',name:'Négociation commerciale',skill:'nego',art:'c_entretien',person:'Acheteur',steps:[
+  ['Un acheteur demande 25 % de remise sur une prestation.',[
+   ['Demander la raison de la remise et préciser la valeur attendue',2,'Comprendre l’objection permet d’éviter une remise automatique.'],
+   ['Accepter immédiatement sans recalculer la marge',-2,'Un contrat non rentable peut fragiliser ta trésorerie.'],
+   ['Maintenir le prix en expliquant les livrables',1,'Défendre le prix est possible si la valeur est claire.']]],
+  ['L’acheteur est prêt à avancer avec un périmètre réduit.',[
+   ['Proposer une offre ajustée et formaliser les engagements',2,'L’accord protège la marge et clarifie les livrables.'],
+   ['Refuser toute adaptation de l’offre',0,'Tu peux protéger ton modèle, mais perdre cette opportunité.'],
+   ['Accepter le prix réduit en gardant toutes les prestations',-2,'Tu assumes le même coût pour moins de revenu.']]]]},
+ recruit:{role:'business',name:'Recruter son équipe',skill:'gestion',art:'c_entretien',person:'Candidat',steps:[
+  ['La charge de travail augmente. Avant de recruter, que regardes-tu ?',[
+   ['Comparer la capacité disponible aux contrats signés et aux charges futures',2,'Le recrutement crée une dépense récurrente, même en période creuse.'],
+   ['Recruter parce qu’un gros prospect semble intéressé',-2,'Un prospect n’est pas encore une commande signée.'],
+   ['Comparer recrutement et réorganisation de l’équipe',1,'Plusieurs solutions peuvent répondre à la même contrainte.']]],
+  ['Tu rencontres un candidat expérimenté et un débutant prometteur.',[
+   ['Évaluer leurs compétences avec le même exercice et des critères précis',2,'Des critères cohérents éclairent la décision et réduisent les biais.'],
+   ['Choisir uniquement en fonction de la rémunération demandée',0,'Le coût doit être mis en regard de la capacité à réaliser le travail.'],
+   ['Choisir selon l’impression personnelle seulement',-1,'Une impression ne remplace pas l’évaluation du poste.']]]]},
+ cash:{role:'business',name:'Trésorerie en tension',skill:'finance',art:'c_bureau',person:'Responsable financier',steps:[
+  ['Les factures clients sont importantes, mais les paiements arrivent en retard.',[
+   ['Établir un calendrier des encaissements et décaissements',2,'Chiffre d’affaires et trésorerie sont deux réalités différentes.'],
+   ['Considérer les factures émises comme de l’argent disponible',-2,'Les créances ne permettent pas encore de payer les charges.'],
+   ['Suspendre toute dépense, même essentielle',0,'La prudence est utile, mais il faut distinguer les dépenses vitales.']]],
+  ['Une nouvelle commande exige d’avancer des frais importants.',[
+   ['Négocier un acompte et vérifier la capacité de financement',2,'Le besoin en fonds de roulement peut mettre une entreprise rentable en difficulté.'],
+   ['Signer sans vérifier la trésorerie',-2,'Une commande supplémentaire peut aggraver le manque de liquidités.'],
+   ['Refuser en attendant de consolider les finances',1,'Renoncer à un contrat peut protéger la survie de l’entreprise.']]]]},
+ artist:{role:'artist',name:'Audition ou prestation',skill:'emotion',art:'c_scene',person:'Responsable artistique',steps:[
+  ['Une audition exige une interprétation personnelle sur un délai court.',[
+   ['Préparer une proposition et la répéter dans le temps imparti',2,'La régularité rend la prestation plus fiable sans garantir la sélection.'],
+   ['Tout improviser pour paraître spontané',0,'L’improvisation peut fonctionner, mais augmente l’incertitude.'],
+   ['Copier une prestation déjà connue',-2,'Une identité artistique se construit en développant sa propre proposition.']]],
+  ['Le responsable artistique te donne un retour critique.',[
+   ['Demander un exemple précis et adapter un passage',2,'Un retour exploitable aide à progresser.'],
+   ['Accepter toutes les remarques sans réfléchir',0,'Écouter ne signifie pas abandonner toute intention artistique.'],
+   ['Interrompre la discussion et partir',-1,'Tu risques de perdre une occasion d’apprendre et une relation professionnelle.']]]]},
+ contract:{role:'artist',name:'Contrat artistique',skill:'droit',art:'c_entretien',person:'Producteur',steps:[
+  ['Un producteur propose un contrat avant même le début de la création.',[
+   ['Vérifier la durée, la rémunération et les droits concernés',2,'Les droits d’exploitation et la rémunération méritent une lecture attentive.'],
+   ['Signer dès que le montant semble élevé',-2,'Le montant immédiat ne résume pas l’engagement.'],
+   ['Demander plusieurs jours de réflexion',1,'Prendre le temps de comprendre un engagement est raisonnable.']]],
+  ['Certains passages restent difficiles à comprendre.',[
+   ['Faire clarifier les points et demander une relecture professionnelle',2,'Un accompagnement adapté peut éviter un engagement mal compris.'],
+   ['Signer sur la foi d’une promesse orale',-2,'Il faut vérifier que les engagements sont bien compris et formalisés.'],
+   ['Refuser sans poursuivre les échanges',0,'Tu protèges ta liberté mais abandonnes une éventuelle opportunité.']]]]},
+ live:{role:'creator',name:'Préparer un live',skill:'tech',art:'c_streaming',person:'Équipe de production',steps:[
+  ['Un live important approche et tes spectateurs attendent du contenu nouveau.',[
+   ['Tester matériel, connexion et déroulé',2,'La préparation réduit les incidents techniques et améliore la qualité.'],
+   ['Lancer directement sans plan',0,'La spontanéité peut surprendre, mais tu maîtrises moins les aléas.'],
+   ['Annoncer un invité non confirmé',-2,'Une promesse invérifiable érode la confiance.']]],
+  ['Des messages agressifs apparaissent pendant la diffusion.',[
+   ['Appliquer des règles claires de modération',2,'Un cadre protège le public et la qualité des échanges.'],
+   ['Ignorer les messages sans aucune modération',0,'La situation peut perturber le public.'],
+   ['Encourager les attaques pour générer des réactions',-2,'Une audience momentanée ne vaut pas une communauté durable.']]]]},
+ collab:{role:'creator',name:'Collaborer avec une marque',skill:'nego',art:'c_entretien',person:'Responsable partenariats',steps:[
+  ['Une marque veut sponsoriser ton prochain contenu.',[
+   ['Vérifier son adéquation avec ton public et les conditions du partenariat',2,'La confiance du public compte autant que la rémunération.'],
+   ['Accepter le montant proposé sans vérifier le produit',-1,'Tu engages ta crédibilité personnelle auprès du public.'],
+   ['Promettre un nombre de vues garanti',-2,'Tu ne maîtrises pas complètement la portée d’une publication.']]],
+  ['La marque veut que le contenu ressemble à une recommandation spontanée.',[
+   ['Exiger que la nature publicitaire soit clairement présentée',2,'La transparence protège la confiance du public.'],
+   ['Refuser le partenariat s’il reste ambigu',1,'Renoncer peut être préférable à fragiliser ta réputation.'],
+   ['Masquer l’existence du partenariat',-2,'Une recommandation trompeuse peut détruire la confiance.']]]]},
+ board:{role:'empire',name:'Conseil d’administration',skill:'lead',art:'c_bureau',person:'Membre du conseil',steps:[
+  ['Les actionnaires veulent de meilleurs résultats à court terme alors que la qualité baisse.',[
+   ['Présenter un plan chiffré conciliant marge et qualité',2,'Une stratégie défend des résultats durables, pas seulement la prochaine échéance.'],
+   ['Couper toutes les dépenses de qualité',-2,'Les économies immédiates peuvent provoquer des coûts futurs.'],
+   ['Reporter la décision en demandant un audit',1,'Mieux vaut une décision documentée qu’une précipitation.']]],
+  ['L’équipe de direction demande des objectifs plus clairs.',[
+   ['Définir des indicateurs de résultat et des responsabilités',2,'La direction fixe un cap, délègue et vérifie les résultats.'],
+   ['Suivre chaque détail personnellement',0,'Le contrôle excessif peut ralentir la décision.'],
+   ['Donner des objectifs vagues et laisser chacun interpréter',-1,'Les équipes ont besoin d’un cadre pour agir de façon autonome.']]]]},
+ acquisition:{role:'empire',name:'Étudier un rachat',skill:'strategie',art:'c_bureau',person:'Conseiller acquisitions',steps:[
+  ['Une entreprise concurrente est à vendre. Le prix paraît attractif.',[
+   ['Analyser dette, trésorerie, clients, contrats et dépendances',2,'Le prix d’achat n’est qu’une partie du coût réel.'],
+   ['Regarder seulement le chiffre d’affaires',-1,'Des revenus élevés peuvent masquer des pertes ou une dette importante.'],
+   ['Se précipiter pour battre les autres acheteurs',-2,'Une acquisition mal étudiée peut fragiliser ton propre groupe.']]],
+  ['L’analyse révèle un client qui représente la moitié du chiffre d’affaires.',[
+   ['Revoir le prix et prévoir un plan d’intégration prudent',2,'Une forte concentration accroît le risque après l’acquisition.'],
+   ['Renoncer si le risque rend l’opération trop fragile',1,'Préserver le capital peut être une décision stratégique.'],
+   ['Ignorer le risque et signer au prix initial',-2,'Acheter un risque sous-estimé peut détruire du capital.']]]]},
+ global:{role:'empire',name:'Expansion internationale',skill:'strategie',art:'c_bureau',person:'Direction internationale',steps:[
+  ['Tu veux lancer une activité dans un nouveau pays.',[
+   ['Tester le marché et les coûts avec une implantation progressive',2,'Valider la demande avant les coûts fixes réduit le risque.'],
+   ['Ouvrir des bureaux dans cinq pays d’un coup',-2,'L’expansion simultanée mobilise beaucoup de trésorerie et de management.'],
+   ['Étudier plusieurs marchés avant de choisir',1,'La comparaison permet d’identifier un premier marché pertinent.']]],
+  ['Un partenaire local propose un accord exclusif.',[
+   ['Vérifier ses références et définir des étapes mesurables',2,'Les relations et les engagements locaux doivent être vérifiés.'],
+   ['Accepter sur la seule foi de ses contacts',-2,'Une réputation revendiquée ne remplace pas des preuves concrètes.'],
+   ['Conserver une approche non exclusive au départ',1,'Cela peut préserver la flexibilité tout en apprenant le marché.']]]]}
+};
+const proMissionAllowed=()=>S.age>=16&&S.phase==='libre'&&!UI.ent&&!S.mort&&S.job!=='prison';
+function proRoles(){
+ if(!proMissionAllowed())return [];
+ const arr=[],car=S.job==='car'?S.car:null;
+ if(S.age>=16&&!S.flags.retraite&&(sansJob()||['etudiant','formation'].includes(S.job)))arr.push({key:'search',role:'search',label:'Recherche d’emploi'});
+ if(estSalarie()||salarie()||car&&['corpo','medecine','droit'].includes(car.id))arr.push({key:'employee',role:'employee',label:'Mon emploi'});
+ if(S.age>=18){
+  if(car?.id==='entreprise'||S.job==='patron')arr.push({key:'business:career',role:'business',label:car?.club||'Mon entreprise'});
+  for(const a of managedCompanies())arr.push({key:'business:'+a.id,role:'business',label:a.n,asset:a});
+  if(car?.id==='entreprise'&&car.r>=3||car?.id==='corpo'&&car.r>=3||empireList().some(a=>!a.gestion))arr.push({key:'empire',role:'empire',label:'Direction de groupe'});
+  if(S.media?.name||car?.id==='influence')arr.push({key:'creator',role:'creator',label:S.media?.name||'Mon studio'});
+ }
+ if(car&&CAR[car.id]?.cat==='scene'&&car.id!=='influence')arr.push({key:'artist',role:'artist',label:CAR[car.id].nom});
+ return arr;
+}
+function proMissionState(){
+ const p=S.profession||(S.profession={age:-1,used:{},history:[],pending:null});
+ if(p.age!==S.age){p.age=S.age;p.used={};p.pending=null}
+ return p;
+}
+function proMissionEligible(ctx,id){const q=PRO_MISSIONS[id];return !!ctx&&!!q&&ctx.role===q.role&&(id!=='collab'||(S.media?.followers||0)>=10000||S.job==='car'&&S.car?.id==='influence'&&S.car.r>=1)}
+function proMissionAvailable(ctx,id){
+ if(!proMissionEligible(ctx,id))return false;
+ return !proMissionState().used[ctx.key+'|'+id];
+}
+function proMissionStart(key,id){
+ if(!proMissionAllowed()||S.energie<=0)return false;
+ const p=proMissionState(),ctx=proRoles().find(r=>r.key===key);
+ if(p.pending||!proMissionAvailable(ctx,id))return false;
+ p.used[key+'|'+id]=true;S.energie--;lifeUse('work');D=[];
+ p.pending={key,id,answers:[],age:S.age,score:0,company:ctx.label};
+ sauver();return true;
+}
+function proMissionOutcome(q,ctx,p){
+ const score=p.score,success=score>=2&&ch(Math.min(.94,.39+score*.09+skill(q.skill)*.004)),excellent=success&&score>=3;
+ const strength=excellent?4:success?3:2;
+ const result=success?'Mission réussie':score>=2?'Bonne démarche, résultat mitigé':'Mission à retravailler';
+ let effects='';
+ // The original job and annual promotion system remains authoritative.
+ if(ctx.role==='employee'){S.eff=S.eff||{};if(success)S.eff.travail=1;m({discipline:success?2:0,reput:success?1:score<0?-1:0,moral:success?2:0});if(p.id==='overtime'){if(p.answers[1]===1){const bal=lifeBalance();bal.stress=cl(bal.stress+6);lifeUse('work');m({moral:-3});effects='Une soirée supplémentaire au travail augmente le stress.'}else if(p.answers[1]===0){lifeUse('rest');effects='Tu préserves de la récupération.'}}if(!effects)effects=success?'Tes résultats sont valorisés lors du bilan de l’année.':'La progression professionnelle reste possible.'}
+ else if(ctx.role==='search'){m({discipline:1,reput:success?1:0});effects='Tu t’es préparé aux vrais entretiens ; aucune embauche n’est automatique. Retrouve les offres dans Emploi.'}
+ else if(ctx.role==='business'){
+  const a=ctx.asset,b=a?.gestion;
+  if(b&&p.id==='prospect'&&success&&!b.arrears&&b.cash>=100){
+   b.cash-=100;b.leads+=excellent?3:2;bizRevalue(a);empireSync();effects=(excellent?'3':'2')+' prospects qualifiés · 100 € de frais sur la trésorerie de la société. Aucun chiffre d’affaires encaissé.';
+  }else if(b&&p.id==='negotiation'&&b.leads>0&&b.clients<bizCapacity(b)&&!b.arrears){
+   b.leads--;if(success){const first=b.clients===0;b.clients++;if(first)jal('Premier client de '+a.n);effects='1 contrat signé au tarif de la société. Le règlement interviendra dans le bilan annuel.'}else effects='Le prospect ne signe pas. Tu n’as encaissé aucune recette.';bizRevalue(a);empireSync();
+  }else if(b){effects=p.id==='recruit'?'Diagnostic de recrutement réalisé. Aucun salarié recruté sans décision dans Direction d’entreprise.':p.id==='cash'?'Ton diagnostic améliore ta gestion, sans déplacer d’argent.': 'Aucun contrat ni prospect supplémentaire : vérifie la trésorerie, les prospects disponibles et la capacité de production.'}
+  else if(S.job==='car'&&S.car?.id==='entreprise'&&success){boiteMult(1.025);effects='La meilleure exécution contribue modestement à la valorisation de ton entreprise.'}
+  else effects='Compétences de direction renforcées ; aucun revenu automatique.';
+ }else if(ctx.role==='artist'){S.eff=S.eff||{};if(success)S.eff.travail=1;m({reput:success?2:score<0?-1:0,moral:success?2:0});effects='Ton professionnalisme influence ta carrière, sans garantir de contrat ni de succès public.'}
+ else if(ctx.role==='creator'){const a=mediaState();a.quality=cl((a.quality||20)+(success?3:1));a.trust=cl((a.trust||65)+(success?2:score<0?-3:0));effects='La qualité de production et la confiance de la communauté évoluent. Pas de vues ou de revenus artificiels.'}
+ else if(ctx.role==='empire'){m({reput:success?2:0,discipline:success?2:1});effects='Le diagnostic est achevé. Aucun achat ni investissement automatique : tu conserves le contrôle du capital.'}
+ const oldSkill=skill(q.skill);learnNote(q.name,effects,q.skill,strength);
+ return {age:S.age,name:q.name,company:p.company,success,score,result,effects,skill:q.skill,gain:skill(q.skill)-oldSkill,feedback:q.steps.map((v,i)=>v[1][p.answers[i]][2])};
+}
+function proMissionAnswer(i){
+ if(!proMissionAllowed())return null;
+ const state=proMissionState(),p=state.pending,ctx=p&&proRoles().find(r=>r.key===p.key),q=p&&PRO_MISSIONS[p.id];
+ const step=q?.steps[p?.answers.length];
+ if(!ctx||!step||!Number.isInteger(i)||!step[1][i])return null;
+ p.answers.push(i);p.score+=step[1][i][1];
+ if(p.answers.length===q.steps.length){
+  const done=proMissionOutcome(q,ctx,p);state.history.unshift(done);state.history=state.history.slice(0,30);state.pending=null;state.last=done;sauver();return done;
+ }
+ sauver();return {continued:true};
+}
+function proMissionArt(q){
+ const L=looks(),stage=q.art==='c_scene'||q.art==='c_streaming',clothes=stage?L:{...L,tenue:['#374858','costume'],outfit:{bottom:'P2',bottomColor:'#2b3846'}};
+ const colleague={genre:'f',age:42,peau:((L.peau||0)+2)%6,style:'chignon',couleur:1,corp:1,moral:55,sante:90,tenue:['#565d64','costume'],outfit:{bottom:'P2',bottomColor:'#30383c'}};
+ const people=stage?worldCharacter(clothes,320,345,222,'debout',false):worldCharacter(clothes,238,345,200,'assis',false)+worldCharacter(colleague,419,345,190,'assis',false);
+ return '<svg class="bd pro-scene" viewBox="0 0 640 360" role="img" aria-label="'+esc(q.name)+'"><image href="assets/decors/'+q.art+'.webp" width="640" height="360" preserveAspectRatio="xMidYMid slice"/>'+people+'</svg>';
+}
+let proRoleChoice=null;
+function showProMissions(E){
+ const roles=proRoles(),state=proMissionState(),p=state.pending,ctx=p&&roles.find(r=>r.key===p.key),q=p&&PRO_MISSIONS[p.id];
+ if(!roles.length){digitalPage(E,'Missions professionnelles','<p>Aucune mission disponible dans ta situation actuelle.</p>');return}
+ if(p&&ctx&&q&&q.steps[p.answers.length]){
+  const n=p.answers.length,s=q.steps[n],shift=(p.age+p.id.length+n*2)%s[1].length,order=s[1].map((_,i)=>(i+shift)%s[1].length),previous=n?q.steps[n-1][1][p.answers[n-1]][2]:'';
+  digitalPage(E,q.name,proMissionArt(q)+'<div class="pro-mission-meta"><span>'+esc(ctx.label)+'</span><b>Décision '+(n+1)+'/'+q.steps.length+'</b></div>'+(previous?'<p class="pro-feedback">'+esc(previous)+'</p>':'')+'<div class="pro-dialogue"><small>'+esc(q.person)+'</small><p>'+esc(s[0])+'</p></div><div class="pro-choices">'+order.map(i=>'<button type="button" class="btn" data-pro-answer="'+i+'">'+esc(s[1][i][0])+'</button>').join('')+'</div><small class="hub-note">Mission en cours · action déjà utilisée</small><button type="button" class="btn pro-abandon" data-pro-abandon>Abandonner la mission</button>');
+  E.querySelectorAll('[data-pro-answer]').forEach(b=>b.onclick=()=>{if(proMissionAnswer(+b.dataset.proAnswer))rendre()});
+  E.querySelector('[data-pro-abandon]').onclick=()=>{state.pending=null;sauver();rendre()};return;
+ }
+ if(p){state.pending=null;sauver()}
+ const role=roles.find(x=>x.key===proRoleChoice)||roles[0];proRoleChoice=role.key;
+ const items=Object.entries(PRO_MISSIONS).filter(([id])=>proMissionEligible(role,id));
+ let html='<div class="pro-desk">'+(roles.length>1?'<label>Activité<select data-pro-role>'+roles.map(r=>'<option value="'+esc(r.key)+'" '+(r.key===role.key?'selected':'')+'>'+esc(r.label)+'</option>').join('')+'</select></label>':'<b>'+esc(role.label)+'</b>')+'<span>'+S.energie+' action(s) restante(s)</span></div>';
+ if(state.last){const z=state.last;html+='<section class="pro-result"><small>'+esc(z.name)+' · '+z.age+' ans</small><h3>'+esc(z.result)+'</h3><p>'+esc(z.effects)+'</p><b>'+esc(SKILLS.find(k=>k[0]===z.skill)?.[1]||z.skill)+' · +'+z.gain+'</b><details><summary>Ce que tu as appris</summary>'+z.feedback.map(v=>'<p>'+esc(v)+'</p>').join('')+'</details></section>'}
+ html+='<div class="pro-grid">'+items.map(([id,z])=>{const done=!proMissionAvailable(role,id);return '<button type="button" class="pro-card" data-pro-start="'+id+'" '+(done||S.energie<=0?'disabled':'')+'><img src="assets/decors/'+z.art+'.webp" alt="" loading="lazy"><span><b>'+esc(z.name)+'</b><small>'+esc(SKILLS.find(k=>k[0]===z.skill)?.[1]||z.skill)+'</small><em>'+(done?'Terminé cette année':'1 action · 2 décisions'+(role.asset&&id==='prospect'?' · 100 € société si qualifiés':''))+'</em></span></button>'}).join('')+'</div>';
+ if(state.history.length)html+='<details class="hub-card"><summary>Historique professionnel</summary>'+state.history.slice(0,12).map(z=>hubRow(z.age+' ans · '+esc(z.name),esc(z.result),esc(z.company))).join('')+'</details>';
+ digitalPage(E,'Missions professionnelles',html);
+ E.querySelector('[data-pro-role]')?.addEventListener('change',ev=>{proRoleChoice=ev.target.value;rendre()});
+ E.querySelectorAll('[data-pro-start]').forEach(b=>b.onclick=()=>{if(proMissionStart(role.key,b.dataset.proStart))rendre()});
+}
+const proMissionActionIndex=ACT.length;
+ACT.push({cat:'Travail',t:'Missions professionnelles',s:'Rendez-vous, décisions et compétences',si:()=>proRoles().length>0,vue:'promissions',gratuit:true});
+lifeSections.find(s=>s.id==='travail').groups.unshift(['missions','Missions professionnelles','work',[proMissionActionIndex],[]]);
 
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
